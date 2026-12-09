@@ -80,7 +80,10 @@ jobs:
               download("https://github.com/Thorfusion/Mekanism-Community-Edition/releases/download/9.10.46/Mekanism-Community-Edition-1.7.10-9.10.46-API.jar", "libs/Mekanism-CE-1.7.10-API.jar")
 
           # 7. Thaumcraft (latest known 1.7.10 dev from GTNH Nexus)
-          download("https://nexus.gtnewhorizons.com/repository/public/thaumcraft/Thaumcraft/1.7.10-4.2.3.5/Thaumcraft-1.7.10-4.2.3.5-dev.jar", "libs/Thaumcraft-1.7.10-4.2.3.5-dev.jar")
+          try:
+              download("https://nexus.gtnewhorizons.com/repository/public/thaumcraft/Thaumcraft/1.7.10-4.2.3.5/Thaumcraft-1.7.10-4.2.3.5-dev.jar", "libs/Thaumcraft-1.7.10-4.2.3.5-dev.jar")
+          except Exception as e:
+              print("WARNING: Failed to download Thaumcraft:", e)
           EOF
           ls -lh libs/
 
