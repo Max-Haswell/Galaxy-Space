@@ -63,7 +63,17 @@ jobs:
         run: ./gradlew setupCIWorkspace --no-daemon --stacktrace
 
       - name: Build server and client JARs
-        run: ./gradlew build --no-daemon --stacktrace
+        run: |
+          set +e
+          ./gradlew build --no-daemon --stacktrace --info > build.log 2>&1
+          status=$?
+          tail -n 30 build.log
+          if [ "$status" -ne 0 ]; then
+            echo "::group::Gradle build failure details"
+            tail -n 40 build.log | sed 's/^/::error::/'
+            echo "::endgroup::"
+            exit "$status"
+          fi
 
       - name: Verify server/client variants
         env:
