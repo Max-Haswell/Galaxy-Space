@@ -9,7 +9,10 @@ public class GSHooksLoader extends HookLoader{
 
 	@Override
     public String[] getASMTransformerClass() {
-        return new String[]{PrimaryClassTransformer.class.getName()};
+        return new String[]{
+                GalacticraftRocketFuelTransformer.class.getName(),
+                PrimaryClassTransformer.class.getName()
+        };
     }
 	
 	@Override

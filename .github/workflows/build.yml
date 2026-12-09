@@ -170,9 +170,18 @@ jobs:
           version="${REL_TAG#v}"
           for archive in "$server" "$client"; do
             javap -classpath "$archive" -constants galaxyspace.GalaxySpaceBuildVersion | grep -F "VERSION = \"$version\"" >/dev/null
-            for tier in 4 5 6 7; do
+            for tier in 4 5 6; do
               jar tf "$archive" | grep -Fx "galaxyspace/core/entity/rocket/EntityTier${tier}Rocket.class" >/dev/null
             done
+            for class in \
+              galaxyspace/core/hooks/GalacticraftRocketFuelTransformer.class \
+              galaxyspace/core/integration/GalacticraftRocketFuelCompat.class; do
+              jar tf "$archive" | grep -Fx "$class" >/dev/null
+            done
+            if jar tf "$archive" | grep -Eq 'galaxyspace/core/entity/rocket/EntityTier[78]Rocket.class'; then
+              echo "Galaxy Space must not ship unsupported Tier 7/8 rocket placeholders" >&2
+              exit 1
+            fi
           done
           jar tf "$server" | grep -Fx 'META-INF/galaxyspace-server.properties' >/dev/null
           if jar tf "$client" | grep -q 'META-INF/galaxyspace-server.properties'; then
@@ -206,7 +215,7 @@ jobs:
 
           | # | Описание изменения | Коммит |
           |---|---|---|
-          | 1 | Добавлен совместимый алиас EntityTier7Rocket для обнаружения ракеты через прежний пакет Galaxy Space; игровой Tier 7 не регистрируется | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
+          | 1 | Добавлена runtime-совместимость со старой интеграцией Galacticraft: поиск неподдерживаемых Tier 7/8 отключён, топливо регистрируется для реальных ракет Galaxy Space Tier 4–6; заглушки не добавляются | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
 
           ---
 
