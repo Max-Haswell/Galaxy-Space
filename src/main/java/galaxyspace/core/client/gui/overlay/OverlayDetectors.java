@@ -25,7 +25,7 @@ public class OverlayDetectors {
 		final EntityPlayerSP player = minecraft.thePlayer;
 		final ResourceLocation guiTexture = new ResourceLocation(GalaxySpace.ASSET_PREFIX, "textures/gui/gui.png");
 
-		final ScaledResolution scaledresolution = ClientUtil.getScaledRes(minecraft, minecraft.displayWidth,
+		final ScaledResolution scaledresolution = new ScaledResolution(minecraft, minecraft.displayWidth,
 				minecraft.displayHeight);
 		final int width = scaledresolution.getScaledWidth();
 		final int height = scaledresolution.getScaledHeight();
@@ -100,7 +100,7 @@ public class OverlayDetectors {
 		final EntityPlayerSP player = minecraft.thePlayer;
 		final ResourceLocation guiTexture = new ResourceLocation(GalaxySpace.ASSET_PREFIX, "textures/gui/gui.png");
 
-		final ScaledResolution scaledresolution = ClientUtil.getScaledRes(minecraft, minecraft.displayWidth,
+		final ScaledResolution scaledresolution = new ScaledResolution(minecraft, minecraft.displayWidth,
 				minecraft.displayHeight);
 		final int width = scaledresolution.getScaledWidth();
 		final int height = scaledresolution.getScaledHeight();

@@ -407,7 +407,7 @@ public abstract class GSEntityTieredRocket extends EntityAutoRocket implements I
 
                 this.onTeleport(player);
                 GCPlayerStats stats = GCPlayerStats.get(player);
-                WorldUtil.toCelestialSelection(player, stats, this.getRocketTier());
+                WorldUtil.toCelestialSelection(player, stats, this.getRocketTier(), micdoodle8.mods.galacticraft.core.client.gui.screen.GuiCelestialSelection.MapMode.TRAVEL);
             }
             
             //Destroy any rocket which reached the top of the atmosphere and is not controlled by a Launch Controller

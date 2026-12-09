@@ -98,7 +98,7 @@ extends GuiCelestialSelection {
     public static ResourceLocation guiMain2 = new ResourceLocation(GalaxySpace.ASSET_PREFIX, "textures/gui/celestialselection2.png");
 
     public GSGuiCelestialSelection(boolean mapMode, List<CelestialBody> possibleBodies, Integer[] stats) {
-        super(mapMode, possibleBodies);
+        super(mapMode ? MapMode.VIEW : MapMode.TRAVEL, possibleBodies);
         this.small_mode = Minecraft.getMinecraft().gameSettings.guiScale == 0;
         this.small_page = 0;
         this.xImgOffset = 0.0;
@@ -870,7 +870,7 @@ extends GuiCelestialSelection {
                 if (this.coef > 10) {
                     this.coef = 10;
                 }
-                if (!this.mapMode && this.ticksSinceMenuOpen % 1 == 0 && !this.mc.thePlayer.capabilities.isCreativeMode && this.timer < this.traveltime && this.check) {
+                if ((this.mapMode != MapMode.VIEW) && this.ticksSinceMenuOpen % 1 == 0 && !this.mc.thePlayer.capabilities.isCreativeMode && this.timer < this.traveltime && this.check) {
                     this.timer += 1 * this.coef;
                 }
                 if (this.selectedBody != null && this.selectedBody.getTierRequirement() >= 0) {
@@ -1003,7 +1003,7 @@ extends GuiCelestialSelection {
                 }
                 List<CelestialBody> children = this.getChildren(planetZoomedNotMoon != false ? this.selectedBody : this.selectedParent);
                 this.drawChildren(children, 0, 0, true);
-                if (this.mapMode) {
+                if (this.mapMode == MapMode.VIEW) {
                     this.mc.renderEngine.bindTexture(GuiCelestialSelection.guiMain0);
                     GL11.glColor4f((float)1.0f, (float)0.0f, (float)0.0f, (float)1.0f);
                     this.mc.renderEngine.bindTexture(GuiCelestialSelection.guiMain0);
@@ -1304,7 +1304,7 @@ extends GuiCelestialSelection {
                         }
                     }
                     str = GCCoreUtil.translate((String)"gui.message.traveltime") + " " + this.traveltime;
-                    if (this.selectedBody.getTierRequirement() != -1 && this.selectedBody.getReachable() && !this.mapMode) {
+                    if (this.selectedBody.getTierRequirement() != -1 && this.selectedBody.getReachable() && (this.mapMode != MapMode.VIEW)) {
                         if (!this.small_mode) {
                             this.fontRendererObj.drawString(str, posX, TOP + y + 82 + 143, ColorUtil.to32BitColor((int)255, (int)255, (int)255, (int)255));
                         } else if (this.small_page == 2) {
@@ -1312,7 +1312,7 @@ extends GuiCelestialSelection {
                         }
                     }
                     str = GCCoreUtil.translate((String)"gui.message.fuelset") + " " + this.fuelSet;
-                    if (this.selectedBody.getTierRequirement() != -1 && this.selectedBody.getReachable() && !this.mapMode) {
+                    if (this.selectedBody.getTierRequirement() != -1 && this.selectedBody.getReachable() && (this.mapMode != MapMode.VIEW)) {
                         if (!this.small_mode) {
                             this.fontRendererObj.drawString(str, posX, TOP + y + 84 + 132, ColorUtil.to32BitColor((int)255, (int)255, (int)255, (int)255));
                         } else if (this.small_page == 2) {
@@ -1549,13 +1549,13 @@ extends GuiCelestialSelection {
                         }
                         this.mc.renderEngine.bindTexture(GuiCelestialSelection.guiMain1);
                         this.canCreateOffset = (int)((long)this.canCreateOffset + Math.round(Math.ceil((float)recipe.getRecipeSize() / 4.0f) - 1.0) * 25L);
-                        if (!this.mapMode && mousePosX >= this.width - GuiCelestialSelection.BORDER_WIDTH - GuiCelestialSelection.BORDER_EDGE_WIDTH - 95 && mousePosX <= this.width - GuiCelestialSelection.BORDER_WIDTH - GuiCelestialSelection.BORDER_EDGE_WIDTH && mousePosY >= GuiCelestialSelection.BORDER_WIDTH + GuiCelestialSelection.BORDER_EDGE_WIDTH + 63 + this.canCreateOffset && mousePosY <= GuiCelestialSelection.BORDER_WIDTH + GuiCelestialSelection.BORDER_EDGE_WIDTH + 63 + 12 + this.canCreateOffset) {
+                        if ((this.mapMode != MapMode.VIEW) && mousePosX >= this.width - GuiCelestialSelection.BORDER_WIDTH - GuiCelestialSelection.BORDER_EDGE_WIDTH - 95 && mousePosX <= this.width - GuiCelestialSelection.BORDER_WIDTH - GuiCelestialSelection.BORDER_EDGE_WIDTH && mousePosY >= GuiCelestialSelection.BORDER_WIDTH + GuiCelestialSelection.BORDER_EDGE_WIDTH + 63 + this.canCreateOffset && mousePosY <= GuiCelestialSelection.BORDER_WIDTH + GuiCelestialSelection.BORDER_EDGE_WIDTH + 63 + 12 + this.canCreateOffset) {
                             this.drawTexturedModalRect(this.width - GuiCelestialSelection.BORDER_WIDTH - GuiCelestialSelection.BORDER_EDGE_WIDTH - 93, GuiCelestialSelection.BORDER_WIDTH + GuiCelestialSelection.BORDER_EDGE_WIDTH + 63 + this.canCreateOffset, 93, 12, 0, 174, 93, 12, false, false);
                         }
                         this.drawTexturedModalRect(this.width - GuiCelestialSelection.BORDER_WIDTH - GuiCelestialSelection.BORDER_EDGE_WIDTH - 93, GuiCelestialSelection.BORDER_WIDTH + GuiCelestialSelection.BORDER_EDGE_WIDTH + 63 + this.canCreateOffset, 93, 12, 0, 174, 93, 12, false, false);
                         int color = (int)((Math.sin((double)this.ticksSinceMenuOpen / 5.0) * 0.5 + 0.5) * 255.0);
                         this.drawSplitString(GCCoreUtil.translate((String)"gui.message.canCreateSpaceStation.name"), this.width - GuiCelestialSelection.BORDER_WIDTH - GuiCelestialSelection.BORDER_EDGE_WIDTH - 46, GuiCelestialSelection.BORDER_WIDTH + GuiCelestialSelection.BORDER_EDGE_WIDTH + 18, 91, ColorUtil.to32BitColor((int)255, (int)color, (int)255, (int)color), true, false);
-                        if (!this.mapMode) {
+                        if ((this.mapMode != MapMode.VIEW)) {
                             this.drawSplitString(GCCoreUtil.translate((String)"gui.message.createSS.name").toUpperCase(), this.width - GuiCelestialSelection.BORDER_WIDTH - GuiCelestialSelection.BORDER_EDGE_WIDTH - 46, GuiCelestialSelection.BORDER_WIDTH + GuiCelestialSelection.BORDER_EDGE_WIDTH + 65 + this.canCreateOffset, 91, ColorUtil.to32BitColor((int)255, (int)255, (int)255, (int)255), false, false);
                         }
                     } else {
@@ -1608,7 +1608,7 @@ extends GuiCelestialSelection {
                 this.mc.renderEngine.bindTexture(GuiCelestialSelection.guiMain0);
                 GL11.glColor4f((float)0.0f, (float)0.6f, (float)1.0f, (float)1.0f);
                 this.drawTexturedModalRect(GuiCelestialSelection.BORDER_WIDTH + GuiCelestialSelection.BORDER_EDGE_WIDTH + 4, GuiCelestialSelection.BORDER_WIDTH + GuiCelestialSelection.BORDER_EDGE_WIDTH, 83, 12, 0, 477, 83, 12, false, false);
-                if (this.mapMode) break block213;
+                if (this.mapMode == MapMode.VIEW) break block213;
                 //if (!this.selectedBody.getReachable() || (this.enableNewTierSystem == false ? this.possibleBodies != null && this.possibleBodies.contains(this.selectedBody) == false : this.currenttier < this.tierneed)) ** GOTO lbl-1000
                 if (this.selectedBody instanceof Satellite && this.selectedStationOwner.equals(""))
                 // 2 sources
@@ -1750,7 +1750,7 @@ extends GuiCelestialSelection {
     }
 
     protected void keyTyped(char keyChar, int keyID) {
-        if (this.mapMode) {
+        if (this.mapMode == MapMode.VIEW) {
             super.keyTyped(keyChar, keyID);
         }
         if (keyID == 1 && !this.check && this.selectedBody != null) {
@@ -1849,7 +1849,7 @@ extends GuiCelestialSelection {
                 this.starlist.clear();
             }
         }
-        if (!this.mapMode && x >= this.width - GuiCelestialSelection.BORDER_WIDTH - GuiCelestialSelection.BORDER_EDGE_WIDTH - 95 && x < this.width - GuiCelestialSelection.BORDER_WIDTH - GuiCelestialSelection.BORDER_EDGE_WIDTH && y > GuiCelestialSelection.BORDER_WIDTH + GuiCelestialSelection.BORDER_EDGE_WIDTH + 62 + this.canCreateOffset && y < GuiCelestialSelection.BORDER_WIDTH + GuiCelestialSelection.BORDER_EDGE_WIDTH + 62 + 14 + this.canCreateOffset && this.selectedBody != null && (recipe = WorldUtil.getSpaceStationRecipe((int)this.selectedBody.getDimensionID())) != null && this.canCreateSpaceStation(this.selectedBody)) {
+        if ((this.mapMode != MapMode.VIEW) && x >= this.width - GuiCelestialSelection.BORDER_WIDTH - GuiCelestialSelection.BORDER_EDGE_WIDTH - 95 && x < this.width - GuiCelestialSelection.BORDER_WIDTH - GuiCelestialSelection.BORDER_EDGE_WIDTH && y > GuiCelestialSelection.BORDER_WIDTH + GuiCelestialSelection.BORDER_EDGE_WIDTH + 62 + this.canCreateOffset && y < GuiCelestialSelection.BORDER_WIDTH + GuiCelestialSelection.BORDER_EDGE_WIDTH + 62 + 14 + this.canCreateOffset && this.selectedBody != null && (recipe = WorldUtil.getSpaceStationRecipe((int)this.selectedBody.getDimensionID())) != null && this.canCreateSpaceStation(this.selectedBody)) {
             if (recipe.matches((EntityPlayer)this.mc.thePlayer, false) || this.mc.thePlayer.capabilities.isCreativeMode) {
                 GalacticraftCore.packetPipeline.sendToServer((IPacket)new PacketSimple(PacketSimple.EnumSimplePacket.S_BIND_SPACE_STATION_ID, new Object[]{this.selectedBody.getDimensionID()}));
                 if (this.selectionCount < 2) {
@@ -1862,12 +1862,12 @@ extends GuiCelestialSelection {
             }
             clickHandled = true;
         }
-        if (this.mapMode && x > this.width - BORDER_WIDTH - BORDER_EDGE_WIDTH - 88 && x < this.width - BORDER_WIDTH - BORDER_EDGE_WIDTH && y > BORDER_WIDTH + BORDER_EDGE_WIDTH && y < BORDER_WIDTH + BORDER_EDGE_WIDTH + 13) {
+        if (this.mapMode == MapMode.VIEW && x > this.width - BORDER_WIDTH - BORDER_EDGE_WIDTH - 88 && x < this.width - BORDER_WIDTH - BORDER_EDGE_WIDTH && y > BORDER_WIDTH + BORDER_EDGE_WIDTH && y < BORDER_WIDTH + BORDER_EDGE_WIDTH + 13) {
             this.mc.displayGuiScreen(null);
             this.mc.setIngameFocus();
             clickHandled = true;
         }
-        if (this.selectedBody != null && !this.mapMode && x > this.width - BORDER_WIDTH - BORDER_EDGE_WIDTH - 88 && x < this.width - BORDER_WIDTH - BORDER_EDGE_WIDTH && y > BORDER_WIDTH + BORDER_EDGE_WIDTH && y < BORDER_WIDTH + BORDER_EDGE_WIDTH + 13) {
+        if (this.selectedBody != null && (this.mapMode != MapMode.VIEW) && x > this.width - BORDER_WIDTH - BORDER_EDGE_WIDTH - 88 && x < this.width - BORDER_WIDTH - BORDER_EDGE_WIDTH && y > BORDER_WIDTH + BORDER_EDGE_WIDTH && y < BORDER_WIDTH + BORDER_EDGE_WIDTH + 13) {
             if (!(this.selectedBody instanceof Satellite) || !this.selectedStationOwner.equals("")) {
                 if (!this.mc.thePlayer.capabilities.isCreativeMode && this.currenttier >= this.tierneed && this.enableNewTierSystem) {
                     this.check = true;
@@ -2273,7 +2273,7 @@ extends GuiCelestialSelection {
     }
 
     protected boolean canCreateSpaceStation(CelestialBody atBody) {
-        if (this.mapMode || ConfigManagerCore.disableSpaceStationCreation) {
+        if (this.mapMode == MapMode.VIEW || ConfigManagerCore.disableSpaceStationCreation) {
             return false;
         }
         if (!atBody.getReachable() || (this.enableNewTierSystem ? this.currenttier < this.tierneed : this.possibleBodies != null && !this.possibleBodies.contains(atBody))) {

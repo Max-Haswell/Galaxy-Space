@@ -27,7 +27,7 @@ public class OverlayGUIPlus extends Overlay
     	final EntityPlayerSP player = minecraft.thePlayer;
     	final ResourceLocation guiTexture = new ResourceLocation(GalaxySpace.ASSET_PREFIX, "textures/gui/RocketsGUI.png");
 
-        final ScaledResolution scaledresolution = ClientUtil.getScaledRes(OverlayGUIPlus.minecraft, OverlayGUIPlus.minecraft.displayWidth, OverlayGUIPlus.minecraft.displayHeight);
+        final ScaledResolution scaledresolution = new ScaledResolution(OverlayGUIPlus.minecraft, OverlayGUIPlus.minecraft.displayWidth, OverlayGUIPlus.minecraft.displayHeight);
         scaledresolution.getScaledWidth();
         final int height = scaledresolution.getScaledHeight();
         OverlayGUIPlus.minecraft.entityRenderer.setupOverlayRendering();

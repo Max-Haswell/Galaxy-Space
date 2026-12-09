@@ -36,7 +36,7 @@ public class GSGuiUpdate extends GuiScreen{
 	{
 		this.drawDefaultBackground();
 		
-		final ScaledResolution scaledresolution = ClientUtil.getScaledRes(mc, mc.displayWidth, mc.displayHeight);
+		final ScaledResolution scaledresolution = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
 	    final int width = scaledresolution.getScaledWidth();
 	    final int height = scaledresolution.getScaledHeight();
 
@@ -114,7 +114,7 @@ public class GSGuiUpdate extends GuiScreen{
     
     private void start(int x, int y)
     {
-    	final ScaledResolution scaledresolution = ClientUtil.getScaledRes(mc, mc.displayWidth, mc.displayHeight);
+    	final ScaledResolution scaledresolution = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
 	    
     	final int width = scaledresolution.getScaledWidth();
 	    final int height = scaledresolution.getScaledHeight();
