@@ -453,8 +453,8 @@ gui.schematicbox.desc=Contains basic schemes for rockets.
 gui.spacesuit.desc=High strength suit. It stabilizes atmospheric pressure and add protect from solar radiation.
 gui.spacesuit_helmet.desc=Helmet allows for longer under water.
 
-gui.module_expander.desc = Slot for the module "Expander". Increases the range of the magnetic field.
-gui.module_pressure.desc = Slot for the module "Stabilization". Creates a protective layer that stabilizes atmospheric pressure.
+gui.module_expander.desc=Slot for the module "Expander". Increases the range of the magnetic field.
+gui.module_pressure.desc=Slot for the module "Stabilization". Creates a protective layer that stabilizes atmospheric pressure.
 
 gui.message.need_advanced_lp.desc=Can place only on Advanced Landing Pad.
 gui.message.fuel_type.desc=Fuel Type:
@@ -479,7 +479,7 @@ gui.message.needoxygenandthermal.food=Oxygen and thermal control is necessary to
 
 gui.message.younothaveradiation=You not have Solar Radiaton!
 gui.message.cooling=Cooling
-gui.message.active_pressure_shield.name = Active shield from atm. pressure.
+gui.message.active_pressure_shield.name=Active shield from atm. pressure.
 
 keybind.togglehelmet.name=[GS] Toggle sensor lens in helmet 
 keybind.togglejetpack.name=[GS] Toggle jetpack
