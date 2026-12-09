@@ -92,7 +92,7 @@ import galaxyspace.systems.SolarSystem.planets.venus.render.entities.RenderEvolv
 import micdoodle8.mods.galacticraft.api.vector.Vector3;
 import micdoodle8.mods.galacticraft.core.client.render.block.BlockRendererMachine;
 import micdoodle8.mods.galacticraft.core.client.render.tile.TileEntityBubbleProviderRenderer;
-import micdoodle8.mods.galacticraft.core.util.VersionUtil;
+import cpw.mods.fml.relauncher.ReflectionHelper;
 import micdoodle8.mods.galacticraft.planets.mars.MarsModule;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
@@ -209,7 +209,7 @@ public class ClientProxy extends CommonProxy {
     public void postload() {   	
     	if(GSConfigCore.enableMusic) {
 	    	try {
-				Field ftc = Minecraft.getMinecraft().getClass().getDeclaredField(VersionUtil.getNameDynamic(VersionUtil.KEY_FIELD_MUSICTICKER));
+				Field ftc = ReflectionHelper.findField(Minecraft.class, "mcMusicTicker", "field_147126_aw");
 				ftc.setAccessible(true);
 				ftc.set(Minecraft.getMinecraft(), new GSMusicTicker(Minecraft.getMinecraft()));
 	        } catch (Exception e) {e.printStackTrace();}     	

@@ -24,7 +24,7 @@ import micdoodle8.mods.galacticraft.api.galaxies.Moon;
 import micdoodle8.mods.galacticraft.api.galaxies.Planet;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.client.gui.screen.GuiCelestialSelection;
-import micdoodle8.mods.galacticraft.core.client.render.ThreadDownloadImageDataGC;
+import net.minecraft.client.renderer.ThreadDownloadImageData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.renderer.IImageBuffer;
@@ -254,7 +254,7 @@ public class GSColorRingClient
                             File file1 = new File(directory, hash.substring(0, 2));
                             File file2 = new File(file1, hash);
                             final ResourceLocation resourcelocation = new ResourceLocation("gcCapes/" + hash);
-                            ThreadDownloadImageDataGC threaddownloadimagedata = new ThreadDownloadImageDataGC(file2, url, null, new IImageBuffer()
+                            ThreadDownloadImageData threaddownloadimagedata = new ThreadDownloadImageData(file2, url, null, new IImageBuffer()
                             {
                                 public BufferedImage parseUserSkin(BufferedImage p_78432_1_)
                                 {

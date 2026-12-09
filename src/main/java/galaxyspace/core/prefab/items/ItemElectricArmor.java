@@ -12,7 +12,6 @@ import mekanism.api.energy.IEnergizedItem;
 import micdoodle8.mods.galacticraft.api.item.IItemElectric;
 import micdoodle8.mods.galacticraft.api.item.IItemElectricBase;
 import micdoodle8.mods.galacticraft.core.energy.EnergyConfigHandler;
-import micdoodle8.mods.galacticraft.core.energy.item.ElectricItemManagerIC2;
 import micdoodle8.mods.galacticraft.core.energy.item.ElectricItemManagerIC2_1710;
 import micdoodle8.mods.galacticraft.core.items.ItemBatteryInfinite;
 import net.minecraft.item.Item;
@@ -50,7 +49,7 @@ public abstract class ItemElectricArmor extends ItemArmor implements IItemElectr
         {
             if (VersionParser.parseRange("[1.7.2]").containsVersion(mcVersion))
             {
-                itemManagerIC2 = new ElectricItemManagerIC2();
+                itemManagerIC2 = new ElectricItemManagerIC2_1710();
             }
             else
             {

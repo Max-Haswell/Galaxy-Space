@@ -57,8 +57,9 @@ jobs:
                   raise RuntimeError(f"No matching asset in {repo}@{rel['tag_name']}")
               download(asset["browser_download_url"], f"libs/{out_name}")
 
-          # 1. Galacticraft (GTNH unified: Core + Planets + MicdoodleCore)
+          # 1. Galacticraft + MicdoodleCore (GTNH)
           download_latest_asset("GTNewHorizons/Galacticraft", lambda n: n.endswith("-dev.jar"), "Galacticraft-GTNH-dev.jar")
+          download_latest_asset("GTNH-Museum/MicdoodleCore", lambda n: n.endswith("-dev.jar"), "MicdoodleCore-GTNH-dev.jar")
 
           # 2. CodeChickenCore (GTNH: includes CodeChickenLib)
           download_latest_asset("GTNewHorizons/CodeChickenCore", lambda n: n.endswith("-dev.jar"), "CodeChickenCore-GTNH-dev.jar")
@@ -81,9 +82,15 @@ jobs:
 
           # 7. Thaumcraft (latest known 1.7.10 dev from GTNH Nexus)
           try:
-              download("https://nexus.gtnewhorizons.com/repository/public/thaumcraft/Thaumcraft/1.7.10-4.2.3.5/Thaumcraft-1.7.10-4.2.3.5-dev.jar", "libs/Thaumcraft-1.7.10-4.2.3.5-dev.jar")
+              download("https://nexus.gtnewhorizons.com/repository/public/thaumcraft_fixed/Thaumcraft/1.7.10-4.2.3.5/Thaumcraft-1.7.10-4.2.3.5-dev.jar", "libs/Thaumcraft-1.7.10-4.2.3.5-dev.jar")
           except Exception as e:
               print("WARNING: Failed to download Thaumcraft:", e)
+
+          # 8. CoFHLib (needed for cofh.api.energy.IEnergyHandler)
+          try:
+              download("https://nexus.gtnewhorizons.com/repository/public/curse/maven/cofh-lib-220333/2388748/cofh-lib-220333-2388748.jar", "libs/CoFHLib.jar")
+          except Exception as e:
+              print("WARNING: Failed to download CoFHLib:", e)
           EOF
           ls -lh libs/
 
