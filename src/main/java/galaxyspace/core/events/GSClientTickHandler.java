@@ -20,7 +20,6 @@ import galaxyspace.GalaxySpace;
 import galaxyspace.api.dimension.IAdvancedSpace;
 import galaxyspace.api.item.IJetpack;
 import galaxyspace.core.client.gui.GSGuiMainMenu;
-import galaxyspace.core.client.gui.GSGuiUpdate;
 import galaxyspace.core.client.gui.overlay.OverlayDetectors;
 import galaxyspace.core.client.gui.overlay.OverlaySpaceSuit;
 import galaxyspace.core.client.gui.screen.GSGuiCelestialSelection;
@@ -31,7 +30,6 @@ import galaxyspace.core.network.packet.GSPacketSimple;
 import galaxyspace.core.network.packet.GSPacketSimple.GSEnumSimplePacket;
 import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.core.util.GSAttributePlayer;
-import galaxyspace.core.util.GSThreadVersionCheck;
 import galaxyspace.core.world.gen.WorldProviderAdvancedSpace;
 import galaxyspace.core.world.worldengine.WE_Biome;
 import galaxyspace.core.world.worldengine.WE_WorldProvider;
@@ -232,12 +230,6 @@ public class GSClientTickHandler {
 						}
 						
 						//tickEnd();
-						if(GSConfigCore.enableCheckVersion && GSThreadVersionCheck.newversion && mc.inGameHasFocus)
-						{
-							GSThreadVersionCheck.newversion = false;
-							GSGuiUpdate gui = new GSGuiUpdate();
-							FMLClientHandler.instance().showGuiScreen(gui);
-						}
 						
 						/*if(player.getCommandSenderName().equals("BlesseNtumble") && !mc.isGamePaused())
 						{

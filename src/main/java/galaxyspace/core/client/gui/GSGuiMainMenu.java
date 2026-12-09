@@ -25,7 +25,6 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import galaxyspace.GalaxySpace;
-import galaxyspace.core.util.GSThreadVersionCheck;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiConfirmOpenLink;
@@ -255,7 +254,6 @@ public class GSGuiMainMenu extends GuiScreen implements GuiYesNoCallback
     	i = this.width - 150;
         this.buttonList.add(new GSGuiButton(1, i, (p_73969_1_ + p_73969_2_) + 50, 100, 20, I18n.format("menu.singleplayer", new Object[0])));
         this.buttonList.add(new GSGuiButton(2, i, (p_73969_1_ + p_73969_2_ * 2) + 49, 100, 20, I18n.format("menu.multiplayer", new Object[0])));
-        if(GSThreadVersionCheck.newversion) this.buttonList.add(new GSGuiButton(3, i / 2, 94, 150, 20, I18n.format("menu.update", new Object[0])));
         GuiButton realmsButton = new GuiButton(14, i, p_73969_1_ + p_73969_2_ * 2, I18n.format("menu.online", new Object[0]));
         int j = 5;
         GuiButton fmlModButton = new GSGuiButton(6, i, p_73969_1_ + p_73969_2_ * j, 100, 20,"Mods");
@@ -292,11 +290,6 @@ public class GSGuiMainMenu extends GuiScreen implements GuiYesNoCallback
             this.mc.displayGuiScreen(new GuiOptions(this, this.mc.gameSettings));
         }
         
-        if (p_146284_1_.id == 3)
-        {
-        	this.urlopen("https://www.curseforge.com/minecraft/mc-mods/galaxy-space-addon-for-galacticraft");
-        }
-
         if (p_146284_1_.id == 5)
         {
             this.mc.displayGuiScreen(new GuiLanguage(this, this.mc.gameSettings, this.mc.getLanguageManager()));

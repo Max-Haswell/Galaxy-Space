@@ -59,7 +59,6 @@ achievement.rocket2gc.desc=製作一個2階火箭
 achievement.marsgc=大新聞：火星一號！
 achievement.marsgc.desc=登陸火星！
 
-menu.update=更新 [星空MOD]!
 
 tile.MercuryGrunt.name=水星地表岩石
 tile.MercurySubGrunt.name=水星地底岩石
@@ -400,7 +399,6 @@ gui.message.biofuel.name=有機燃料
 gui.quantbow.desc1=1.5倍耐久和2倍的傷害！
 gui.quantbow.desc2=火矢
 
-gs.success.name=最新版星空MOD:
 
 itemGroup.AddonsBlocks=星空|方塊
 itemGroup.AddonsItems=星空|物品

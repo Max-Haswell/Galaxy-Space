@@ -61,7 +61,6 @@ achievement.rocket2gc.desc=制作一个2阶火箭
 achievement.marsgc=大新闻：火星一号！
 achievement.marsgc.desc=登陆火星！
 
-menu.update=更新 [星空MOD]!
 
 |/////////////////////////////////////////|
 #||||||||||||||||||Blocks||||||||||||||||||
@@ -516,10 +515,6 @@ gui.quantbow.desc2=炙热的箭头
 gui.status.nowind.name=没有风!
 gui.gravity.radius.name=作用半径:
 
-gs.success.name=最新版星空MOD:
-gs.update.available=新版本可用!
-gs.update.download=下载
-gs.update.changelog=更新内容
 
 |/////////////////////////////////////////|
 #||||||||||||||Creative Tabs|||||||||||||||

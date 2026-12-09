@@ -30,7 +30,6 @@ public class GSConfigCore
         }
     }
 
-    public static boolean enableCheckVersion;
     public static boolean enableMusic;
 
     public static boolean enableOverworldGeneration;
@@ -91,6 +90,9 @@ public class GSConfigCore
                     config.load();
                 }
             }
+
+            // Drop the obsolete updater option from existing configs.
+            boolean removedLegacyVersionCheck = config.getCategory(Constants.CONFIG_CATEGORY_GENERAL).remove("enableCheckVersion") != null;
             
           
             prop = config.get(Constants.CONFIG_CATEGORY_DIMENSIONS, "enableOldSystems", enableOldSystems);
@@ -123,11 +125,6 @@ public class GSConfigCore
             enableSolarRadiationSystem = prop.getBoolean(true);
             propOrder.add(prop.getName());   
             
-            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableCheckVersion", true);
-            prop.comment = "Enable/Disable Check Version.";
-            prop.setLanguageKey("gc.configgui.enableCheckVersion").setRequiresMcRestart(true);
-            enableCheckVersion = prop.getBoolean(true);
-            propOrder.add(prop.getName());            
        
             prop = config.get(Constants.CONFIG_CATEGORY_WORLDGEN, "enableOverworldGeneration", true);
             prop.comment = "Enable/Disable Generation Ores on Overworld.";
@@ -363,7 +360,7 @@ public class GSConfigCore
             
             config.setCategoryPropertyOrder(CATEGORY_GENERAL, propOrder);
 
-            if (config.hasChanged())
+            if (config.hasChanged() || removedLegacyVersionCheck)
             {
                 config.save();
             }

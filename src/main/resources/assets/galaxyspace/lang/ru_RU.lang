@@ -61,7 +61,6 @@ achievement.rocket2gc.desc=Сделать ракету 2 уровня.
 achievement.marsgc=Проект: Mars One!
 achievement.marsgc.desc=Приземлитесь на Марс!
 
-menu.update=Обновить [Galaxy Space]!
 
 |/////////////////////////////////////////|
 #||||||||||||||||||Blocks||||||||||||||||||
@@ -608,10 +607,6 @@ gui.ancient_sword_1=В обычном режиме 20% шанс потери п�
 gui.ancient_sword_2=В режиме заряда урон х2 и потеря 4 прочности за 1 использование.
 gui.ancient_sword_3=В режиме заряда и при блокировки отталкивает нападающего и разряжается.
 
-gs.success.name=Актуальная версия:
-gs.update.available=Доступна новая версия!
-gs.update.download=Скачать
-gs.update.changelog=Changelog
 
 |/////////////////////////////////////////|
 #||||||||||||||Creative Tabs|||||||||||||||

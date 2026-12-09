@@ -61,7 +61,6 @@ achievement.rocket2gc.desc=Create a Tier 2 Rocket.
 achievement.marsgc=Project: Mars One!
 achievement.marsgc.desc=Land on the Mars!
 
-menu.update=Update Galaxy Space!
 
 |/////////////////////////////////////////|
 #||||||||||||||||||Blocks||||||||||||||||||
@@ -604,10 +603,6 @@ gui.quantbow.desc2=Fiery Arrows
 gui.status.nowind.name=No Wind!
 gui.gravity.radius.name=Radius of action:
 
-gs.success.name=Actual version:
-gs.update.available=New version available!
-gs.update.download=Download
-gs.update.changelog=Changelog
 
 |/////////////////////////////////////////|
 #||||||||||||||Creative Tabs|||||||||||||||

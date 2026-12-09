@@ -57,7 +57,6 @@ import galaxyspace.core.util.BookRegister;
 import galaxyspace.core.util.BookUtils;
 import galaxyspace.core.util.BookUtils.Book_Cateroies;
 import galaxyspace.core.util.GSCreativeTabs;
-import galaxyspace.core.util.GSThreadVersionCheck;
 import galaxyspace.systems.ACentauriSystem.ACentauriSystemBodies;
 import galaxyspace.systems.BarnardsSystem.BarnardsSystemBodies;
 import galaxyspace.systems.SolarSystem.SolarSystemBodies;
@@ -238,7 +237,6 @@ public class GalaxySpace
     	
     	
     	NetworkRegistry.INSTANCE.registerGuiHandler(GalaxySpace.instance, new GSGuiHandler()); 
-    	GSThreadVersionCheck.startCheck();
     	
 
     	for(IBodiesHandler list : bodies)
