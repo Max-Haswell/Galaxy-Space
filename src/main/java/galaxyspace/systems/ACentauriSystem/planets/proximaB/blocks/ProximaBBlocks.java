@@ -26,6 +26,8 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 public class ProximaBBlocks extends Block implements ITerraformableBlock
 {
+	private static final int ICE_SURFACE_META = 3;
+
 	public static String[] metadata = new String[] {
 		"Proxima_B_Surface",		//0
 		"Proxima_B_Subsurface",		//1
@@ -118,7 +120,17 @@ public class ProximaBBlocks extends Block implements ITerraformableBlock
 	{
 	   	super.registerBlockIcons(iconRegister);
 		for(int i = 0; i < this.metadata.length; i++)
-	   		this.textures[i] = iconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "proximasystem/proxima_b/" + this.metadata[i].toLowerCase());
+		{
+			if (i == ICE_SURFACE_META)
+			{
+				// The ice surface uses dedicated top and side textures below.
+				this.textures[i] = this.textures[0];
+			}
+			else
+			{
+				this.textures[i] = iconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "proximasystem/proxima_b/" + this.metadata[i].toLowerCase());
+			}
+		}
 		
 		othertextures[0] = iconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "proximasystem/proxima_b/proxima_b_ice_surface_top");
 		othertextures[1] = iconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "proximasystem/proxima_b/proxima_b_ice_surface_side");
@@ -133,7 +145,7 @@ public class ProximaBBlocks extends Block implements ITerraformableBlock
             return this.textures[0];
         }
 
-        if(meta == 3)
+        if(meta == ICE_SURFACE_META)
         {
         	if(side == 1) 
         		return this.othertextures[0];
