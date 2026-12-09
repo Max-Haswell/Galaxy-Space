@@ -186,6 +186,7 @@ jobs:
               sys.exit(1)
           EOF
         shell: bash
+        shell: bash
           msg = subprocess.check_output(["git", "log", "-1", "--pretty=%s"], text=True).strip()
 
           notes = f"""### Внесённые изменения
