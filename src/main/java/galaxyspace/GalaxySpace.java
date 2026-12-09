@@ -124,12 +124,12 @@ public class GalaxySpace
 
 {
 
-	public static final int major_version = 1;
-	public static final int minor_version = 2;
-	public static final int build_version = 15;
+	public static final int major_version = GalaxySpaceBuildVersion.MAJOR;
+	public static final int minor_version = GalaxySpaceBuildVersion.MINOR;
+	public static final int build_version = GalaxySpaceBuildVersion.BUILD;
 	
     public static final String MODID = "GalaxySpace";
-    public static final String VERSION = major_version + "." + minor_version + "." + build_version + " Pre-Final";
+    public static final String VERSION = GalaxySpaceBuildVersion.VERSION;
     public static final String ASSET_PREFIX = MODID.toLowerCase();
 
     public static boolean debug;

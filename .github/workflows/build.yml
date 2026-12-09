@@ -104,7 +104,7 @@ jobs:
           with urllib.request.urlopen(req) as r:
               releases = json.loads(r.read().decode())
 
-          max_patch = 15
+          max_patch = 20
           for rel in releases:
               m = re.match(r"^v?1\.2\.(\d+)$", rel.get("tag_name", ""))
               if m:
@@ -167,6 +167,10 @@ jobs:
           client="build/libs/Galaxy.Space-${REL_TAG}-client.jar"
           test -f "$server"
           test -f "$client"
+          version="${REL_TAG#v}"
+          for archive in "$server" "$client"; do
+            javap -classpath "$archive" -constants galaxyspace.GalaxySpaceBuildVersion | grep -F "VERSION = \"$version\"" >/dev/null
+          done
           jar tf "$server" | grep -Fx 'META-INF/galaxyspace-server.properties' >/dev/null
           if jar tf "$client" | grep -q 'META-INF/galaxyspace-server.properties'; then
             echo "Client JAR must not contain the server-only EventHelper requirement marker" >&2
@@ -199,7 +203,7 @@ jobs:
 
           | # | Описание изменения | Коммит |
           |---|---|---|
-          | 1 | Исправлен стартовый краш: регистрация канистры водорода теперь выполняется после регистрации жидкости Galacticraft | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
+          | 1 | Версия Galaxy Space в клиенте и списке модов теперь формируется из номера релиза | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
 
           ---
 

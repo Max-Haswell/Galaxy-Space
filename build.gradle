@@ -23,9 +23,44 @@ apply plugin: 'forge'
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8'
 
-version = "v1.2.15"
+version = "v1.2.20"
 group= "galaxyspace"
 archivesBaseName = "Galaxy.Space"
+
+// The game and FML mod-list versions must match the release artifact. Generate
+// compile-time constants so GalaxySpace.VERSION remains valid in @Mod metadata.
+def generatedBuildInfoDir = file("$buildDir/generated/sources/galaxyspaceVersion/main/java")
+sourceSets.main.java.srcDir generatedBuildInfoDir
+
+task generateGalaxySpaceBuildVersion {
+    def versionFile = new File(generatedBuildInfoDir, "galaxyspace/GalaxySpaceBuildVersion.java")
+    inputs.property "version", project.version
+    outputs.file versionFile
+
+    doLast {
+        def releaseVersion = project.version.toString().replaceFirst("^v", "")
+        def versionParts = releaseVersion.split("\\.")
+        if (versionParts.length != 3 || versionParts.any { !it.isInteger() }) {
+            throw new GradleException("Expected a semantic Galaxy Space version such as 1.2.21, got: " + project.version)
+        }
+
+        versionFile.parentFile.mkdirs()
+        versionFile.text = """package galaxyspace;
+
+public final class GalaxySpaceBuildVersion {
+    public static final int MAJOR = ${versionParts[0]};
+    public static final int MINOR = ${versionParts[1]};
+    public static final int BUILD = ${versionParts[2]};
+    public static final String VERSION = "${releaseVersion}";
+
+    private GalaxySpaceBuildVersion() {
+    }
+}
+"""
+    }
+}
+
+compileJava.dependsOn generateGalaxySpaceBuildVersion
 
 minecraft {
     version = "1.7.10-10.13.4.1614-1.7.10"
