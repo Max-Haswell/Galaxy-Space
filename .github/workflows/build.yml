@@ -104,7 +104,7 @@ jobs:
           with urllib.request.urlopen(req) as r:
               releases = json.loads(r.read().decode())
 
-          max_patch = 22
+          max_patch = 23
           for rel in releases:
               m = re.match(r"^v?1\.2\.(\d+)$", rel.get("tag_name", ""))
               if m:
@@ -170,6 +170,9 @@ jobs:
           version="${REL_TAG#v}"
           for archive in "$server" "$client"; do
             javap -classpath "$archive" -constants galaxyspace.GalaxySpaceBuildVersion | grep -F "VERSION = \"$version\"" >/dev/null
+            for tier in 4 5 6; do
+              jar tf "$archive" | grep -Fx "galaxyspace/core/entity/rocket/EntityTier${tier}Rocket.class" >/dev/null
+            done
           done
           jar tf "$server" | grep -Fx 'META-INF/galaxyspace-server.properties' >/dev/null
           if jar tf "$client" | grep -q 'META-INF/galaxyspace-server.properties'; then
@@ -203,8 +206,7 @@ jobs:
 
           | # | Описание изменения | Коммит |
           |---|---|---|
-          | 1 | Для coremod Galaxy Space указана целевая версия Minecraft 1.7.10 | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
-          | 2 | Устранено дублирование страницы NASA Workbench с Galacticraft: штатная страница заменяется версией Galaxy Space без повторного ID | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
+          | 1 | Добавлены совместимые классы ракет 4–6 уровней в прежнем пакете для внешних интеграций Galaxy Space | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
 
           ---
 
