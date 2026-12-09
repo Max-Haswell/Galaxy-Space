@@ -46,9 +46,9 @@ jobs:
           def download_latest_asset(repo, match_fn, out_name, tag_prefix=None):
               if tag_prefix:
                   releases = fetch_json(f"https://api.github.com/repos/{repo}/releases?per_page=100")
-                  rel = next((r for r in releases if r["tag_name"].startswith(tag_prefix)), None)
+                  rel = next((r for r in releases if any(tag_prefix in a["name"] for a in r.get("assets", []))), None)
                   if not rel:
-                      raise RuntimeError(f"No release with tag prefix {tag_prefix} in {repo}")
+                      raise RuntimeError(f"No release with asset containing {tag_prefix} in {repo}")
               else:
                   rel = fetch_json(f"https://api.github.com/repos/{repo}/releases/latest")
               print(f"[{repo}] latest tag: {rel['tag_name']}")
@@ -73,7 +73,7 @@ jobs:
           download_latest_asset("Max-Haswell/Industrial-Craft-2", lambda n: n.endswith("-dev.jar"), "IndustrialCraft2-dev.jar")
 
           # 6. Mekanism Community Edition (1.7.10)
-          download_latest_asset("Thorfusion/Mekanism-Community-Edition", lambda n: n.endswith("-API.jar"), "Mekanism-CE-1.7.10-API.jar", tag_prefix="1.7.10-")
+          download_latest_asset("Thorfusion/Mekanism-Community-Edition", lambda n: "1.7.10" in n and n.endswith("-API.jar"), "Mekanism-CE-1.7.10-API.jar", tag_prefix="1.7.10")
 
           # 7. Thaumcraft (latest known 1.7.10 deobf)
           download("https://maven.mcmoddev.com/com/azanor/Thaumcraft/1.7.10-4.2.3.5/Thaumcraft-1.7.10-4.2.3.5-deobf.jar", "libs/Thaumcraft-1.7.10-4.2.3.5-deobf.jar")
