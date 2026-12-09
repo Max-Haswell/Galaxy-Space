@@ -100,6 +100,43 @@ jobs:
         with:
           gradle-version: '8.5'
 
+      - name: Determine next version
+        id: ver
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, re, urllib.request
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          headers = {"Accept": "application/vnd.github+json"}
+          token = os.environ.get("GH_TOKEN")
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          req = urllib.request.Request(f"https://api.github.com/repos/{repo}/releases?per_page=20", headers=headers)
+          with urllib.request.urlopen(req) as r:
+              releases = json.loads(r.read().decode())
+
+          max_patch = 15
+          for rel in releases:
+              m = re.match(r"^v?1\.2\.(\d+)$", rel.get("tag_name", ""))
+              if m:
+                  max_patch = max(max_patch, int(m.group(1)))
+
+          next_ver = f"1.2.{max_patch + 1}"
+          with open("build.gradle", "r", encoding="utf-8") as f:
+              bg = f.read()
+          bg = re.sub(r'version\s*=\s*"[^"]+"', f'version = "v{next_ver}"', bg, count=1)
+          with open("build.gradle", "w", encoding="utf-8") as f:
+              f.write(bg)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"tag=v{next_ver}\n")
+              out.write(f"title=Galaxy Space - v{next_ver}\n")
+          print(f"Next version: v{next_ver}")
+          EOF
+
       - name: Setup Forge workspace
         run: gradle setupCIWorkspace --no-daemon --stacktrace
 
