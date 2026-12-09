@@ -60,16 +60,32 @@ jobs:
           EOF
 
       - name: Setup Forge workspace
-        run: gradle setupCIWorkspace --no-daemon --stacktrace
+        run: ./gradlew setupCIWorkspace --no-daemon --stacktrace
 
-      - name: Build release JAR
-        run: gradle build --no-daemon --stacktrace
+      - name: Build server and client JARs
+        run: ./gradlew build --no-daemon --stacktrace
 
-      - name: Upload release JAR artifact
+      - name: Verify server/client variants
+        env:
+          REL_TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          server="build/libs/Galaxy.Space-${REL_TAG}-server.jar"
+          client="build/libs/Galaxy.Space-${REL_TAG}-client.jar"
+          test -f "$server"
+          test -f "$client"
+          jar tf "$server" | grep -Fx 'META-INF/galaxyspace-server.properties' >/dev/null
+          if jar tf "$client" | grep -q 'META-INF/galaxyspace-server.properties'; then
+            echo "Client JAR must not contain the server-only EventHelper requirement marker" >&2
+            exit 1
+          fi
+
+      - name: Upload server and client JAR artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: GalaxySpace-release-jar
-          path: build/libs/*.jar
+          name: GalaxySpace-${{ steps.ver.outputs.tag }}-server-client
+          path: |
+            build/libs/Galaxy.Space-${{ steps.ver.outputs.tag }}-server.jar
+            build/libs/Galaxy.Space-${{ steps.ver.outputs.tag }}-client.jar
           if-no-files-found: error
 
       - name: Generate release notes
@@ -77,36 +93,31 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REL_TAG: ${{ steps.ver.outputs.tag }}
         run: |
-          # Генерация описания релиза на русском языке
+          # Описание релиза и инструкции для двух вариантов Galaxy Space.
           python3 - <<'EOF'
-          import os, subprocess, sys
+          import os
 
-          try:
-              repo = os.environ["GITHUB_REPOSITORY"]
-              sha = os.environ["GITHUB_SHA"]
-              short_sha = sha[:7]
-              # Текст описания изменения на русском языке
-              msg_ru = "Обновление кода и исправления"
+          repo = os.environ["GITHUB_REPOSITORY"]
+          sha = os.environ["GITHUB_SHA"]
+          tag = os.environ["REL_TAG"]
+          short_sha = sha[:7]
+          notes = f"""### Внесённые изменения
 
-              notes = f"""### Внесённые изменения
+          | # | Описание изменения | Коммит |
+          |---|---|---|
+          | 1 | Серверная интеграция с EventHelper для защиты добычи и взаимодействия с блоками Galaxy Space | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
 
-              | # | Описание изменения | Коммит |
-              |---|---|---|
-              | 1 | {msg_ru} | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
+          ---
 
-              ---
+          ### Установка
 
-              ### Установка
-
-              1. Скачайте файл `Galaxy.Space-{os.environ.get('REL_TAG', '')}.jar` из раздела **Assets** ниже.
-              2. Поместите его в папку `mods/` вашего клиента или сервера Minecraft 1.7.10.
-              """
-              with open("release_notes.md", "w", encoding="utf-8") as f:
-                  f.write("\n".join(line.lstrip() for line in notes.splitlines()))
-              print("release_notes.md создан успешно (на русском)")
-          except Exception as e:
-              print(f"Ошибка: {e}", file=sys.stderr)
-              sys.exit(1)
+          1. **Клиент:** скачайте `Galaxy.Space-{tag}-client.jar` и поместите его в папку `mods/`. EventHelper на клиенте не требуется.
+          2. **Выделенный сервер:** скачайте `Galaxy.Space-{tag}-server.jar` и поместите его в папку `mods/`. Для серверной версии требуется EventHelper на сервере.
+          3. Используйте соответствующий файл для каждой стороны; обе версии предназначены для Minecraft 1.7.10.
+          """
+          with open("release_notes.md", "w", encoding="utf-8") as f:
+              f.write("\n".join(line.lstrip() for line in notes.splitlines()))
+          print("Русское описание релиза создано")
           EOF
         shell: bash
 
@@ -116,6 +127,8 @@ jobs:
           tag_name: ${{ steps.ver.outputs.tag }}
           name: ${{ steps.ver.outputs.title }}
           body_path: release_notes.md
-          files: build/libs/*.jar
+          files: |
+            build/libs/Galaxy.Space-${{ steps.ver.outputs.tag }}-server.jar
+            build/libs/Galaxy.Space-${{ steps.ver.outputs.tag }}-client.jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

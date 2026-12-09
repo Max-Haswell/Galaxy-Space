@@ -26,6 +26,7 @@ import galaxyspace.api.item.IJetpack;
 import galaxyspace.core.achievements.AchEvent;
 import galaxyspace.core.configs.GSConfigCore;
 import galaxyspace.core.handler.GSLightningStormHandler;
+import galaxyspace.core.integration.EventHelperCompat;
 import galaxyspace.core.network.packet.GSPacketSimple;
 import galaxyspace.core.network.packet.GSPacketSimple.GSEnumSimplePacket;
 import galaxyspace.core.prefab.entity.EntityEntryPod;
@@ -161,6 +162,15 @@ public class GSEventHandler {
 	public void onInteract(PlayerInteractEvent event)
 	{
 		ItemStack i = event.entityPlayer.inventory.getCurrentItem();
+
+		// Let EventHelper's protection plugins deny access to Galaxy Space blocks and machines.
+		if (!event.isCanceled() && !event.world.isRemote && event.action == Action.RIGHT_CLICK_BLOCK
+				&& EventHelperCompat.isGalaxySpaceBlock(event.world.getBlock(event.x, event.y, event.z))
+				&& EventHelperCompat.cantInteract(event.entityPlayer, event.world, i, event.x, event.y, event.z, event.face))
+		{
+			event.setCanceled(true);
+			return;
+		}
 
 		if(i != null && (event.action == event.action.RIGHT_CLICK_BLOCK || event.action == event.action.RIGHT_CLICK_AIR) && !event.world.isRemote) 
 			GalaxySpace.debug("" + GameData.getItemRegistry().getNameForObject(i.getItem()));

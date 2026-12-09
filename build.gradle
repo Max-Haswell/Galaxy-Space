@@ -48,15 +48,36 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     compileOnly('curse.maven:thaumcraft-223628:2227552') { transitive = false }
     compileOnly('curse.maven:cofh-core-69162:2388751') { transitive = false }
-    compileOnly('https://github.com/Max-Haswell/EventHelper/releases/download/1.7.10-1.13.8/EventHelper-v1.13.8.jar') { transitive = false }
 }
 
+// The standard jar task produces the server distribution. EventHelper's marker
+// is intentionally server-only so the client jar never requires EventHelper.
 jar {
+    archiveClassifier = 'server'
+    from('src/server/resources')
     manifest {
         attributes 'FMLCorePlugin': 'galaxyspace.core.hooks.GSHooksLoader'
         attributes 'FMLCorePluginContainsFMLMod': 'true'
     }
 }
+
+task clientJar(type: Jar, dependsOn: classes) {
+    from sourceSets.main.output
+    archiveClassifier = 'client'
+    manifest {
+        attributes 'FMLCorePlugin': 'galaxyspace.core.hooks.GSHooksLoader'
+        attributes 'FMLCorePluginContainsFMLMod': 'true'
+    }
+}
+
+// ForgeGradle automatically reobfuscates the standard server jar. Register
+// the additional client archive with the same mappings and compile classpath.
+tasks.getByName('reobf').reobf(tasks.getByName('clientJar')) { spec ->
+    spec.classpath = sourceSets.main.compileClasspath
+}
+
+// Ensure `gradle build` emits both reobfuscated distributable variants.
+tasks.getByName('build').dependsOn tasks.getByName('reobf')
 
 processResources {
     // This will ensure that this task is redone when the versions change.
@@ -91,4 +112,5 @@ task devJar(type: Jar) {
 artifacts {
     archives sourcesJar
     archives devJar
+    archives clientJar
 }

@@ -41,6 +41,7 @@ import galaxyspace.core.handler.GSFuelHandler;
 import galaxyspace.core.handler.GSGuiHandler;
 import galaxyspace.core.handler.GSOreGenOtherMods;
 import galaxyspace.core.handler.GSPlanetFogHandler;
+import galaxyspace.core.integration.EventHelperCompat;
 import galaxyspace.core.integration.minetweaker.GSMinetweakerConfig;
 import galaxyspace.core.network.packet.GalaxySpaceChannelHandler;
 import galaxyspace.core.prefab.entity.EntityEntryPod;
@@ -115,7 +116,7 @@ import net.minecraft.server.MinecraftServer;
 @Mod(
 		   modid = GalaxySpace.MODID,
 		   version = GalaxySpace.VERSION,
-		   dependencies = "required-after:GalacticraftCore@[3.0.12,); required-after:GalacticraftMars;",
+		   dependencies = "required-after:GalacticraftCore@[3.0.12,); required-after:GalacticraftMars; after:EventHelper;",
 		   name = GalaxySpace.MODID
 		)
 
@@ -147,6 +148,8 @@ public class GalaxySpace
     @EventHandler
     public void preInit(FMLPreInitializationEvent event) 
     {    	
+        EventHelperCompat.validateServerArtifact(event.getSide());
+
     	new GSConfigDimensions(new File(event.getModConfigurationDirectory(), "GalaxySpace/dimensions.conf"));
     	new GSConfigBiomes(new File(event.getModConfigurationDirectory(), "GalaxySpace/biomes.conf"));
     	new GSConfigSchematics(new File(event.getModConfigurationDirectory(), "GalaxySpace/schematics.conf"));

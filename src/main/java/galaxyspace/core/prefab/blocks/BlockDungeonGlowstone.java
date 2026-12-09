@@ -45,21 +45,6 @@ public class BlockDungeonGlowstone extends Block{
 	
     @Override
     public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase entity, ItemStack is) {
-        // Адаптация под EventHelper: проверка разрешения установки блока
-        if(!world.isRemote && entity instanceof net.minecraft.entity.player.EntityPlayer) {
-            try {
-                Class<?> ehClass = Class.forName("de.gamerforEA.eventhelper.api.EventUtils");
-                java.lang.reflect.Method cantPlace = ehClass.getMethod("cantPlace", net.minecraft.entity.player.EntityPlayer.class, int.class, int.class, int.class);
-                boolean blocked = (boolean) cantPlace.invoke(null, (net.minecraft.entity.player.EntityPlayer) entity, x, y, z);
-                if(blocked) {
-                    world.setBlockToAir(x, y, z);
-                    return;
-                }
-            } catch (Exception e) {
-                // EventHelper не установлен или метод изменился — продолжаем
-            }
-        }
-        super.onBlockPlacedBy(world, x, y, z, entity, is);
         world.setBlockMetadataWithNotify(x, y, z, is.getItemDamage(), 3);
     }
 
