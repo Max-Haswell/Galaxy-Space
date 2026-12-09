@@ -61,7 +61,7 @@ public class TileEntityAdvFuelLoader extends TileBaseElectricBlockWithInventory 
    {
       super.updateEntity();
 
-      if (!this.getWorld().isRemote) {
+      if (!this.getWorldObj().isRemote) {
          this.loadedFuelLastTick = false;
          FluidStack liquid;
          int amount;

@@ -57,9 +57,8 @@ jobs:
                   raise RuntimeError(f"No matching asset in {repo}@{rel['tag_name']}")
               download(asset["browser_download_url"], f"libs/{out_name}")
 
-          # 1. Galacticraft + MicdoodleCore (GTNH)
+          # 1. Galacticraft (GTNH unified: includes MicdoodleCore)
           download_latest_asset("GTNewHorizons/Galacticraft", lambda n: n.endswith("-dev.jar"), "Galacticraft-GTNH-dev.jar")
-          download_latest_asset("GTNH-Museum/MicdoodleCore", lambda n: n.endswith("-dev.jar"), "MicdoodleCore-GTNH-dev.jar")
 
           # 2. CodeChickenCore (GTNH: includes CodeChickenLib)
           download_latest_asset("GTNewHorizons/CodeChickenCore", lambda n: n.endswith("-dev.jar"), "CodeChickenCore-GTNH-dev.jar")

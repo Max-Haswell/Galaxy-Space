@@ -32,8 +32,22 @@ minecraft {
     runDir = "run" 
 }
 
+repositories {
+    mavenCentral()
+    maven {
+        name = "GTNH Maven"
+        url = "https://nexus.gtnewhorizons.com/repository/public/"
+    }
+    maven {
+        name = "cil"
+        url = "https://maven.cil.li/"
+    }
+}
+
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
+    compileOnly('thaumcraft:Thaumcraft:1.7.10-4.2.3.5:dev') { transitive = false }
+    compileOnly('curse.maven:cofh-lib-220333:2388748') { transitive = false }
 }
 
 jar {
