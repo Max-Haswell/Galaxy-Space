@@ -70,17 +70,21 @@ jobs:
           tail -n 30 build.log
           if [ "$status" -ne 0 ]; then
             python3 - <<'PY'
+          import re
           from pathlib import Path
           lines = Path("build.log").read_text(errors="replace").splitlines()
-          markers = ("* What went wrong:", "Execution failed for task", "Caused by:")
-          starts = [i for i, line in enumerate(lines) if any(marker in line for marker in markers)]
-          if starts:
-              start = starts[0]
-              excerpt = lines[start:start + 24]
+          error_indexes = [i for i, line in enumerate(lines) if re.search(r"\berror:", line, re.IGNORECASE)]
+          if error_indexes:
+              excerpt = []
+              for index in error_indexes[:15]:
+                  excerpt.extend(lines[max(0, index - 1):min(len(lines), index + 3)])
+              excerpt = list(dict.fromkeys(excerpt))[:60]
           else:
-              excerpt = lines[-60:]
+              markers = ("* What went wrong:", "Execution failed for task", "Caused by:")
+              starts = [i for i, line in enumerate(lines) if any(marker in line for marker in markers)]
+              excerpt = lines[starts[0]:starts[0] + 24] if starts else lines[-60:]
           for line in excerpt:
-              safe = line.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              safe = line.replace("%", "%25")
               print(f"::error title=Gradle build diagnostic::{safe}")
           PY
             exit "$status"
