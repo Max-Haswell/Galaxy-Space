@@ -25,7 +25,7 @@ sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = co
 
 version = "1.7.10-1.2.15"
 group= "galaxyspace"
-archivesBaseName = "../libs/${group}"
+archivesBaseName = "${group}"
 
 minecraft {
     version = "1.7.10-10.13.4.1614-1.7.10"
@@ -33,7 +33,7 @@ minecraft {
 }
 
 dependencies {
-    fileTree("libs")
+    compile fileTree(dir: 'libs', include: ['*.jar'])
 }
 
 jar {
