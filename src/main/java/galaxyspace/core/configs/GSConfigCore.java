@@ -31,6 +31,7 @@ public class GSConfigCore
     }
 
     public static boolean enableMusic;
+    public static boolean enableCheckVersion;
 
     public static boolean enableOverworldGeneration;
     public static boolean enableOresGeneration;
@@ -91,10 +92,6 @@ public class GSConfigCore
                 }
             }
 
-            // Drop the obsolete updater option from existing configs.
-            boolean removedLegacyVersionCheck = config.getCategory(Constants.CONFIG_CATEGORY_GENERAL).remove("enableCheckVersion") != null;
-            
-          
             prop = config.get(Constants.CONFIG_CATEGORY_DIMENSIONS, "enableOldSystems", enableOldSystems);
             prop.comment = "Enable/Disable Old Star Systems (Tau Ceti, Vega).";
             prop.setLanguageKey("gc.configgui.enableOldSystems").setRequiresMcRestart(true);
@@ -105,6 +102,12 @@ public class GSConfigCore
             prop.comment = "Enable/Disable new music on GS Planets/Moons.";
             prop.setLanguageKey("gc.configgui.enableMusic").setRequiresMcRestart(true);
             enableMusic = prop.getBoolean(true);
+            propOrder.add(prop.getName());
+
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableCheckVersion", true);
+            prop.comment = "Enable/Disable automatic Galaxy Space update check.";
+            prop.setLanguageKey("gc.configgui.enableCheckVersion").setRequiresMcRestart(true);
+            enableCheckVersion = prop.getBoolean(true);
             propOrder.add(prop.getName());
             
             prop = config.get(Constants.CONFIG_CATEGORY_DIMENSIONS, "enableRenderAtmosphere", true);
@@ -360,7 +363,7 @@ public class GSConfigCore
             
             config.setCategoryPropertyOrder(CATEGORY_GENERAL, propOrder);
 
-            if (config.hasChanged() || removedLegacyVersionCheck)
+            if (config.hasChanged())
             {
                 config.save();
             }

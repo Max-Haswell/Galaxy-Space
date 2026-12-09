@@ -59,6 +59,8 @@ achievement.rocket2gc.desc=製作一個2階火箭
 achievement.marsgc=大新聞：火星一號！
 achievement.marsgc.desc=登陸火星！
 
+menu.update=星空MOD有新版本!
+
 
 tile.MercuryGrunt.name=水星地表岩石
 tile.MercurySubGrunt.name=水星地底岩石

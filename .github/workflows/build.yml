@@ -206,7 +206,7 @@ jobs:
 
           | # | Описание изменения | Коммит |
           |---|---|---|
-          | 1 | Исправлена регистрация текстуры блока ледяной поверхности Проксимы Б | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
+          | 1 | Добавлена автоматическая проверка новых релизов Galaxy Space с отключением через настройку enableCheckVersion | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
 
           ---
 
