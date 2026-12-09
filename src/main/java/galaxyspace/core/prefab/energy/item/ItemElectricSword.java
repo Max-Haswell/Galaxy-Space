@@ -5,6 +5,7 @@ import java.util.List;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 
+import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import galaxyspace.GalaxySpace;
@@ -14,7 +15,6 @@ import micdoodle8.mods.galacticraft.api.item.IItemElectric;
 import micdoodle8.mods.galacticraft.core.energy.EnergyConfigHandler;
 import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
 import micdoodle8.mods.galacticraft.core.items.ItemBatteryInfinite;
-import micdoodle8.mods.galacticraft.core.util.Annotations.RuntimeInterface;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
@@ -166,31 +166,31 @@ public class ItemElectricSword extends ItemSword implements IItemElectric
         list.add(ElectricItemHelper.getWithCharge(new ItemStack(this), this.getMaxElectricityStored(new ItemStack(this))));
     }
     
-    @RuntimeInterface(clazz = "mekanism.api.energy.IEnergizedItem", modID = "Mekanism")
+    @Optional.Method(modid = "Mekanism")
     public double getEnergy(ItemStack itemStack)
     {
         return this.getElectricityStored(itemStack) * EnergyConfigHandler.TO_MEKANISM_RATIO;
     }
 
-    @RuntimeInterface(clazz = "mekanism.api.energy.IEnergizedItem", modID = "Mekanism")
+    @Optional.Method(modid = "Mekanism")
     public void setEnergy(ItemStack itemStack, double amount)
     {
         this.setElectricity(itemStack, (float) amount * EnergyConfigHandler.MEKANISM_RATIO);
     }
 
-    @RuntimeInterface(clazz = "mekanism.api.energy.IEnergizedItem", modID = "Mekanism")
+    @Optional.Method(modid = "Mekanism")
     public double getMaxEnergy(ItemStack itemStack)
     {
         return this.getMaxElectricityStored(itemStack) * EnergyConfigHandler.TO_MEKANISM_RATIO;
     }
 
-    @RuntimeInterface(clazz = "mekanism.api.energy.IEnergizedItem", modID = "Mekanism")
+    @Optional.Method(modid = "Mekanism")
     public double getMaxTransfer(ItemStack itemStack)
     {
         return this.transferMax * EnergyConfigHandler.TO_MEKANISM_RATIO;
     }
 
-    @RuntimeInterface(clazz = "mekanism.api.energy.IEnergizedItem", modID = "Mekanism")
+    @Optional.Method(modid = "Mekanism")
     public boolean canReceive(ItemStack itemStack)
     {
         return itemStack != null && !(itemStack.getItem() instanceof ItemBatteryInfinite);
@@ -198,25 +198,21 @@ public class ItemElectricSword extends ItemSword implements IItemElectric
 
     //For RF compatibility
     
-    @RuntimeInterface(clazz = "cofh.api.energy.IEnergyContainerItem", modID = "")
     public int receiveEnergy(ItemStack container, int maxReceive, boolean simulate)
     {
     	return (int) (this.recharge(container, maxReceive * EnergyConfigHandler.RF_RATIO, !simulate) / EnergyConfigHandler.RF_RATIO);
     }
     
-    @RuntimeInterface(clazz = "cofh.api.energy.IEnergyContainerItem", modID = "")
     public int extractEnergy(ItemStack container, int maxExtract, boolean simulate)
     {
     	return (int) (this.discharge(container, maxExtract / EnergyConfigHandler.TO_RF_RATIO, !simulate) * EnergyConfigHandler.TO_RF_RATIO);
     }
     
-    @RuntimeInterface(clazz = "cofh.api.energy.IEnergyContainerItem", modID = "")
     public int getEnergyStored(ItemStack container)
     {
     	return (int) (this.getElectricityStored(container) * EnergyConfigHandler.TO_RF_RATIO);
     }
     
-    @RuntimeInterface(clazz = "cofh.api.energy.IEnergyContainerItem", modID = "")
     public int getMaxEnergyStored(ItemStack container)
     {
     	return (int) (this.getMaxElectricityStored(container) * EnergyConfigHandler.TO_RF_RATIO);

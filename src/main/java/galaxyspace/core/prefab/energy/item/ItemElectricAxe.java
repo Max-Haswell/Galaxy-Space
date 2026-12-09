@@ -5,6 +5,7 @@ import java.util.List;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 
+import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import galaxyspace.GalaxySpace;
@@ -14,9 +15,6 @@ import micdoodle8.mods.galacticraft.api.item.IItemElectric;
 import micdoodle8.mods.galacticraft.core.energy.EnergyConfigHandler;
 import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
 import micdoodle8.mods.galacticraft.core.items.ItemBatteryInfinite;
-import micdoodle8.mods.galacticraft.core.util.Annotations.AltForVersion;
-import micdoodle8.mods.galacticraft.core.util.Annotations.RuntimeInterface;
-import micdoodle8.mods.galacticraft.core.util.Annotations.VersionSpecific;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
@@ -180,89 +178,85 @@ public class ItemElectricAxe extends ItemAxe implements IItemElectric
         list.add(ElectricItemHelper.getWithCharge(new ItemStack(this), this.getMaxElectricityStored(new ItemStack(this))));
     }
     
-    @RuntimeInterface(clazz = "mekanism.api.energy.IEnergizedItem", modID = "Mekanism")
+    @Optional.Method(modid = "Mekanism")
     public double getEnergy(ItemStack itemStack)
     {
         return this.getElectricityStored(itemStack) * EnergyConfigHandler.TO_MEKANISM_RATIO;
     }
 
-    @RuntimeInterface(clazz = "mekanism.api.energy.IEnergizedItem", modID = "Mekanism")
+    @Optional.Method(modid = "Mekanism")
     public void setEnergy(ItemStack itemStack, double amount)
     {
         this.setElectricity(itemStack, (float) amount * EnergyConfigHandler.MEKANISM_RATIO);
     }
 
-    @RuntimeInterface(clazz = "mekanism.api.energy.IEnergizedItem", modID = "Mekanism")
+    @Optional.Method(modid = "Mekanism")
     public double getMaxEnergy(ItemStack itemStack)
     {
         return this.getMaxElectricityStored(itemStack) * EnergyConfigHandler.TO_MEKANISM_RATIO;
     }
 
-    @RuntimeInterface(clazz = "mekanism.api.energy.IEnergizedItem", modID = "Mekanism")
+    @Optional.Method(modid = "Mekanism")
     public double getMaxTransfer(ItemStack itemStack)
     {
         return this.transferMax * EnergyConfigHandler.TO_MEKANISM_RATIO;
     }
 
-    @RuntimeInterface(clazz = "mekanism.api.energy.IEnergizedItem", modID = "Mekanism")
+    @Optional.Method(modid = "Mekanism")
     public boolean canReceive(ItemStack itemStack)
     {
         return itemStack != null && !(itemStack.getItem() instanceof ItemBatteryInfinite);
     }
 
-    /*@RuntimeInterface(clazz = "ic2.api.item.ISpecialElectricItem", modID = "IC2")
+    /*@Optional.Method(modid = "IC2")
 	public IElectricItemManager getManager(ItemStack itemstack)
 	{
 		return (IElectricItemManager)itemManagerIC2;
 	}*/
 
-    @RuntimeInterface(clazz = "ic2.api.item.ISpecialElectricItem", modID = "IC2")
+    @Optional.Method(modid = "IC2")
     public boolean canProvideEnergy(ItemStack itemStack)
     {
         return true;
     }
 
-    @RuntimeInterface(clazz = "ic2.api.item.ISpecialElectricItem", modID = "IC2")
+    @Optional.Method(modid = "IC2")
     public Item getChargedItem(ItemStack itemStack)
     {
         return itemStack.getItem();
     }
 
-    @RuntimeInterface(clazz = "ic2.api.item.ISpecialElectricItem", modID = "IC2")
+    @Optional.Method(modid = "IC2")
     public Item getEmptyItem(ItemStack itemStack)
     {
         return itemStack.getItem();
     }
 
-    @RuntimeInterface(clazz = "ic2.api.item.ISpecialElectricItem", modID = "IC2")
+    @Optional.Method(modid = "IC2")
     public int getTier(ItemStack itemStack)
     {
         return 1;
     }
 
-    @VersionSpecific(version = "[1.7.10]")
-    @RuntimeInterface(clazz = "ic2.api.item.ISpecialElectricItem", modID = "IC2")
+    @Optional.Method(modid = "IC2")
     public double getMaxCharge(ItemStack itemStack)
     {
         return this.getMaxElectricityStored(itemStack) / EnergyConfigHandler.IC2_RATIO;
     }
 
-    @AltForVersion(version = "[1.7.2]")
-    @RuntimeInterface(clazz = "ic2.api.item.ISpecialElectricItem", modID = "IC2")
+    @Optional.Method(modid = "IC2")
     public int getMaxChargeB(ItemStack itemStack)
     {
         return (int) (this.getMaxElectricityStored(itemStack) / EnergyConfigHandler.IC2_RATIO);
     }
 
-    @VersionSpecific(version = "[1.7.10]")
-    @RuntimeInterface(clazz = "ic2.api.item.ISpecialElectricItem", modID = "IC2")
+    @Optional.Method(modid = "IC2")
     public double getTransferLimit(ItemStack itemStack)
     {
         return this.transferMax * EnergyConfigHandler.TO_IC2_RATIO;
     }
 
-    @VersionSpecific(version = "[1.7.2]")
-    @RuntimeInterface(clazz = "ic2.api.item.ISpecialElectricItem", modID = "IC2")
+    @Optional.Method(modid = "IC2")
     public int getTransferLimitB(ItemStack itemStack)
     {
         return (int) (this.transferMax * EnergyConfigHandler.TO_IC2_RATIO);
