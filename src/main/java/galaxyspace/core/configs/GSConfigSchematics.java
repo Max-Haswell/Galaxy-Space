@@ -9,12 +9,17 @@ import java.util.List;
 import org.apache.logging.log4j.Level;
 
 import cpw.mods.fml.common.FMLLog;
+import cpw.mods.fml.common.Loader;
 import micdoodle8.mods.galacticraft.core.Constants;
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;
 
 public class GSConfigSchematics
 {
+    private static final int DEFAULT_SCHEMATIC_CONE_ID = 18;
+    private static final int PREVIOUS_DEFAULT_SCHEMATIC_CONE_ID = 11;
+    private static final String AMUN_RA_MOD_ID = "GalacticraftAmunRa";
+
     public static boolean loaded;
 
     static Configuration config;
@@ -30,7 +35,7 @@ public class GSConfigSchematics
 
     // DIMENSIONS
 
-    public static int idSchematicCone = 11;    
+    public static int idSchematicCone = DEFAULT_SCHEMATIC_CONE_ID;
     public static int idSchematicBody = 12; 
     public static int idSchematicEngine = 13; 
     public static int idSchematicBooster = 14; 
@@ -54,10 +59,17 @@ public class GSConfigSchematics
                 }
             }
             
-            prop = config.get(Constants.CONFIG_CATEGORY_SCHEMATIC, "idSchematicCone", 11);
-            prop.comment = "Schematic ID for Cone (Rocket Detail), must be unique.";
+            prop = config.get(Constants.CONFIG_CATEGORY_SCHEMATIC, "idSchematicCone", DEFAULT_SCHEMATIC_CONE_ID);
+            prop.comment = "Schematic ID for Cone (Rocket Detail), must be unique. Default 18 avoids Amun-Ra's default shuttle ID 11.";
             prop.setLanguageKey("gc.configgui.idSchematicCone");
-            idSchematicCone = prop.getInt(11);
+            idSchematicCone = prop.getInt(DEFAULT_SCHEMATIC_CONE_ID);
+            if (Loader.isModLoaded(AMUN_RA_MOD_ID) && idSchematicCone == PREVIOUS_DEFAULT_SCHEMATIC_CONE_ID)
+            {
+                // Migrate existing Galaxy Space configs that still use the old default,
+                // so Amun-Ra's default shuttleSchematicsId does not need to be changed.
+                idSchematicCone = DEFAULT_SCHEMATIC_CONE_ID;
+                prop.set(idSchematicCone);
+            }
             propOrder.add(prop.getName());
             
             prop = config.get(Constants.CONFIG_CATEGORY_SCHEMATIC, "idSchematicBody", 12);

@@ -104,7 +104,7 @@ jobs:
           with urllib.request.urlopen(req) as r:
               releases = json.loads(r.read().decode())
 
-          max_patch = 20
+          max_patch = 21
           for rel in releases:
               m = re.match(r"^v?1\.2\.(\d+)$", rel.get("tag_name", ""))
               if m:
@@ -203,7 +203,8 @@ jobs:
 
           | # | Описание изменения | Коммит |
           |---|---|---|
-          | 1 | Версия Galaxy Space в клиенте и списке модов теперь формируется из номера релиза | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
+          | 1 | Версия Galaxy Space в клиенте и списке модов синхронизирована с номером релиза | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
+          | 2 | ID схемы конуса Galaxy Space по умолчанию изменён с 11 на 18; старые конфиги автоматически обновляются при установленном Amun-Ra | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
 
           ---
 
