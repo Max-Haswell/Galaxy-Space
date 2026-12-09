@@ -170,7 +170,7 @@ jobs:
           version="${REL_TAG#v}"
           for archive in "$server" "$client"; do
             javap -classpath "$archive" -constants galaxyspace.GalaxySpaceBuildVersion | grep -F "VERSION = \"$version\"" >/dev/null
-            for tier in 4 5 6; do
+            for tier in 4 5 6 7; do
               jar tf "$archive" | grep -Fx "galaxyspace/core/entity/rocket/EntityTier${tier}Rocket.class" >/dev/null
             done
           done
@@ -206,7 +206,7 @@ jobs:
 
           | # | Описание изменения | Коммит |
           |---|---|---|
-          | 1 | Добавлена автоматическая проверка новых релизов Galaxy Space с отключением через настройку enableCheckVersion | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
+          | 1 | Добавлен совместимый алиас EntityTier7Rocket для обнаружения ракеты через прежний пакет Galaxy Space; игровой Tier 7 не регистрируется | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
 
           ---
 
