@@ -66,6 +66,21 @@ public class BlockFluidGS extends BlockFluidClassic
 	@Override
 	public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) 
 	{
+		// Адаптация под EventHelper: проверка разрешения взаимодействия с блоком (в данном случае — повреждение)
+		if(this.isDamaged && entity instanceof net.minecraft.entity.player.EntityPlayer) {
+			try {
+				Class<?> ehClass = Class.forName("de.gamerforEA.eventhelper.api.EventUtils");
+				java.lang.reflect.Method cantInteract = ehClass.getMethod("cantInteract", net.minecraft.entity.player.EntityPlayer.class, int.class, int.class, int.class);
+				boolean blocked = (boolean) cantInteract.invoke(null, (net.minecraft.entity.player.EntityPlayer) entity, (int)entity.posX, (int)entity.posY, (int)entity.posZ);
+				if(blocked) {
+					entity.motionX = 0; entity.motionY = 0; entity.motionZ = 0;
+					return;
+				}
+			} catch (Exception e) {
+				// EventHelper не установлен или метод изменился — продолжаем
+			}
+		}
+		
 		if(this.isDamaged)
 			entity.attackEntityFrom(DamageSource.generic, 0.5F);
 	}
