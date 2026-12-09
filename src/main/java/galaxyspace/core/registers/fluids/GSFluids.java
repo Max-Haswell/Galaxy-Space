@@ -1,6 +1,7 @@
 package galaxyspace.core.registers.fluids;
 
 import cpw.mods.fml.common.registry.GameRegistry;
+import galaxyspace.GalaxySpace;
 import galaxyspace.core.prefab.blocks.BlockFluidGS;
 import galaxyspace.core.prefab.items.ItemGSBucket;
 import galaxyspace.core.registers.items.GSItems;
@@ -113,8 +114,23 @@ public class GSFluids
         //FluidContainerRegistry.registerFluidContainer(new FluidContainerData(new FluidStack(Hydrogen2, FluidContainerRegistry.BUCKET_VOLUME), new ItemStack(GSItems.DetheriumBucket), new ItemStack(Items.bucket)));
         FluidContainerRegistry.registerFluidContainer(new FluidContainerData(new FluidStack(SulfurAcid, FluidContainerRegistry.BUCKET_VOLUME), new ItemStack(GSItems.SulfurAcidBucket), new ItemStack(Items.bucket)));
         FluidContainerRegistry.registerFluidContainer(new FluidContainerData(new FluidStack(Helium3, 1000), new ItemStack(GSItems.Helium3Canister, 1, 1), new ItemStack(GSItems.Helium3Canister, 1, ItemGSCanisterGeneric.EMPTY)));
-        
-        FluidContainerRegistry.registerFluidContainer(new FluidContainerData(new FluidStack(FluidRegistry.getFluid("hydrogen"), 1000), new ItemStack(GSItems.HydrogenCanister, 1, 1), new ItemStack(GCItems.oilCanister, 1, ItemCanisterGeneric.EMPTY)));
+	}
 
+	/**
+	 * Galacticraft Asteroids registers hydrogen during init, after Galaxy Space
+	 * has registered its other containers in preInit. Defer this mapping until
+	 * postInit, and skip it if the fluid is not present rather than passing null
+	 * to FluidStack.
+	 */
+	public static void registerOptionalHydrogenCanister() {
+		Fluid hydrogen = FluidRegistry.getFluid("hydrogen");
+		if (hydrogen == null) {
+			GalaxySpace.info("Fluid 'hydrogen' is not registered; skipping the optional Hydrogen Canister mapping.");
+			return;
+		}
+
+		FluidContainerRegistry.registerFluidContainer(new FluidContainerData(new FluidStack(hydrogen, 1000),
+				new ItemStack(GSItems.HydrogenCanister, 1, 1),
+				new ItemStack(GCItems.oilCanister, 1, ItemCanisterGeneric.EMPTY)));
 	}
 }

@@ -229,6 +229,8 @@ public class GalaxySpace
     @EventHandler
     public void postInit(FMLPostInitializationEvent event) {
 
+        GSFluids.registerOptionalHydrogenCanister();
+
     	proxy.postload();
     	
     	
