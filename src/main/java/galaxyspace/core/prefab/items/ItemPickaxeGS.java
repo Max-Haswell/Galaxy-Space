@@ -229,6 +229,19 @@ public class ItemPickaxeGS extends ItemPickaxe
      
         //if(!Minecraft.getMinecraft().isSingleplayer() && !world.isRemote && Loader.isModLoaded("EventHelper")) if(EventUtils.cantBreak(playerEntity, x, y, z)) return;
         
+        // Адаптация под EventHelper (Max-Haswell/EventHelper:1.7.10)
+        // Проверяем, разрешено ли разрушение блока плагинами через EventHelper
+        if(!Minecraft.getMinecraft().isSingleplayer() && !world.isRemote) {
+            try {
+                Class<?> ehClass = Class.forName("de.gamerforEA.eventhelper.api.EventUtils");
+                java.lang.reflect.Method cantBreak = ehClass.getMethod("cantBreak", net.minecraft.entity.player.EntityPlayer.class, int.class, int.class, int.class);
+                boolean blocked = (boolean) cantBreak.invoke(null, playerEntity, x, y, z);
+                if(blocked) return;
+            } catch (Exception e) {
+                // EventHelper не установлен или метод изменился — продолжаем обычную логику
+            }
+        }
+        
         // what?
         if(!(playerEntity instanceof EntityPlayerMP))
             return;
