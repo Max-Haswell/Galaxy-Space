@@ -169,6 +169,8 @@ jobs:
           |---|---|---|
           | 1 | {msg} | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
 
+          ---
+
           ### Установка
 
           1. Скачайте файл `Galaxy.Space-{os.environ.get('REL_TAG', '')}.jar` из раздела **Assets** ниже.
