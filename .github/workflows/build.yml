@@ -150,11 +150,40 @@ jobs:
           path: build/libs/*.jar
           if-no-files-found: error
 
+      - name: Generate release notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REL_TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          python3 - <<'EOF'
+          import os, subprocess
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          sha = os.environ["GITHUB_SHA"]
+          short_sha = sha[:7]
+          msg = subprocess.check_output(["git", "log", "-1", "--pretty=%s"], text=True).strip()
+
+          notes = f"""### Внесённые изменения
+
+          | # | Описание изменения | Коммит |
+          |---|---|---|
+          | 1 | {msg} | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
+
+          ### Установка
+
+          1. Скачайте файл `Galaxy.Space-{os.environ.get('REL_TAG', '')}.jar` из раздела **Assets** ниже.
+          2. Поместите его в папку `mods/` вашего клиента или сервера Minecraft 1.7.10.
+          """
+          with open("release_notes.md", "w", encoding="utf-8") as f:
+              f.write("\n".join(line.lstrip() for line in notes.splitlines()))
+          EOF
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
           name: ${{ steps.ver.outputs.title }}
+          body_path: release_notes.md
           files: build/libs/*.jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
