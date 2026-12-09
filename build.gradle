@@ -23,9 +23,9 @@ apply plugin: 'forge'
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8'
 
-version = "1.7.10-1.2.15"
+version = "v1.2.15"
 group= "galaxyspace"
-archivesBaseName = "${group}"
+archivesBaseName = "Galaxy.Space"
 
 minecraft {
     version = "1.7.10-10.13.4.1614-1.7.10"
