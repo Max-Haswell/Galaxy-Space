@@ -180,6 +180,7 @@ jobs:
               """
               with open("release_notes.md", "w", encoding="utf-8") as f:
                   f.write("\n".join(line.lstrip() for line in notes.splitlines()))
+              print("release_notes.md создан успешно")
           except Exception as e:
               print(f"Ошибка: {e}", file=sys.stderr)
               sys.exit(1)
