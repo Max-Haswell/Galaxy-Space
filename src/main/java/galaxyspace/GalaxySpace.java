@@ -7,6 +7,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
 
 import org.apache.logging.log4j.Level;
@@ -103,6 +104,7 @@ import galaxyspace.systems.SolarSystem.planets.venus.entities.EntityEvolvedFireS
 import galaxyspace.systems.SolarSystem.planets.venus.entities.EntityEvolvedFireSpider;
 import galaxyspace.systems.TCetiSystem.TauCetiSystemBodies;
 import galaxyspace.systems.VegaSystem.VegaSystemBodies;
+import micdoodle8.mods.galacticraft.api.recipe.ISchematicPage;
 import micdoodle8.mods.galacticraft.api.recipe.SchematicRegistry;
 import micdoodle8.mods.galacticraft.core.util.CreativeTabGC;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
@@ -176,7 +178,6 @@ public class GalaxySpace
 		proxy.preload();
 						
 		GameRegistry.registerFuelHandler(new GSFuelHandler());
-		SchematicRegistry.registerSchematicRecipe(new SchematicAdd());
 		// --------------------------------
 		
 		proxy.register_event(new GSEventHandler());
@@ -201,7 +202,9 @@ public class GalaxySpace
 
     @EventHandler
     public void init(FMLInitializationEvent event)
-    {  
+    {
+        this.replaceGalacticraftSchematicAddPage();
+
     	proxy.load();    	
     	proxy.register_event(new GSOreGenOtherMods());
     	proxy.register_event(new AchEvent());
@@ -258,6 +261,21 @@ public class GalaxySpace
     	
     }
     
+    private void replaceGalacticraftSchematicAddPage()
+    {
+        Iterator<ISchematicPage> pages = SchematicRegistry.schematicRecipes.iterator();
+        while (pages.hasNext())
+        {
+            ISchematicPage page = pages.next();
+            if (page.getClass() == micdoodle8.mods.galacticraft.core.schematic.SchematicAdd.class)
+            {
+                pages.remove();
+            }
+        }
+
+        SchematicRegistry.registerSchematicRecipe(new SchematicAdd());
+    }
+
 	private void registerEntities()
     {
         this.registerCreatures();

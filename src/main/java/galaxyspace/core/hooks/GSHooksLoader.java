@@ -1,8 +1,10 @@
 package galaxyspace.core.hooks;
 
+import cpw.mods.fml.relauncher.IFMLLoadingPlugin.MCVersion;
 import galaxyspace.core.hooklib.minecraft.HookLoader;
 import galaxyspace.core.hooklib.minecraft.PrimaryClassTransformer;
 
+@MCVersion("1.7.10")
 public class GSHooksLoader extends HookLoader{
 
 	@Override

@@ -104,7 +104,7 @@ jobs:
           with urllib.request.urlopen(req) as r:
               releases = json.loads(r.read().decode())
 
-          max_patch = 21
+          max_patch = 22
           for rel in releases:
               m = re.match(r"^v?1\.2\.(\d+)$", rel.get("tag_name", ""))
               if m:
@@ -203,8 +203,8 @@ jobs:
 
           | # | Описание изменения | Коммит |
           |---|---|---|
-          | 1 | Версия Galaxy Space в клиенте и списке модов синхронизирована с номером релиза | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
-          | 2 | ID схемы конуса Galaxy Space по умолчанию изменён с 11 на 18; старые конфиги автоматически обновляются при установленном Amun-Ra | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
+          | 1 | Для coremod Galaxy Space указана целевая версия Minecraft 1.7.10 | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
+          | 2 | Устранено дублирование страницы NASA Workbench с Galacticraft: штатная страница заменяется версией Galaxy Space без повторного ID | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
 
           ---
 

@@ -23,7 +23,7 @@ apply plugin: 'forge'
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8'
 
-version = "v1.2.21"
+version = "v1.2.22"
 group= "galaxyspace"
 archivesBaseName = "Galaxy.Space"
 
