@@ -49,56 +49,63 @@ public class ContainerModificationTable extends Container{
     }
     
     @Override
-    public ItemStack transferStackInSlot(EntityPlayer par1EntityPlayer, int par1)
+    public ItemStack transferStackInSlot(EntityPlayer player, int slotIndex)
     {
-        ItemStack var2 = null;
-        Slot var3 = (Slot) this.inventorySlots.get(par1);
-
-        if (var3 != null && var3.getHasStack())
+        if (slotIndex < 0 || slotIndex >= this.inventorySlots.size())
         {
-            ItemStack var4 = var3.getStack();
-            var2 = var4.copy();
+            return null;
+        }
 
-            if (par1 <= 0)
-            {
-                if (!this.mergeItemStack(var4, 0, 35, true))
-                {
-                    return null;
-                }
+        Slot slot = (Slot) this.inventorySlots.get(slotIndex);
+        if (slot == null || !slot.getHasStack())
+        {
+            return null;
+        }
 
-                if (par1 == 1)
-                {
-                	var3.onSlotChange(var4, var2);
-                }
-            }
-            else
-            {
-                if (var4.getItem() instanceof IModificationItem)
-                {
-                    if (!this.mergeItemStack(var4, 0, 1, false))
-                    {
-                        return null;
-                    }
-                }                
-            }
+        ItemStack source = slot.getStack();
+        ItemStack original = source.copy();
 
-            if (var4.stackSize == 0)
-            {
-                var3.putStack((ItemStack) null);
-            }
-            else
-            {
-                var3.onSlotChanged();
-            }
-
-            if (var4.stackSize == var2.stackSize)
+        if (slotIndex == 0)
+        {
+            if (!this.mergeItemStack(source, 1, this.inventorySlots.size(), true))
             {
                 return null;
             }
-
-            var3.onPickupFromSlot(par1EntityPlayer, var4);
+        }
+        else if (source.getItem() instanceof IModificationItem)
+        {
+            if (!this.mergeItemStack(source, 0, 1, false))
+            {
+                return null;
+            }
+        }
+        else if (slotIndex < 28)
+        {
+            if (!this.mergeItemStack(source, 28, this.inventorySlots.size(), false))
+            {
+                return null;
+            }
+        }
+        else if (!this.mergeItemStack(source, 1, 28, false))
+        {
+            return null;
         }
 
-        return var2;
+        if (source.stackSize == 0)
+        {
+            slot.putStack(null);
+        }
+        else
+        {
+            slot.onSlotChanged();
+        }
+
+        if (source.stackSize == original.stackSize)
+        {
+            return null;
+        }
+
+        slot.onPickupFromSlot(player, source);
+        return original;
     }
 }

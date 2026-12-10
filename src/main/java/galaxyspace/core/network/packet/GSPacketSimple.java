@@ -402,13 +402,12 @@ public class GSPacketSimple extends Packet implements IPacket
             {
                 if (canInstall && stack.getTagCompound().getInteger(ItemSpaceArmors.mod_count) > 0)
                 {
-                    boolean consumed = false;
-                    for (ItemStack ingredient : module.getItemsForModule())
-                    {
-                        consumed = GSEventHandler.consumeItemStack(playerBase, playerBase.inventory, ingredient);
-                    }
+                    ItemStack[] ingredients = module.getItemsForModule();
+                    boolean consumed = playerBase.capabilities.isCreativeMode
+                            || GSEventHandler.consumeItemStacksAtomically(playerBase, playerBase.inventory,
+                                    ingredients);
 
-                    if (consumed || playerBase.capabilities.isCreativeMode)
+                    if (consumed)
                     {
                         stack.getTagCompound().setBoolean(tag, true);
                         stack.getTagCompound().setInteger(ItemSpaceArmors.mod_count,
@@ -423,9 +422,27 @@ public class GSPacketSimple extends Packet implements IPacket
             {
                 if (!playerBase.capabilities.isCreativeMode)
                 {
-                    for (ItemStack ingredient : module.getItemsForModule())
+                    ItemStack[] ingredients = module.getItemsForModule();
+                    if (ingredients != null)
                     {
-                        playerBase.inventory.addItemStackToInventory(ingredient);
+                        for (ItemStack ingredient : ingredients)
+                        {
+                            if (ingredient == null || ingredient.stackSize <= 0)
+                            {
+                                continue;
+                            }
+
+                            ItemStack refund = ingredient.copy();
+                            playerBase.inventory.addItemStackToInventory(refund);
+                            if (refund.stackSize > 0)
+                            {
+                                playerBase.dropPlayerItemWithRandomChoice(refund, false);
+                            }
+                        }
+                    }
+                    if (playerBase.openContainer != null)
+                    {
+                        playerBase.openContainer.detectAndSendChanges();
                     }
                 }
 

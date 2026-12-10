@@ -993,6 +993,96 @@ public class GSEventHandler {
 		   return false;
 		}
 
+	/**
+	 * Consume every requirement only if the whole recipe is available. The
+	 * simulation also accounts for multiple requirements matching the same
+	 * inventory stack (for example duplicate ingredients or wildcard damage).
+	 */
+	public static boolean consumeItemStacksAtomically(EntityPlayer player, IInventory inventory,
+			ItemStack[] requirements) {
+		if (player == null || inventory == null || requirements == null) {
+			return false;
+		}
+
+		int slotCount = inventory.getSizeInventory();
+		ItemStack[] originalStacks = new ItemStack[slotCount];
+		int[] originalSizes = new int[slotCount];
+		int[] remainingInSlot = new int[slotCount];
+		int[] consumeFromSlot = new int[slotCount];
+		for (int slot = 0; slot < slotCount; slot++) {
+			ItemStack stack = inventory.getStackInSlot(slot);
+			originalStacks[slot] = stack;
+			if (stack != null) {
+				originalSizes[slot] = Math.max(0, stack.stackSize);
+				remainingInSlot[slot] = originalSizes[slot];
+			}
+		}
+
+		// Match exact-damage ingredients first so a wildcard requirement cannot
+		// consume the only stack that can satisfy a more specific requirement.
+		for (int pass = 0; pass < 2; pass++) {
+			for (ItemStack requirement : requirements) {
+				if (requirement == null || requirement.stackSize < 0) {
+					return false;
+				}
+				boolean wildcard = requirement.getItemDamage() == OreDictionary.WILDCARD_VALUE;
+				if ((pass == 0 && wildcard) || (pass == 1 && !wildcard) || requirement.stackSize == 0) {
+					continue;
+				}
+
+				int remaining = requirement.stackSize;
+				for (int slot = 0; slot < slotCount && remaining > 0; slot++) {
+					ItemStack candidate = originalStacks[slot];
+					if (candidate == null || remainingInSlot[slot] <= 0
+							|| !isItemStackEqual(candidate, requirement)) {
+						continue;
+					}
+
+					int amount = Math.min(remaining, remainingInSlot[slot]);
+					remainingInSlot[slot] -= amount;
+					consumeFromSlot[slot] += amount;
+					remaining -= amount;
+				}
+				if (remaining > 0) {
+					return false;
+				}
+			}
+		}
+
+		boolean consumedAny = false;
+		for (int slot = 0; slot < slotCount; slot++) {
+			if (consumeFromSlot[slot] <= 0) {
+				continue;
+			}
+			ItemStack current = inventory.getStackInSlot(slot);
+			if (current != originalStacks[slot] || current == null || current.stackSize != originalSizes[slot]) {
+				return false;
+			}
+			consumedAny = true;
+		}
+
+		for (int slot = 0; slot < slotCount; slot++) {
+			if (consumeFromSlot[slot] <= 0) {
+				continue;
+			}
+			ItemStack current = inventory.getStackInSlot(slot);
+			int remaining = originalSizes[slot] - consumeFromSlot[slot];
+			if (remaining <= 0) {
+				inventory.setInventorySlotContents(slot, null);
+			} else {
+				current.stackSize = remaining;
+			}
+		}
+
+		if (consumedAny) {
+			inventory.markDirty();
+			if (player.openContainer != null) {
+				player.openContainer.detectAndSendChanges();
+			}
+		}
+		return true;
+	}
+
 	public static int getAmount(IInventory inventory, ItemStack stack) {
 		   int amount = 0;
 		   for (int i = 0; i < inventory.getSizeInventory(); i++) {
