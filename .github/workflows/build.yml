@@ -221,9 +221,11 @@ jobs:
 
           ### Установка
 
-          1. **Клиент:** скачайте `Galaxy.Space-{tag}-client.jar` и поместите его в папку `mods/`. EventHelper на клиенте не требуется.
-          2. **Выделенный сервер:** скачайте `Galaxy.Space-{tag}-server.jar` и поместите его в папку `mods/`. Для серверной версии требуется EventHelper на сервере.
-          3. Используйте соответствующий файл для каждой стороны; обе версии предназначены для Minecraft 1.7.10.
+          1. Установите Minecraft 1.7.10 и совместимый Forge (сборка Galaxy Space использует Forge 10.13.4.1614).
+          2. **Клиент:** скачайте `Galaxy.Space-{tag}-client.jar` и поместите его в папку `mods/`.
+          3. **Выделенный сервер:** скачайте `Galaxy.Space-{tag}-server.jar` и поместите его в папку `mods/` вместо клиентского JAR.
+          4. Установите EventHelper на сервер. Клиентской сборке Galaxy Space EventHelper не требуется.
+          5. Удалите предыдущие версии Galaxy Space из соответствующих папок `mods/` и перезапустите клиент и сервер.
           """
           with open("release_notes.md", "w", encoding="utf-8") as f:
               f.write("\n".join(line.lstrip() for line in notes.splitlines()))
