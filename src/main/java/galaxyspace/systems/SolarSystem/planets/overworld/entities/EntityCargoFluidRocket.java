@@ -76,11 +76,12 @@ public class EntityCargoFluidRocket extends EntityAutoRocket implements IRocketT
     {
         if (this.launchPhase == EnumLaunchPhase.LAUNCHED.ordinal() && this.hasValidFuel())
         {
-            double motionScalar = this.timeSinceLaunch / 250;
+            double motionScalar = this.timeSinceLaunch / 250.0D;
 
-            motionScalar = Math.min(motionScalar, 1);
+            motionScalar = Math.min(motionScalar, 1.0D);
 
-            double modifier = this.cargoTank.getFluidAmount() / 10000;
+            // Keep the cargo weight modifier non-zero when the tank is empty or contains less than 10 buckets.
+            double modifier = Math.max(this.cargoTank.getFluidAmount() / 10000.0D, 1.0D);
             motionScalar *= 5.0D / modifier;
 
             if (!this.landing)
@@ -254,8 +255,11 @@ public class EntityCargoFluidRocket extends EntityAutoRocket implements IRocketT
             		else
             		{
             			GCLog.info("Error: failed to recreate the cargo rocket in landing mode on target planet.");
-            			e.setDead();
-            			this.setDead();
+				if (e != null)
+				{
+					e.setDead();
+				}
+				this.setDead();
             		}
             		return;
                 }

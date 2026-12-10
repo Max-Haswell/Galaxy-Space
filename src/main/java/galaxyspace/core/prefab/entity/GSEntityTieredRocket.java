@@ -1,5 +1,6 @@
 package galaxyspace.core.prefab.entity;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
 
@@ -40,9 +41,9 @@ public abstract class GSEntityTieredRocket extends EntityAutoRocket implements I
     public EnumRocketType rocketType;
     public float rumble;
     public int launchCooldown;
-    private ArrayList<BlockVec3> preGenList = new ArrayList();
+    private ArrayList<BlockVec3> preGenList = new ArrayList<BlockVec3>();
     private Iterator<BlockVec3> preGenIterator = null;
-    static boolean preGenInProgress = false;
+    private static WeakReference<GSEntityTieredRocket> preGenOwner = new WeakReference<GSEntityTieredRocket>(null);
     
     public GSEntityTieredRocket(World par1World)
     {
@@ -78,6 +79,7 @@ public abstract class GSEntityTieredRocket extends EntityAutoRocket implements I
     @Override
     public void setDead()
     {
+        this.clearPlanetsPreGen();
         if (!this.isDead)
         	super.setDead();
 
@@ -105,8 +107,55 @@ public abstract class GSEntityTieredRocket extends EntityAutoRocket implements I
         }
     }
 
+    private void clearPlanetsPreGen()
+    {
+        this.preGenIterator = null;
+        this.preGenList.clear();
+        if (GSEntityTieredRocket.preGenOwner.get() == this)
+        {
+            GSEntityTieredRocket.preGenOwner = new WeakReference<GSEntityTieredRocket>(null);
+        }
+    }
+
+    private static boolean isPreGenOwnerActive(MinecraftServer mcserver)
+    {
+        GSEntityTieredRocket owner = GSEntityTieredRocket.preGenOwner.get();
+        if (owner == null || mcserver == null || mcserver.worldServers == null)
+        {
+            return false;
+        }
+
+        World ownerWorld = owner.worldObj;
+        return !owner.isDead
+                && ownerWorld != null
+                && ownerWorld.provider != null
+                && mcserver.worldServerForDimension(ownerWorld.provider.dimensionId) == ownerWorld
+                && ownerWorld.getLoadedEntityList().contains(owner);
+    }
+
     private void initiatePlanetsPreGen(int cx, int cz)
     {
+        MinecraftServer mcserver = FMLCommonHandler.instance().getMinecraftServerInstance();
+        GSEntityTieredRocket owner = GSEntityTieredRocket.preGenOwner.get();
+        if (mcserver == null || mcserver.worldServers == null)
+        {
+            if (owner != null)
+            {
+                owner.clearPlanetsPreGen();
+            }
+            return;
+        }
+
+        if (this.preGenIterator != null && owner == this)
+        {
+            return;
+        }
+
+        if (owner != null && !GSEntityTieredRocket.isPreGenOwnerActive(mcserver))
+        {
+            owner.clearPlanetsPreGen();
+            owner = null;
+        }
         this.preGenList.clear();
 
         //Pre-generate terrain on all possible destination planets if the destination is not being controlled by a Launch Controller
@@ -117,7 +166,7 @@ public abstract class GSEntityTieredRocket extends EntityAutoRocket implements I
         //These will be done: 2 chunks per tick during IGNITE phase (so 800 chunks during the 20 second launch countdown)
         //then the ones that are left 1 chunk per tick during flight (normally flight will last more than 450 ticks)
         //If the server is at less than 20tps then maybe some of the outermost chunks won't be pre-generated but that's probably OK
-        if (this.destinationFrequency == -1 && !GSEntityTieredRocket.preGenInProgress)
+        if (this.destinationFrequency == -1 && owner == null)
         {
             ArrayList<Integer> toPreGen = new ArrayList();
             for (Planet planet : GalaxyRegistry.getRegisteredPlanets().values())
@@ -160,7 +209,7 @@ public abstract class GSEntityTieredRocket extends EntityAutoRocket implements I
                     }
                 }
                 this.preGenIterator = this.preGenList.iterator();
-                GSEntityTieredRocket.preGenInProgress = true;
+                GSEntityTieredRocket.preGenOwner = new WeakReference<GSEntityTieredRocket>(this);
             }
         }
         else
@@ -212,31 +261,40 @@ public abstract class GSEntityTieredRocket extends EntityAutoRocket implements I
 
             if (this.preGenIterator != null)
             {
-                if (this.preGenIterator.hasNext())
+                MinecraftServer mcserver = FMLCommonHandler.instance().getMinecraftServerInstance();
+                // The server can be temporarily unavailable when a single-player world is opened to LAN.
+                if (mcserver == null || mcserver.worldServers == null)
                 {
-                    MinecraftServer mcserver = FMLCommonHandler.instance().getMinecraftServerInstance();
-                    //mcserver can be null if client switches to a LAN server
-                    if (mcserver != null)
+                    this.clearPlanetsPreGen();
+                }
+                else if (this.preGenIterator.hasNext())
+                {
+                    BlockVec3 coords = this.preGenIterator.next();
+                    World w = mcserver.worldServerForDimension(coords.y);
+                    if (w != null)
                     {
-	                	BlockVec3 coords = this.preGenIterator.next();
-	                    World w = mcserver.worldServerForDimension(coords.y);
+                        w.getChunkFromChunkCoords(coords.x, coords.z);
+                    }
+
+                    // Pregen a second chunk if still on launchpad (low strain on server).
+                    if (this.launchPhase != EnumLaunchPhase.LAUNCHED.ordinal() && this.preGenIterator.hasNext())
+                    {
+                        coords = this.preGenIterator.next();
+                        w = mcserver.worldServerForDimension(coords.y);
                         if (w != null)
                         {
                             w.getChunkFromChunkCoords(coords.x, coords.z);
-                            //Pregen a second chunk if still on launchpad (low strain on server)
-                            if (this.launchPhase != EnumLaunchPhase.LAUNCHED.ordinal() && this.preGenIterator.hasNext())
-                            {
-                                coords = this.preGenIterator.next();
-                                w = mcserver.worldServerForDimension(coords.y);
-                                w.getChunkFromChunkCoords(coords.x, coords.z);
-                            }
                         }
+                    }
+
+                    if (!this.preGenIterator.hasNext())
+                    {
+                        this.clearPlanetsPreGen();
                     }
                 }
                 else
                 {
-                    this.preGenIterator = null;
-                    GSEntityTieredRocket.preGenInProgress = false;
+                    this.clearPlanetsPreGen();
                 }
             }
         }
@@ -359,9 +417,12 @@ public abstract class GSEntityTieredRocket extends EntityAutoRocket implements I
                     		        ((EntityAutoRocket)e).setWaitForPlayer(false);
                     		    }
                     		    else {
-                    		        GCLog.info("Error: failed to recreate the unmanned rocket in landing mode on target planet.");
-                    		        e.setDead();
-                    		        this.setDead();
+					    GCLog.info("Error: failed to recreate the unmanned rocket in landing mode on target planet.");
+					    if (e != null)
+					    {
+					        e.setDead();
+					    }
+					    this.setDead();
                     		    }
                     		}
                     		return;
