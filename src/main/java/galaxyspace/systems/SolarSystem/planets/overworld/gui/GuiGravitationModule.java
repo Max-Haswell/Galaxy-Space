@@ -283,7 +283,7 @@ public class GuiGravitationModule extends GuiContainerGC implements ITextBoxCall
             // this is ridiculous
             return;
         }
-        if(newValue < 0) {
+        if (Double.isNaN(newValue) || newValue < 1.0D || newValue > 16.0D || newValue != Math.floor(newValue)) {
             return;
         }
         

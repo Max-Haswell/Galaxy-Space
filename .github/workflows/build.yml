@@ -206,16 +206,19 @@ jobs:
           # Описание релиза и инструкции для двух вариантов Galaxy Space.
           python3 - <<'EOF'
           import os
+          import subprocess
 
           repo = os.environ["GITHUB_REPOSITORY"]
           sha = os.environ["GITHUB_SHA"]
           tag = os.environ["REL_TAG"]
           short_sha = sha[:7]
+          summary = subprocess.check_output(["git", "log", "-1", "--pretty=%s"], text=True).strip()
+          summary = summary.replace("|", "\\|").replace("\n", " ")
           notes = f"""### Внесённые изменения
 
           | # | Описание изменения | Коммит |
           |---|---|---|
-          | 1 | Добавлена runtime-совместимость со старой интеграцией Galacticraft: поиск неподдерживаемых Tier 7/8 отключён, топливо регистрируется для реальных ракет Galaxy Space Tier 4–6; заглушки не добавляются | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
+          | 1 | {summary} | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
 
           ---
 

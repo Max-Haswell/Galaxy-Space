@@ -1,6 +1,7 @@
 package galaxyspace.core.network.packet;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -15,11 +16,14 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import galaxyspace.GalaxySpace;
 import galaxyspace.api.item.IModificationItem;
-import galaxyspace.api.tile.ITileEffects;
 import galaxyspace.core.client.gui.screen.GSGuiCelestialSelection;
 import galaxyspace.core.events.GSEventHandler;
 import galaxyspace.core.prefab.items.modules.ItemModule;
+import galaxyspace.core.util.GSCelestialTravelFuel;
 import galaxyspace.core.util.GSUtils;
+import galaxyspace.systems.SolarSystem.planets.overworld.inventory.ContainerGravitationModule;
+import galaxyspace.systems.SolarSystem.planets.overworld.inventory.ContainerLiquidSeparator;
+import galaxyspace.systems.SolarSystem.planets.overworld.inventory.ContainerModificationTable;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.armor.ItemSpaceArmors;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGravitationModule;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityLiquidSeparator;
@@ -29,6 +33,7 @@ import io.netty.channel.ChannelHandlerContext;
 import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
 import micdoodle8.mods.galacticraft.api.galaxies.GalaxyRegistry;
 import micdoodle8.mods.galacticraft.api.galaxies.Satellite;
+import micdoodle8.mods.galacticraft.api.world.IGalacticraftWorldProvider;
 import micdoodle8.mods.galacticraft.api.vector.BlockVec3;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.entities.player.GCPlayerStats;
@@ -48,6 +53,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.network.INetHandler;
 import net.minecraft.network.Packet;
 import net.minecraft.network.PacketBuffer;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.WorldProvider;
 import net.minecraft.world.WorldServer;
@@ -97,23 +103,48 @@ public class GSPacketSimple extends Packet implements IPacket
 
     public GSPacketSimple(GSEnumSimplePacket packetType, Object... data)
     {
-        this(packetType, Arrays.asList(data));
+        this(packetType, data == null ? null : Arrays.asList(data));
     }
 
     public GSPacketSimple(GSEnumSimplePacket packetType, List<Object> data)
     {
-        if (packetType.getDecodeClasses().length != data.size())
+        if (packetType == null)
         {
-          new RuntimeException().printStackTrace();
+            throw new IllegalArgumentException("Packet type must not be null");
+        }
+        if (data == null)
+        {
+            throw new IllegalArgumentException("Packet data must not be null for " + packetType);
+        }
+
+        Class<?>[] decodeClasses = packetType.getDecodeClasses();
+        if (decodeClasses.length != data.size())
+        {
+            throw new IllegalArgumentException("Packet " + packetType + " expects " + decodeClasses.length
+                    + " values, got " + data.size());
+        }
+        for (int i = 0; i < decodeClasses.length; i++)
+        {
+            Object value = data.get(i);
+            if (value == null || !decodeClasses[i].isInstance(value))
+            {
+                throw new IllegalArgumentException("Packet " + packetType + " value " + i + " must be "
+                        + decodeClasses[i].getSimpleName());
+            }
         }
 
         this.type = packetType;
-        this.data = data;
+        this.data = new ArrayList<Object>(data);
     }
 
     @Override
     public void encodeInto(ChannelHandlerContext context, ByteBuf buffer)
     {
+        if (this.type == null || this.data == null)
+        {
+            throw new IllegalStateException("Cannot encode an uninitialized Galaxy Space packet");
+        }
+
         buffer.writeInt(this.type.ordinal());
 
         try
@@ -122,31 +153,75 @@ public class GSPacketSimple extends Packet implements IPacket
         }
         catch (IOException e)
         {
-            e.printStackTrace();
+            throw new IllegalStateException("Unable to encode packet " + this.type, e);
         }
     }
 
     @Override
     public void decodeInto(ChannelHandlerContext context, ByteBuf buffer)
     {
-        this.type = GSEnumSimplePacket.values()[buffer.readInt()];
+        if (buffer == null || buffer.readableBytes() < 4)
+        {
+            throw new IllegalArgumentException("Galaxy Space packet is missing its type ordinal");
+        }
+
+        int ordinal = buffer.readInt();
+        GSEnumSimplePacket[] packetTypes = GSEnumSimplePacket.values();
+        if (ordinal < 0 || ordinal >= packetTypes.length)
+        {
+            throw new IllegalArgumentException("Invalid Galaxy Space packet type ordinal: " + ordinal);
+        }
+        this.type = packetTypes[ordinal];
 
         try
         {
-            if (this.type.getDecodeClasses().length > 0)
+            this.data = NetworkUtil.decodeData(this.type.getDecodeClasses(), buffer);
+            this.validateDecodedData();
+            if (buffer.isReadable())
             {
-                this.data = NetworkUtil.decodeData(this.type.getDecodeClasses(), buffer);
-            }
-            if (buffer.readableBytes() > 0)
-            {
-                GCLog.severe("Galacticraft packet length problem for packet type " + this.type.toString());
+                throw new IllegalArgumentException("Unexpected trailing bytes in packet " + this.type);
             }
         }
         catch (Exception e)
         {
-            System.err.println("[Galacticraft] Error handling simple packet type: " + this.type.toString() + " " + buffer.toString());
-            e.printStackTrace();
+            this.data = null;
+            throw new IllegalArgumentException("Unable to decode Galaxy Space packet " + this.type, e);
         }
+    }
+
+    private void validateDecodedData()
+    {
+        if (this.type == GSEnumSimplePacket.C_UPDATE_DIMENSION_LIST)
+        {
+            // NetworkUtil expands Integer[] values into separate list entries.
+            if (this.data.size() != 4 || !(this.data.get(0) instanceof String)
+                    || !(this.data.get(1) instanceof String) || !(this.data.get(2) instanceof Integer)
+                    || !(this.data.get(3) instanceof Integer))
+            {
+                throw new IllegalArgumentException("Invalid dimension-list packet payload");
+            }
+            return;
+        }
+
+        Class<?>[] decodeClasses = this.type.getDecodeClasses();
+        if (this.data.size() != decodeClasses.length)
+        {
+            throw new IllegalArgumentException("Packet " + this.type + " expects " + decodeClasses.length
+                    + " decoded values, got " + this.data.size());
+        }
+        for (int i = 0; i < decodeClasses.length; i++)
+        {
+            if (!decodeClasses[i].isInstance(this.data.get(i)))
+            {
+                throw new IllegalArgumentException("Unexpected value type in packet " + this.type + " at " + i);
+            }
+        }
+    }
+
+    private static boolean isTileAtPosition(TileEntity tile, BlockVec3 pos, EntityPlayer player)
+    {
+        return tile != null && pos != null && player != null && tile.worldObj == player.worldObj
+                && tile.xCoord == pos.x && tile.yCoord == pos.y && tile.zCoord == pos.z;
     }
 
     @SideOnly(Side.CLIENT)
@@ -264,164 +339,250 @@ public class GSPacketSimple extends Packet implements IPacket
         }
         
         GCPlayerStats stats = GCPlayerStats.get(playerBase);
-        TileEntity tileEntity;
-        
+
         switch (this.type)
         {
-	        case S_UPDATE_NBT_ITEM_ON_GUI:
-	        	BlockVec3 pos = (BlockVec3) this.data.get(0);
-	        	String tag = (String) this.data.get(1);
-	        	boolean turn = false;
-	        	boolean consumed = false;
-	        	
-	        	tileEntity = pos.getTileEntity(playerBase.worldObj);
-	        	if(tileEntity instanceof TileEntityModificationTable) 
-	        	{
-	        		
-		        	ItemStack stack = ((TileEntityModificationTable)tileEntity).getStackInSlot(0); 
-		        	boolean check = true;
-		        	ItemModule get_module = null;
-		        	
-		        	if(stack.getItem() instanceof IModificationItem)
-		        	{
-			        	for(ItemModule module : GSUtils.getListModule())
-						{
-			        		if(module.getName().equals(tag)) {
-		        				get_module = module;
-		        				break;
-		        			}
-						}
-		        	}
-		        	if(get_module != null) {
-		        		if(get_module.getForrbidenModules() != null)
-			        		for(ItemModule forb_module : get_module.getForrbidenModules())
-			        		{
-			        			if(stack.getTagCompound().hasKey(forb_module.getName())) { 
-			        				check = false;
-			        				break;
-			        			}
-			        		}
-		        		
-		        		if(!stack.getTagCompound().hasKey(tag) || !stack.getTagCompound().getBoolean(tag))
-		        			turn = true;
-		        		else if (stack.getTagCompound().hasKey(tag))
-		        			turn = false;
-		       
-		        		if(turn) 
-		        		{
-			        		if(check && stack.getTagCompound().getInteger(ItemSpaceArmors.mod_count) > 0) {
-			        			
-			        			for(ItemStack con : get_module.getItemsForModule()) {					        		
-					        		consumed = GSEventHandler.consumeItemStack(playerBase, playerBase.inventory, con);					        		
-					        	}
-			        			
-			        			if(consumed || playerBase.capabilities.isCreativeMode) {
-					        		ItemStack copied = stack;
-				            	
-					        		copied.getTagCompound().setBoolean(tag, true);
-					        		copied.getTagCompound().setInteger(ItemSpaceArmors.mod_count, copied.getTagCompound().getInteger(ItemSpaceArmors.mod_count) - 1);
-					        		((TileEntityModificationTable)tileEntity).setInventorySlotContents(0, copied);
-					        		tileEntity.markDirty();
-			    	        		playerBase.worldObj.markBlockForUpdate(tileEntity.xCoord, tileEntity.yCoord, tileEntity.zCoord);   
-					        	}
-			        		}
-		        		}
-		        		else
-				        {
-				        	if(!playerBase.capabilities.isCreativeMode)
-					        	for(ItemStack con : get_module.getItemsForModule()) {
-					        		playerBase.inventory.addItemStackToInventory(con);
-					        	}
-				        	
-				        	ItemStack copied = stack;
-				        	copied.getTagCompound().removeTag(tag);
-				        	copied.getTagCompound().setInteger(ItemSpaceArmors.mod_count, copied.getTagCompound().getInteger(ItemSpaceArmors.mod_count) + 1);
-				        	((TileEntityModificationTable)tileEntity).setInventorySlotContents(0, copied);
-			        		tileEntity.markDirty();
-			        		playerBase.worldObj.markBlockForUpdate(tileEntity.xCoord, tileEntity.yCoord, tileEntity.zCoord); 
-				        }
-		        	}		        	
-	        	}	        
-	        	break; 
-	        case S_UPDATE_NBT_ITEM_IN_ARMOR: 
-	        	Integer armor_slot = (Integer) this.data.get(0);
-	        	tag = (String) this.data.get(1);
-	        	
-	        	ItemStack armor = playerBase.inventory.armorInventory[armor_slot];
-		        if(armor != null && armor.getItem() instanceof ItemSpaceArmors) {
-		        	ItemStack copied = armor;
-		        	copied.getTagCompound().setBoolean(tag, !copied.getTagCompound().getBoolean(tag));
-		        	playerBase.inventory.armorInventory[armor_slot] = copied;  
-		        	//GalaxySpace.debug(copied.getTagCompound().toString());
-	        	}
-	        	break;
-	        case S_CHANGE_FLIGHT_STATE:
-	        	Boolean state = (Boolean) this.data.get(0);
-	        	GSEventHandler.enableFlight(player, state);
-	        	break;	        	
-	        case S_GRAVITY_RADIUS:
-	            pos = (BlockVec3) this.data.get(0);
-	            Integer strength = (Integer) this.data.get(1);
-	        
-	            tileEntity = pos.getTileEntity(playerBase.worldObj);
-	            if(tileEntity instanceof TileEntityGravitationModule) {
-	                ((TileEntityGravitationModule)tileEntity).setGravityRadius(strength);
-	                tileEntity.markDirty();
-	                playerBase.worldObj.markBlockForUpdate(tileEntity.xCoord, tileEntity.yCoord, tileEntity.zCoord);
-	            }
-	            break;
-	        case S_REVERSE_SEPATATOR:
-	        	BlockVec3 posSep = (BlockVec3) this.data.get(0);
-	            
-	            tileEntity = posSep.getTileEntity(playerBase.worldObj);
-	            if(tileEntity instanceof TileEntityLiquidSeparator) {
-	            	((TileEntityLiquidSeparator)tileEntity).setReverse(!((TileEntityLiquidSeparator)tileEntity).getReverse());
-	            	tileEntity.markDirty();
-	                playerBase.worldObj.markBlockForUpdate(tileEntity.xCoord, tileEntity.yCoord, tileEntity.zCoord);
-	              
-	            }
-	        	break;
-	        case S_ON_ADVANCED_GUI_CLICKED_INT:
-	            TileEntity tile1 = player.worldObj.getTileEntity((Integer) this.data.get(1), (Integer) this.data.get(2), (Integer) this.data.get(3));
-	            
-	            switch ((Integer) this.data.get(0))
-	            {
-	            	case 6:
-	            		if (tile1 instanceof ITileEffects)
-	            		{
-	            			ITileEffects distributor = (ITileEffects) tile1;
-	            			distributor.setEffectsVisible((Integer) this.data.get(4) == 1);
-	            		}
-	            		break;
-	            }
-	            break;
-	        case S_TELEPORT_ENTITY:
-	            try
-	            {
-	                final WorldProvider provider = WorldUtil.getProviderForNameServer((String) this.data.get(0));
-	                final Integer dim = provider.dimensionId;
-	                GCLog.info("Found matching world (" + dim.toString() + ") for name: " + (String) this.data.get(0));
-	
-	                if (playerBase.worldObj instanceof WorldServer)
-	                {
-	                    final WorldServer world = (WorldServer) playerBase.worldObj;
-	
-	                    WorldUtil.transferEntityToDimension(playerBase, dim, world);
-	                }
-	
-	                stats.teleportCooldown = 10;
-	                stats.fuelLevel = (Integer) this.data.get(1);
-	                
-	                GalacticraftCore.packetPipeline.sendTo(new PacketSimple(EnumSimplePacket.C_CLOSE_GUI, new Object[] { }), playerBase);
-	            }
-	            catch (final Exception e)
-	            {
-	                GCLog.severe("Error occurred when attempting to transfer entity to dimension: " + (String) this.data.get(0));
-	                e.printStackTrace();
-	            }
-	            break;
-	        default:
-	            break;
+        case S_UPDATE_NBT_ITEM_ON_GUI:
+        {
+            BlockVec3 pos = (BlockVec3) this.data.get(0);
+            String tag = (String) this.data.get(1);
+            if (!(playerBase.openContainer instanceof ContainerModificationTable))
+            {
+                break;
+            }
+
+            ContainerModificationTable container = (ContainerModificationTable) playerBase.openContainer;
+            TileEntityModificationTable table = container.getTileEntity();
+            if (!isTileAtPosition(table, pos, playerBase) || !container.canInteractWith(playerBase))
+            {
+                break;
+            }
+
+            ItemStack stack = table.getStackInSlot(0);
+            if (stack == null)
+            {
+                break;
+            }
+            if (!stack.hasTagCompound())
+            {
+                stack.setTagCompound(new NBTTagCompound());
+            }
+
+            ItemModule module = null;
+            if (stack.getItem() instanceof IModificationItem)
+            {
+                for (ItemModule candidate : GSUtils.getListModule())
+                {
+                    if (candidate.getName().equals(tag))
+                    {
+                        module = candidate;
+                        break;
+                    }
+                }
+            }
+            if (module == null)
+            {
+                break;
+            }
+
+            boolean canInstall = true;
+            if (module.getForrbidenModules() != null)
+            {
+                for (ItemModule forbiddenModule : module.getForrbidenModules())
+                {
+                    if (stack.getTagCompound().hasKey(forbiddenModule.getName()))
+                    {
+                        canInstall = false;
+                        break;
+                    }
+                }
+            }
+
+            if (!stack.getTagCompound().getBoolean(tag))
+            {
+                if (canInstall && stack.getTagCompound().getInteger(ItemSpaceArmors.mod_count) > 0)
+                {
+                    boolean consumed = false;
+                    for (ItemStack ingredient : module.getItemsForModule())
+                    {
+                        consumed = GSEventHandler.consumeItemStack(playerBase, playerBase.inventory, ingredient);
+                    }
+
+                    if (consumed || playerBase.capabilities.isCreativeMode)
+                    {
+                        stack.getTagCompound().setBoolean(tag, true);
+                        stack.getTagCompound().setInteger(ItemSpaceArmors.mod_count,
+                                stack.getTagCompound().getInteger(ItemSpaceArmors.mod_count) - 1);
+                        table.setInventorySlotContents(0, stack);
+                        table.markDirty();
+                        playerBase.worldObj.markBlockForUpdate(table.xCoord, table.yCoord, table.zCoord);
+                    }
+                }
+            }
+            else
+            {
+                if (!playerBase.capabilities.isCreativeMode)
+                {
+                    for (ItemStack ingredient : module.getItemsForModule())
+                    {
+                        playerBase.inventory.addItemStackToInventory(ingredient);
+                    }
+                }
+
+                stack.getTagCompound().removeTag(tag);
+                stack.getTagCompound().setInteger(ItemSpaceArmors.mod_count,
+                        stack.getTagCompound().getInteger(ItemSpaceArmors.mod_count) + 1);
+                table.setInventorySlotContents(0, stack);
+                table.markDirty();
+                playerBase.worldObj.markBlockForUpdate(table.xCoord, table.yCoord, table.zCoord);
+            }
+            break;
+        }
+        case S_UPDATE_NBT_ITEM_IN_ARMOR:
+        {
+            int armorSlot = (Integer) this.data.get(0);
+            String tag = (String) this.data.get(1);
+            ItemStack[] armorInventory = playerBase.inventory.armorInventory;
+            if (armorSlot < 0 || armorSlot >= armorInventory.length || armorSlot >= ItemSpaceArmors.suit_buttons.length)
+            {
+                break;
+            }
+
+            String expectedTag = ItemSpaceArmors.suit_buttons[ItemSpaceArmors.suit_buttons.length - 1 - armorSlot];
+            if (!expectedTag.equals(tag))
+            {
+                break;
+            }
+
+            ItemStack armor = armorInventory[armorSlot];
+            if (armor != null && armor.getItem() instanceof ItemSpaceArmors)
+            {
+                if (!armor.hasTagCompound())
+                {
+                    armor.setTagCompound(new NBTTagCompound());
+                }
+                armor.getTagCompound().setBoolean(tag, !armor.getTagCompound().getBoolean(tag));
+                playerBase.inventory.markDirty();
+            }
+            break;
+        }
+        case S_CHANGE_FLIGHT_STATE:
+            GSEventHandler.enableFlight(player, (Boolean) this.data.get(0));
+            break;
+        case S_GRAVITY_RADIUS:
+        {
+            BlockVec3 pos = (BlockVec3) this.data.get(0);
+            int radius = (Integer) this.data.get(1);
+            if (radius < 1 || radius > 16 || !(playerBase.openContainer instanceof ContainerGravitationModule))
+            {
+                break;
+            }
+
+            ContainerGravitationModule container = (ContainerGravitationModule) playerBase.openContainer;
+            TileEntityGravitationModule gravitationModule = container.getTileEntity();
+            if (!isTileAtPosition(gravitationModule, pos, playerBase) || !container.canInteractWith(playerBase))
+            {
+                break;
+            }
+
+            gravitationModule.setGravityRadius(radius);
+            gravitationModule.markDirty();
+            playerBase.worldObj.markBlockForUpdate(gravitationModule.xCoord, gravitationModule.yCoord,
+                    gravitationModule.zCoord);
+            break;
+        }
+        case S_REVERSE_SEPATATOR:
+        {
+            BlockVec3 pos = (BlockVec3) this.data.get(0);
+            if (!(playerBase.openContainer instanceof ContainerLiquidSeparator))
+            {
+                break;
+            }
+
+            ContainerLiquidSeparator container = (ContainerLiquidSeparator) playerBase.openContainer;
+            TileEntityLiquidSeparator separator = container.getTileEntity();
+            if (!isTileAtPosition(separator, pos, playerBase) || !container.canInteractWith(playerBase))
+            {
+                break;
+            }
+
+            separator.setReverse(!separator.getReverse());
+            separator.markDirty();
+            playerBase.worldObj.markBlockForUpdate(separator.xCoord, separator.yCoord, separator.zCoord);
+            break;
+        }
+        case S_ON_ADVANCED_GUI_CLICKED_INT:
+        {
+            int action = (Integer) this.data.get(0);
+            if (action != 6 || !(playerBase.openContainer instanceof ContainerGravitationModule))
+            {
+                break;
+            }
+
+            BlockVec3 pos = new BlockVec3((Integer) this.data.get(1), (Integer) this.data.get(2),
+                    (Integer) this.data.get(3));
+            ContainerGravitationModule container = (ContainerGravitationModule) playerBase.openContainer;
+            TileEntityGravitationModule gravitationModule = container.getTileEntity();
+            if (!isTileAtPosition(gravitationModule, pos, playerBase) || !container.canInteractWith(playerBase))
+            {
+                break;
+            }
+
+            gravitationModule.setEffectsVisible((Integer) this.data.get(4) == 1);
+            gravitationModule.markDirty();
+            playerBase.worldObj.markBlockForUpdate(gravitationModule.xCoord, gravitationModule.yCoord,
+                    gravitationModule.zCoord);
+            break;
+        }
+        case S_TELEPORT_ENTITY:
+        {
+            if (!stats.usingPlanetSelectionGui)
+            {
+                break;
+            }
+            // Consume the one-time authorization before processing the request to prevent replay.
+            stats.usingPlanetSelectionGui = false;
+            String destinationName = (String) this.data.get(0);
+
+            try
+            {
+                final WorldProvider provider = WorldUtil.getProviderForNameServer(destinationName);
+                if (provider == null || !WorldUtil.getPossibleDimensionsForSpaceshipTier(stats.spaceshipTier, playerBase)
+                        .contains(provider.dimensionId))
+                {
+                    GCLog.severe("Player " + playerBase.getGameProfile().getName()
+                            + " requested an unavailable destination: " + destinationName);
+                    break;
+                }
+
+                CelestialBody destination = provider instanceof IGalacticraftWorldProvider
+                        ? ((IGalacticraftWorldProvider) provider).getCelestialBody()
+                        : null;
+                int remainingFuel = GSCelestialTravelFuel.calculateRemainingFuel(playerBase.worldObj.provider,
+                        destination, stats.fuelLevel, stats.spaceshipTier);
+                final Integer dim = provider.dimensionId;
+                GCLog.info("Found matching world (" + dim.toString() + ") for name: " + destinationName);
+
+                if (playerBase.worldObj instanceof WorldServer)
+                {
+                    final WorldServer world = (WorldServer) playerBase.worldObj;
+                    WorldUtil.transferEntityToDimension(playerBase, dim, world);
+                }
+
+                stats.teleportCooldown = 10;
+                stats.fuelLevel = remainingFuel;
+                GalacticraftCore.packetPipeline.sendTo(new PacketSimple(EnumSimplePacket.C_CLOSE_GUI, new Object[] {}),
+                        playerBase);
+            }
+            catch (final Exception e)
+            {
+                GCLog.severe("Error occurred when attempting to transfer entity to dimension: " + destinationName);
+                e.printStackTrace();
+            }
+            break;
+        }
+        default:
+            break;
         }
     }
 

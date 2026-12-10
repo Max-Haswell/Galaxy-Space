@@ -53,6 +53,11 @@ public class ContainerGravitationModule extends Container
         return this.tileEntity.isUseableByPlayer(par1EntityPlayer);
     }
 
+    public TileEntityGravitationModule getTileEntity()
+    {
+        return this.tileEntity;
+    }
+
     /**
      * Called to transfer a stack from one inventory to the other eg. when shift
      * clicking.

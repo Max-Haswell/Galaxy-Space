@@ -177,7 +177,9 @@ public class TileEntityModificationTable extends TileEntityAdvanced implements I
 
 	@Override
 	public boolean isUseableByPlayer(EntityPlayer player) {
-		return true;
+		return player != null && this.worldObj != null && player.worldObj == this.worldObj
+				&& this.worldObj.getTileEntity(this.xCoord, this.yCoord, this.zCoord) == this
+				&& player.getDistanceSq(this.xCoord + 0.5D, this.yCoord + 0.5D, this.zCoord + 0.5D) <= 64.0D;
 	}
 
 

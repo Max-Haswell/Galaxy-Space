@@ -40,7 +40,12 @@ public class ContainerModificationTable extends Container{
     @Override
     public boolean canInteractWith(EntityPlayer par1EntityPlayer)
     {
-        return this.tileEntity.isUseableByPlayer(par1EntityPlayer);
+        return this.tileEntity != null && this.tileEntity.isUseableByPlayer(par1EntityPlayer);
+    }
+
+    public TileEntityModificationTable getTileEntity()
+    {
+        return this.tileEntity;
     }
     
     @Override

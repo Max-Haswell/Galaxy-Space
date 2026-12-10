@@ -284,7 +284,7 @@ public class TileEntityGravitationModule extends TileBaseElectricBlockWithInvent
 	
 	public void setGravityRadius(int radius)
 	{
-		this.radius = radius;
+		this.radius = Math.max(1, Math.min(16, radius));
 	}
 	
 	public int getGravityRadius()

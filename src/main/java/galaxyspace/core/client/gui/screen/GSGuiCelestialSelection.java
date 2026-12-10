@@ -8,6 +8,7 @@ import galaxyspace.api.BodiesHelper;
 import galaxyspace.api.dimension.IAdvancedSpace;
 import galaxyspace.core.configs.GSConfigCore;
 import galaxyspace.core.network.packet.GSPacketSimple;
+import galaxyspace.core.util.GSCelestialTravelFuel;
 import galaxyspace.core.util.astronomy.AstronomyUtil;
 import java.nio.FloatBuffer;
 import java.util.ArrayList;
@@ -910,8 +911,9 @@ extends GuiCelestialSelection {
                         if (((Planet)this.selectedBody).getParentSolarSystem().getMainStar().getName().contains("omega")) {
                             this.tierneed = 7;
                         }
-                        int fuelcount = 0;
-                        this.fuelSet = (fuelcount = (int)Math.round((double)this.fuelRocketLevel - (double)this.fuelRocketLevel * (dist / (double)this.currenttier))) > 0 ? fuelcount : 0;
+                        this.fuelSet = GSCelestialTravelFuel.calculateRemainingFuel(
+                                this.mc.thePlayer.worldObj.provider, this.selectedBody, this.fuelRocketLevel,
+                                this.currenttier);
                     } else if (!(this.selectedBody instanceof Star) && this.selectedBody instanceof IChildBody) {
                         if (this.mc.thePlayer.worldObj.provider instanceof IGalacticraftWorldProvider) {
                             CelestialBody body = ((IGalacticraftWorldProvider)this.mc.thePlayer.worldObj.provider).getCelestialBody();
@@ -944,8 +946,9 @@ extends GuiCelestialSelection {
                         if (((IChildBody)this.selectedBody).getParentPlanet().getParentSolarSystem().getMainStar().getName().contains("omega")) {
                             this.tierneed = 7;
                         }
-                        int fuelcount = 0;
-                        this.fuelSet = (fuelcount = (int)Math.round((double)this.fuelRocketLevel - (double)this.fuelRocketLevel * (dist / (double)this.currenttier) * 1.2000000476837158)) > 0 ? fuelcount : 0;
+                        this.fuelSet = GSCelestialTravelFuel.calculateRemainingFuel(
+                                this.mc.thePlayer.worldObj.provider, this.selectedBody, this.fuelRocketLevel,
+                                this.currenttier);
                     }
                 }
                 this.zLevel = 0.0f;
