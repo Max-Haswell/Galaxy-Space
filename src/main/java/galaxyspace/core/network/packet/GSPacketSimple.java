@@ -220,7 +220,7 @@ public class GSPacketSimple extends Packet implements IPacket
 
     private static boolean isTileAtPosition(TileEntity tile, BlockVec3 pos, EntityPlayer player)
     {
-        return tile != null && pos != null && player != null && tile.worldObj == player.worldObj
+        return tile != null && pos != null && player != null && tile.getWorld() == player.worldObj
                 && tile.xCoord == pos.x && tile.yCoord == pos.y && tile.zCoord == pos.z;
     }
 

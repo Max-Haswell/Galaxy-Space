@@ -31,7 +31,7 @@ public final class GSCelestialTravelFuel
 
         if (destination instanceof IChildBody)
         {
-            double distance = distanceToChildBody(sourceProvider, (IChildBody) destination);
+            double distance = distanceToChildBody(sourceProvider, destination);
             return applyFuelCost(fuelLevel, distance, rocketTier, MOON_TRAVEL_FUEL_FACTOR);
         }
 
@@ -53,8 +53,12 @@ public final class GSCelestialTravelFuel
         }
         else if (sourceBody instanceof IChildBody)
         {
-            IChildBody sourceMoon = (IChildBody) sourceBody;
-            sourceOrbit = sourceMoon.getParentPlanet().getRelativeDistanceFromCenter().unScaledDistance;
+            Planet sourceParent = ((IChildBody) sourceBody).getParentPlanet();
+            if (sourceParent == null)
+            {
+                return 0.0D;
+            }
+            sourceOrbit = sourceParent.getRelativeDistanceFromCenter().unScaledDistance;
             distance = orbitalDistance(sourceOrbit, destination.getRelativeDistanceFromCenter().unScaledDistance)
                     + sourceBody.getRelativeDistanceFromCenter().unScaledDistance / 100.0F;
         }
@@ -67,31 +71,40 @@ public final class GSCelestialTravelFuel
         return distance;
     }
 
-    private static double distanceToChildBody(WorldProvider sourceProvider, IChildBody destination)
+    private static double distanceToChildBody(WorldProvider sourceProvider, CelestialBody destination)
     {
+        IChildBody destinationChild = (IChildBody) destination;
+        Planet destinationParent = destinationChild.getParentPlanet();
+        if (destinationParent == null)
+        {
+            return 0.0D;
+        }
+
         CelestialBody sourceBody = getCelestialBody(sourceProvider);
+        float destinationOrbit = destinationParent.getRelativeDistanceFromCenter().unScaledDistance;
+        float destinationDistance = destination.getRelativeDistanceFromCenter().unScaledDistance;
         float sourceOrbit;
-        float destinationOrbit = destination.getParentPlanet().getRelativeDistanceFromCenter().unScaledDistance;
         double distance = 0.0D;
 
         if (sourceBody instanceof Planet)
         {
             sourceOrbit = sourceBody.getRelativeDistanceFromCenter().unScaledDistance;
-            distance = orbitalDistance(sourceOrbit, destinationOrbit)
-                    + destination.getRelativeDistanceFromCenter().unScaledDistance / 100.0F;
+            distance = orbitalDistance(sourceOrbit, destinationOrbit) + destinationDistance / 100.0F;
         }
         else if (sourceBody instanceof IChildBody)
         {
-            IChildBody sourceMoon = (IChildBody) sourceBody;
-            sourceOrbit = sourceMoon.getParentPlanet().getRelativeDistanceFromCenter().unScaledDistance;
-            distance = orbitalDistance(sourceOrbit, destinationOrbit)
-                    + destination.getRelativeDistanceFromCenter().unScaledDistance / 100.0F;
+            Planet sourceParent = ((IChildBody) sourceBody).getParentPlanet();
+            if (sourceParent == null)
+            {
+                return 0.0D;
+            }
+            sourceOrbit = sourceParent.getRelativeDistanceFromCenter().unScaledDistance;
+            distance = orbitalDistance(sourceOrbit, destinationOrbit) + destinationDistance / 100.0F;
         }
         else if (!isGalacticraftProvider(sourceProvider))
         {
             sourceOrbit = GalacticraftCore.planetOverworld.getRelativeDistanceFromCenter().unScaledDistance;
-            distance = orbitalDistance(sourceOrbit, destinationOrbit)
-                    + destination.getRelativeDistanceFromCenter().unScaledDistance / 100.0F;
+            distance = orbitalDistance(sourceOrbit, destinationOrbit) + destinationDistance / 100.0F;
         }
 
         return distance;
