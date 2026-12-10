@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -205,20 +207,70 @@ jobs:
         run: |
           # Описание релиза и инструкции для двух вариантов Galaxy Space.
           python3 - <<'EOF'
+          import json
           import os
+          import re
           import subprocess
+          import urllib.request
 
           repo = os.environ["GITHUB_REPOSITORY"]
           sha = os.environ["GITHUB_SHA"]
           tag = os.environ["REL_TAG"]
-          short_sha = sha[:7]
-          summary = subprocess.check_output(["git", "log", "-1", "--pretty=%s"], text=True).strip()
-          summary = summary.replace("|", "\\|").replace("\n", " ")
+          headers = {"Accept": "application/vnd.github+json"}
+          token = os.environ.get("GH_TOKEN")
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          request = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/releases?per_page=100", headers=headers)
+          with urllib.request.urlopen(request) as response:
+              releases = json.loads(response.read().decode("utf-8"))
+
+          version_pattern = re.compile(r"^v?1\.2\.(\d+)$")
+          published_versions = []
+          for release in releases:
+              if release.get("draft") or release.get("prerelease"):
+                  continue
+              match = version_pattern.match(release.get("tag_name", ""))
+              if match:
+                  published_versions.append((int(match.group(1)), release["tag_name"]))
+
+          previous_tag = max(published_versions)[1] if published_versions else None
+          if previous_tag and subprocess.call(
+                  ["git", "rev-parse", "--verify", "--quiet", previous_tag + "^{commit}"],
+                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL):
+              subprocess.call(
+                  ["git", "fetch", "--no-tags", "origin",
+                   f"refs/tags/{previous_tag}:refs/tags/{previous_tag}"],
+                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+              if subprocess.call(
+                      ["git", "rev-parse", "--verify", "--quiet", previous_tag + "^{commit}"],
+                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL):
+                  previous_tag = None
+
+          if previous_tag:
+              commit_range = f"{previous_tag}..{sha}"
+              log_args = ["git", "log", "--no-merges", "--format=%H%x09%s", commit_range]
+          else:
+              log_args = ["git", "log", "-20", "--no-merges", "--format=%H%x09%s", sha]
+          log = subprocess.check_output(log_args, text=True).splitlines()
+
+          changes = []
+          for line in log:
+              commit_sha, summary = line.split("\t", 1)
+              changes.append((commit_sha, summary.replace("|", "\\|").strip()))
+          if not changes:
+              changes.append((sha, "Нет новых коммитов с прошлого релиза"))
+
+          rows = ["| # | Описание изменения | Коммит |", "|---|---|---|"]
+          for number, (commit_sha, summary) in enumerate(changes, start=1):
+              rows.append(
+                  f"| {number} | {summary} | "
+                  f"[{commit_sha[:7]}](https://github.com/{repo}/commit/{commit_sha}) |")
+
           notes = f"""### Внесённые изменения
 
-          | # | Описание изменения | Коммит |
-          |---|---|---|
-          | 1 | {summary} | [{short_sha}](https://github.com/{repo}/commit/{sha}) |
+          {chr(10).join(rows)}
 
           ---
 
@@ -232,7 +284,7 @@ jobs:
           """
           with open("release_notes.md", "w", encoding="utf-8") as f:
               f.write("\n".join(line.lstrip() for line in notes.splitlines()))
-          print("Русское описание релиза создано")
+          print(f"Русское описание релиза создано: {len(changes)} коммитов с {previous_tag or 'начала истории'}")
           EOF
         shell: bash
 
