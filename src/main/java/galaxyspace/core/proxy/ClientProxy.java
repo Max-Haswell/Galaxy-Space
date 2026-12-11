@@ -387,7 +387,7 @@ public class ClientProxy extends CommonProxy {
 		if (block == GSBlocks.SolarPanel) return ClientProxy.solarPanelRenderID;
 		if (block == GSBlocks.GravitationModule) return ClientProxy.gravitationmoduleRenderID;
 		if (block == GSBlocks.FutureLamp) return ClientProxy.futureLampRenderID;
-		if (block == GSBlocks.WindTurbine) return ClientProxy.windTurbineRenderID;
+		if (block == GSBlocks.WindTurbine || block == GSBlocks.AdvancedWindGenerator) return ClientProxy.windTurbineRenderID;
 		if (block == GSBlocks.AdvOxygenSealer) return ClientProxy.advOxygenSealerRenderID;
 		if (block == GSBlocks.AdvFuelLoader) return ClientProxy.advFuelLoaderRenderID;
 		if (block == GSBlocks.RocketAssembly) return ClientProxy.rocketAssemblyRenderID;

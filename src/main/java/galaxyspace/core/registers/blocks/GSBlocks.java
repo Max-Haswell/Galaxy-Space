@@ -48,6 +48,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.blocks.BlockOres;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.BlockSurfaceIce;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockAdvFuelLoader;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockAdvOxygenSealer;
+import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockAdvancedWindGenerator;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockAssemblyMachine;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockCargoFluidLoader;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockConverterSurface;
@@ -117,6 +118,7 @@ public class GSBlocks {
 		public static Block SolarPanel = new BlockSolarPanel("SolarPanel");
 		public static Block FutureLamp = new BlockFutureLamp();
 		public static Block WindTurbine = new BlockWindTurbine("WindTurbine");
+		public static Block AdvancedWindGenerator = new BlockAdvancedWindGenerator();
 		public static Block AdvOxygenSealer = new BlockAdvOxygenSealer("AdvOxygenSealer");;
 		public static Block AdvFuelLoader = new BlockAdvFuelLoader("AdvFuelLoader");
 		public static Block RocketAssembly = new BlockRocketAssembly();
@@ -222,6 +224,7 @@ public class GSBlocks {
 			GameRegistry.registerBlock(OxStorageModuleT2, GSItemBlockMachine.class, "oxstoragemoduleT2");
 			GameRegistry.registerBlock(SolarPanel, GSItemBlockDesc.class, "solarPanel");
 			GameRegistry.registerBlock(WindTurbine, GSItemBlockDesc.class, "windTurbine");
+			GameRegistry.registerBlock(AdvancedWindGenerator, GSItemBlockDesc.class, "advancedwindgenerator");
 			//GameRegistry.registerBlock(AdvOxygenSealer, GSItemBlockDesc.class, "advOxygenSealer");
 			GameRegistry.registerBlock(AdvFuelLoader, GSItemBlockDesc.class, "advFuelLoader");
 			GameRegistry.registerBlock(RocketAssembly, GSItemBlockDesc.class, "rocketAssembly");

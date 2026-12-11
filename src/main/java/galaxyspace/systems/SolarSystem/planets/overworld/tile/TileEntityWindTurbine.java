@@ -58,7 +58,7 @@ public class TileEntityWindTurbine extends TileBaseUniversalElectricalSource imp
     }
 
     /*
-     * @param tier: 1 = Basic Solar  2 = Advanced Solar
+     * @param tier: 1 = Wind Turbine, 2 = Advanced Wind Generator
      */
     public TileEntityWindTurbine(int tier)
     {
@@ -81,16 +81,7 @@ public class TileEntityWindTurbine extends TileBaseUniversalElectricalSource imp
     {
         if (!this.initialised)
         {
-            int metadata = this.getBlockMetadata();
-           /* if (metadata >= BlockWindTurbine.)
-            {
-                this.storage.setCapacity(60000);
-                this.setTierGC(2);
-            }
-            else
-            {*/
-            	this.storage.setCapacity(40000);
-            //}   
+            this.storage.setCapacity(this.tierGC >= 2 ? 60000 : 40000);
             this.initialised = true;
         }
 
@@ -196,7 +187,9 @@ public class TileEntityWindTurbine extends TileBaseUniversalElectricalSource imp
             return 0;
         }
 
-        return MathHelper.floor_float((50.0F + 5.0F * Math.round(this.yCoord / 10.0F)) * this.getWindBoost()) * (GSConfigEnergy.coefficientWindTurbine);
+        float generated = MathHelper.floor_float((50.0F + 5.0F * Math.round(this.yCoord / 10.0F))
+                * this.getWindBoost()) * GSConfigEnergy.coefficientWindTurbine;
+        return this.tierGC >= 2 ? generated * 2.0F : generated;
        
     }
 
@@ -370,7 +363,7 @@ public class TileEntityWindTurbine extends TileBaseUniversalElectricalSource imp
     @Override
     public String getInventoryName()
     {
-        return GCCoreUtil.translate(this.tierGC == 1 ? "tile.WindTurbine.name" : "tile.WindTurbine.name");
+        return GCCoreUtil.translate(this.tierGC >= 2 ? "tile.AdvancedWindGenerator.name" : "tile.WindTurbine.name");
     }
 
     @Override
