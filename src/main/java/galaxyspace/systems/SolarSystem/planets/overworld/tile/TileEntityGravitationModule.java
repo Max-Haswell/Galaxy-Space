@@ -9,7 +9,6 @@ import micdoodle8.mods.galacticraft.api.entity.IAntiGrav;
 import micdoodle8.mods.galacticraft.api.item.IArmorGravity;
 import micdoodle8.mods.galacticraft.api.vector.BlockVec3Dim;
 import micdoodle8.mods.galacticraft.api.world.IGalacticraftWorldProvider;
-import micdoodle8.mods.galacticraft.api.world.IZeroGDimension;
 import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseElectricBlockWithInventory;
 import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
@@ -36,12 +35,14 @@ public class TileEntityGravitationModule extends TileBaseElectricBlockWithInvent
     public static boolean check = false;
     
     protected int radius;
+    protected float strength;
     
     private AxisAlignedBB aabb;
 
     public TileEntityGravitationModule()
     {
-       	this.radius = 4;    
+	this.radius = 4;
+        this.strength = 1.0F;
        	
        	this.storage.setMaxExtract(ConfigManagerCore.hardMode ? 90 : 45);              
     }
@@ -125,11 +126,7 @@ public class TileEntityGravitationModule extends TileBaseElectricBlockWithInvent
     	
     	if(this.worldObj.provider instanceof IGalacticraftWorldProvider)
     	{
-    		final double g;
-    	 	if(this.worldObj.provider instanceof IZeroGDimension) 
-    	 		g = 0.2D;
-    	 	else 
-    	 		g = (1.0 - ((IGalacticraftWorldProvider)worldObj.provider).getGravity()) / 0.08F;
+		final double g = (this.strength - ((IGalacticraftWorldProvider) this.worldObj.provider).getGravity()) / 0.08F;
        		
        		final List<Entity> list = worldObj.getEntitiesWithinAABB(Entity.class, aabb);
        			
@@ -201,7 +198,10 @@ public class TileEntityGravitationModule extends TileBaseElectricBlockWithInvent
         if(par1NBTTagCompound.hasKey("gravityradius")) {
             int grav = par1NBTTagCompound.getInteger("gravityradius");
             this.setGravityRadius(grav == 0 ? 1 : grav);
-        } 
+        }
+        if(par1NBTTagCompound.hasKey("gravitystrength")) {
+            this.setGravityStrength(par1NBTTagCompound.getFloat("gravitystrength"));
+        }
     }
 
     @Override
@@ -212,6 +212,7 @@ public class TileEntityGravitationModule extends TileBaseElectricBlockWithInvent
         this.writeStandardItemsToNBT(par1NBTTagCompound);
 
         par1NBTTagCompound.setInteger("gravityradius", radius > 16 ? 16 : radius);
+        par1NBTTagCompound.setFloat("gravitystrength", this.strength);
     }
 
     @Override
@@ -291,6 +292,19 @@ public class TileEntityGravitationModule extends TileBaseElectricBlockWithInvent
 	{
 		return this.radius;
 	}
+
+    public void setGravityStrength(float strength)
+    {
+        if (!Float.isNaN(strength) && !Float.isInfinite(strength))
+        {
+            this.strength = Math.max(0.0F, Math.min(2.0F, strength));
+        }
+    }
+
+    public float getGravityStrength()
+    {
+        return this.strength;
+    }
  
 	public boolean inGravityZone(World world, EntityPlayer player)
 	{

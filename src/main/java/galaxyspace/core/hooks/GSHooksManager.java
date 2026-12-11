@@ -1,14 +1,20 @@
 package galaxyspace.core.hooks;
 
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Random;
+
 import galaxyspace.GalaxySpace;
 import galaxyspace.core.events.SetBlockEvent;
 import galaxyspace.core.hooklib.asm.Hook;
 import galaxyspace.core.hooklib.asm.ReturnCondition;
 import galaxyspace.core.registers.fluids.GSFluids;
 import galaxyspace.core.registers.items.GSItems;
+import micdoodle8.mods.galacticraft.api.GalacticraftRegistry;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.items.GCItems;
 import micdoodle8.mods.galacticraft.core.util.FluidUtil;
+import micdoodle8.mods.galacticraft.planets.mars.entities.EntityCreeperBoss;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
@@ -77,4 +83,12 @@ public class GSHooksManager {
 			}
 		}
 	}
+
+    @Hook(returnCondition = ReturnCondition.ALWAYS)
+    public static ItemStack getGuaranteedLoot(EntityCreeperBoss creeper, Random rand)
+    {
+        List<ItemStack> stackList = new LinkedList<ItemStack>();
+        stackList.addAll(GalacticraftRegistry.getDungeonLoot(2));
+        return stackList.get(rand.nextInt(stackList.size())).copy();
+    }
 }

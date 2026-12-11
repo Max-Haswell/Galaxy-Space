@@ -25,6 +25,7 @@ import galaxyspace.api.item.IItemSpaceFood;
 import galaxyspace.api.item.IJetpack;
 import galaxyspace.core.achievements.AchEvent;
 import galaxyspace.core.configs.GSConfigCore;
+import galaxyspace.core.configs.GSConfigWorld;
 import galaxyspace.core.handler.GSLightningStormHandler;
 import galaxyspace.core.integration.EventHelperCompat;
 import galaxyspace.core.network.packet.GSPacketSimple;
@@ -71,6 +72,7 @@ import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
 import micdoodle8.mods.galacticraft.core.util.OxygenUtil;
 import micdoodle8.mods.galacticraft.core.util.WorldUtil;
 import micdoodle8.mods.galacticraft.core.world.gen.WorldGenMinableMeta;
+import micdoodle8.mods.galacticraft.planets.asteroids.dimension.WorldProviderAsteroids;
 import micdoodle8.mods.galacticraft.planets.mars.blocks.MarsBlocks;
 import micdoodle8.mods.galacticraft.planets.mars.dimension.WorldProviderMars;
 import net.minecraft.block.Block;
@@ -363,7 +365,7 @@ public class GSEventHandler {
 			
 		}
 		
-		if(event.worldObj.provider instanceof WorldProviderMars)
+		if(GSConfigWorld.enableMarsNewOres && event.worldObj.provider instanceof WorldProviderMars)
 		{
 			genOre(event.worldObj, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 4, 0, true, MarsBlocks.marsBlock, 9), 2, 4, 18);	//diamond		
 			genOre(event.worldObj, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 6, 1, true, MarsBlocks.marsBlock, 9), 10, 6, 30); //gold
@@ -373,6 +375,22 @@ public class GSEventHandler {
 			genOre(event.worldObj, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 6, 5, true, MarsBlocks.marsBlock, 9), 16, 6, 45);	//aluminum		
 			
 		}
+
+        generateConfiguredOres(event);
+    }
+
+    private void generateConfiguredOres(GCCoreEventPopulate.Post event) {
+        World world = event.worldObj;
+        if (!(world.provider instanceof IGalacticraftWorldProvider) || world.provider instanceof WorldProviderAsteroids) {
+            return;
+        }
+
+        int dimensionId = world.provider.dimensionId;
+        for (GSConfigWorld.OreGenSetting setting : GSConfigWorld.getOreGenSettings()) {
+            if (setting.dimensionId == dimensionId && setting.amountPerChunk > 0) {
+                genOre(world, event.chunkX, event.chunkZ, setting.generator, setting.amountPerChunk, setting.minY, setting.maxY);
+            }
+        }
     }
 	
 	void genOre(World world, int chunkX, int chunkZ, WorldGenerator wg, int amountPerChunk, int minY, int maxY)
@@ -678,8 +696,11 @@ public class GSEventHandler {
 							
 							if(item.getEPP())
 							{
-								if(player.worldObj.provider instanceof WorldProviderSurface || player.worldObj.provider instanceof IGalacticraftWorldProvider && ((IGalacticraftWorldProvider)player.worldObj.provider).hasBreathableAtmosphere() ||OxygenUtil.isAABBInBreathableAirBlock(player) || OxygenUtil.inOxygenBubble(world, player.posX, player.posY, player.posZ))
-									inv.getStackInSlot(i).setItemDamage(inv.getStackInSlot(i).getItemDamage() - 1);
+								if(player.worldObj.provider instanceof WorldProviderSurface || player.worldObj.provider instanceof IGalacticraftWorldProvider && ((IGalacticraftWorldProvider)player.worldObj.provider).hasBreathableAtmosphere() || OxygenUtil.isAABBInBreathableAirBlock(player) || OxygenUtil.inOxygenBubble(world, player.posX, player.posY, player.posZ))
+								{
+									ItemStack tank = inv.getStackInSlot(i);
+									tank.setItemDamage(Math.max(0, tank.getItemDamage() - GSConfigCore.rechargeOxygenTankTierEPP));
+								}
 							}
 						}
 						else player.getEntityAttribute(tank).setBaseValue(0);

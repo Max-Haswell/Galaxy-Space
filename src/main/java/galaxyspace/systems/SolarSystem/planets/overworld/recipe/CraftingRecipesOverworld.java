@@ -82,6 +82,8 @@ public class CraftingRecipesOverworld {
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.DecoMetalsBlock, 4, 1), new Object[] { "   ", " X ", " Y ", 'X', "plateMagnesium", 'Y', Blocks.stone});
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.DecoMetalsBlock, 4, 2), new Object[] { "   ", " X ", " Y ", 'X', "plateNickel", 'Y', Blocks.stone});
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.DecoMetalsBlock, 4, 3), new Object[] { "   ", " X ", " Y ", 'X', "plateCopper", 'Y', Blocks.stone});
+		RecipeUtil.addRecipe(new ItemStack(GSBlocks.DecoMetalsBlock, 4, 4), new Object[] { "YY ", "YYX", "   ", 'X', plateAluminum, 'Y', Blocks.stone});
+		RecipeUtil.addRecipe(new ItemStack(GSBlocks.DecoMetalsBlock, 4, 5), new Object[] { "YY ", "YY ", " X ", 'X', plateAluminum, 'Y', Blocks.stone});
 	   
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.FutureGlass, 8, 0), new Object[] { "XXX", "XWX", "XXX", 'W', new ItemStack(GCItems.flagPole, 1, 0), 'X', Blocks.glass});
 		for (int var2 = 0; var2 < 16; ++var2)

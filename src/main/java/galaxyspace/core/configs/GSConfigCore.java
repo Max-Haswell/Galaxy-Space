@@ -71,6 +71,13 @@ public class GSConfigCore
     public static String spacesuit_pos = "bottom";
     public static String registeredRocket = "456";
     public static boolean enableDebug;
+
+    public static final String CATEGORY_ITEMS = "items";
+    public static int storageOxygenTankTier4 = 3500;
+    public static int storageOxygenTankTier5 = 4000;
+    public static int storageOxygenTankTier6 = 4500;
+    public static int storageOxygenTankTierEPP = 2500;
+    public static int rechargeOxygenTankTierEPP = 2;
     
     public static String[] oregenIDs = {};    
     public static String[] tradeIDs = {};
@@ -91,6 +98,38 @@ public class GSConfigCore
                     config.load();
                 }
             }
+
+            List<String> itemPropOrder = new ArrayList<String>();
+            Property itemProp = config.get(CATEGORY_ITEMS, "storageOxygenTankTier4", storageOxygenTankTier4);
+            itemProp.comment = "Amount of oxygen stored in the Tier 4 Oxygen Tank.";
+            itemProp.setLanguageKey("gs.configgui.storageOxygenTankTier4").setRequiresMcRestart(true);
+            storageOxygenTankTier4 = Math.max(1, itemProp.getInt());
+            itemPropOrder.add(itemProp.getName());
+
+            itemProp = config.get(CATEGORY_ITEMS, "storageOxygenTankTier5", storageOxygenTankTier5);
+            itemProp.comment = "Amount of oxygen stored in the Tier 5 Oxygen Tank.";
+            itemProp.setLanguageKey("gs.configgui.storageOxygenTankTier5").setRequiresMcRestart(true);
+            storageOxygenTankTier5 = Math.max(1, itemProp.getInt());
+            itemPropOrder.add(itemProp.getName());
+
+            itemProp = config.get(CATEGORY_ITEMS, "storageOxygenTankTier6", storageOxygenTankTier6);
+            itemProp.comment = "Amount of oxygen stored in the Tier 6 Oxygen Tank.";
+            itemProp.setLanguageKey("gs.configgui.storageOxygenTankTier6").setRequiresMcRestart(true);
+            storageOxygenTankTier6 = Math.max(1, itemProp.getInt());
+            itemPropOrder.add(itemProp.getName());
+
+            itemProp = config.get(CATEGORY_ITEMS, "storageOxygenTankTierEPP", storageOxygenTankTierEPP);
+            itemProp.comment = "Amount of oxygen stored in the EPP Oxygen Tank.";
+            itemProp.setLanguageKey("gs.configgui.storageOxygenTankTierEPP").setRequiresMcRestart(true);
+            storageOxygenTankTierEPP = Math.max(1, itemProp.getInt());
+            itemPropOrder.add(itemProp.getName());
+
+            itemProp = config.get(CATEGORY_ITEMS, "rechargeOxygenTankTierEPP", rechargeOxygenTankTierEPP);
+            itemProp.comment = "Amount of oxygen restored every recharge interval for the EPP tank.";
+            itemProp.setLanguageKey("gs.configgui.rechargeOxygenTankTierEPP").setRequiresMcRestart(true);
+            rechargeOxygenTankTierEPP = Math.max(0, itemProp.getInt());
+            itemPropOrder.add(itemProp.getName());
+            config.setCategoryPropertyOrder(CATEGORY_ITEMS, itemPropOrder);
 
             prop = config.get(Constants.CONFIG_CATEGORY_DIMENSIONS, "enableOldSystems", enableOldSystems);
             prop.comment = "Enable/Disable Old Star Systems (Tau Ceti, Vega).";

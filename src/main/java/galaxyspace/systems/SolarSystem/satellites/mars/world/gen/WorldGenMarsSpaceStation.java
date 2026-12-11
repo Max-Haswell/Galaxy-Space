@@ -139,8 +139,8 @@ public class WorldGenMarsSpaceStation extends WorldGenerator
         world.setBlock(i + 8, j + 1, k + 6, block, meta, 0);
         world.setBlock(i + 8, j + 2, k + 0, block, meta, 0);
         world.setBlock(i + 8, j + 2, k + 6, block, meta, 0);
-        world.setBlock(i + 8, j + 3, k + 0, Blocks.glass_pane, 0, 3);
-        world.setBlock(i + 8, j + 3, k + 6, Blocks.glass_pane, 0, 3);
+        world.setBlock(i + 8, j + 3, k + 0, Blocks.glass, 0, 3);
+        world.setBlock(i + 8, j + 3, k + 6, Blocks.glass, 0, 3);
         world.setBlock(i + 8, j + 4, k + 0, block, meta, 0);
         world.setBlock(i + 8, j + 4, k + 6, block, meta, 0);
         world.setBlock(i + 8, j + 5, k + 0, block, meta, 0);
@@ -171,7 +171,7 @@ public class WorldGenMarsSpaceStation extends WorldGenerator
         world.setBlock(i + 10, j + 1, k + 0, block, meta, 0);
         world.setBlock(i + 10, j + 1, k + 1, block, meta, 0);
         world.setBlock(i + 10, j + 1, k + 2, block, meta, 0);
-        //world.setBlock(i + 10, j + 1, k + 3, block, meta, 0);
+        world.setBlock(i + 10, j + 1, k + 3, block, meta, 0);
         world.setBlock(i + 10, j + 1, k + 4, block, meta, 0);
         world.setBlock(i + 10, j + 1, k + 5, block, meta, 0);
         world.setBlock(i + 10, j + 1, k + 6, block, meta, 0);
@@ -212,8 +212,8 @@ public class WorldGenMarsSpaceStation extends WorldGenerator
         world.setBlock(i + 12, j + 1, k + 6, block, meta, 0);
         world.setBlock(i + 12, j + 2, k + 0, block, meta, 0);
         world.setBlock(i + 12, j + 2, k + 6, block, meta, 0);
-        world.setBlock(i + 12, j + 3, k + 0, Blocks.glass_pane, 0, 3);
-        world.setBlock(i + 12, j + 3, k + 6, Blocks.glass_pane, 0, 3);
+        world.setBlock(i + 12, j + 3, k + 0, Blocks.glass, 0, 3);
+        world.setBlock(i + 12, j + 3, k + 6, Blocks.glass, 0, 3);
         world.setBlock(i + 12, j + 4, k + 0, block, meta, 0);
         world.setBlock(i + 12, j + 4, k + 6, block, meta, 0);
         world.setBlock(i + 12, j + 5, k + 0, block, meta, 0);
@@ -237,8 +237,8 @@ public class WorldGenMarsSpaceStation extends WorldGenerator
         world.setBlock(i + 13, j + 2, k + 5, block, meta, 0);
         world.setBlock(i + 13, j + 2, k + 6, block, meta, 0);
         world.setBlock(i + 13, j + 3, k + 0, block, meta, 0);
-        world.setBlock(i + 13, j + 3, k + 1, Blocks.glass_pane, 0, 3);
-        world.setBlock(i + 13, j + 3, k + 5, Blocks.glass_pane, 0, 3);
+        world.setBlock(i + 13, j + 3, k + 1, Blocks.glass, 0, 3);
+        world.setBlock(i + 13, j + 3, k + 5, Blocks.glass, 0, 3);
         world.setBlock(i + 13, j + 3, k + 6, block, meta, 0);
         world.setBlock(i + 13, j + 4, k + 0, block, meta, 0);
         world.setBlock(i + 13, j + 4, k + 1, block, meta, 0);

@@ -44,11 +44,14 @@ public class GuiGravitationModule extends GuiContainerGC implements ITextBoxCall
     
     protected List<GuiElementTextBox> inputFieldList = new ArrayList();
     private GuiButton disableButton;
+    private GuiElementTextBox radiusField;
     private GuiElementTextBox strengthField;
     public final int BTN_ENABLE = 6;
-    public final int FIELD_STRENGTH= 10;
+    public final int FIELD_RADIUS = 1;
+    public final int FIELD_STRENGTH = 2;
     
-    private int radius; 
+    private int radius;
+    private float strength;
     
     
     public GuiGravitationModule(InventoryPlayer par1InventoryPlayer, TileEntityGravitationModule tileEntity)
@@ -57,6 +60,7 @@ public class GuiGravitationModule extends GuiContainerGC implements ITextBoxCall
         this.tileEntity = tileEntity;
         this.ySize = 205;
         radius = tileEntity.getGravityRadius();
+        strength = tileEntity.getGravityStrength();
     }
 
     @Override
@@ -83,14 +87,16 @@ public class GuiGravitationModule extends GuiContainerGC implements ITextBoxCall
         final int var5 = (this.width - this.xSize) / 2;
         final int var6 = (this.height - this.ySize) / 2;
         
-        disableButton = new GuiButton(BTN_ENABLE, var5 + 110, var6 + 63, 50, 20, GCCoreUtil.translate("gui.button.disable.name"));
+        disableButton = new GuiButton(BTN_ENABLE, var5 + 110, var6 + 80, 50, 20, GCCoreUtil.translate("gui.button.disable.name"));
 
-        this.checkboxRenderEffects = new GuiElementCheckbox(0, this, var5 + 14, var6 + 65, EnumColor.WHITE + GCCoreUtil.translate("gui.message.effectVisible.name"));
+        this.checkboxRenderEffects = new GuiElementCheckbox(0, this, var5 + 14, var6 + 82, EnumColor.WHITE + GCCoreUtil.translate("gui.message.effectVisible.name"));
         this.buttonList.add(this.checkboxRenderEffects);
         this.buttonList.add(disableButton);
         
-        this.strengthField = new GuiElementTextBox(FIELD_STRENGTH, this, var5 + 110, var6 + 41, 38, 18, "0", true, 2, true);
+        this.strengthField = new GuiElementTextBox(FIELD_STRENGTH, this, var5 + 110, var6 + 40, 46, 18, "1.0", false, 5, true);
+        this.radiusField = new GuiElementTextBox(FIELD_RADIUS, this, var5 + 110, var6 + 61, 38, 18, "4", true, 2, true);
         this.addInputField(this.strengthField);
+        this.addInputField(this.radiusField);
              
     }
 
@@ -102,7 +108,8 @@ public class GuiGravitationModule extends GuiContainerGC implements ITextBoxCall
     protected void drawGuiContainerForegroundLayer(int par1, int par2)
     {
     	this.fontRendererObj.drawString(EnumColor.WHITE + this.tileEntity.getInventoryName(), 86 - (this.fontRendererObj.getStringWidth(this.tileEntity.getInventoryName()) / 2), 1, 4210752);
-    	this.fontRendererObj.drawString(EnumColor.WHITE + GCCoreUtil.translate("gui.gravity.radius.name"), 30, 46, 4210752);
+	this.fontRendererObj.drawString(EnumColor.WHITE + GCCoreUtil.translate("gui.gravity.strength.name"), 30, 31, 4210752);
+	this.fontRendererObj.drawString(EnumColor.WHITE + GCCoreUtil.translate("gui.gravity.radius.name"), 30, 52, 4210752);
         
         String displayText = "";
 
@@ -206,13 +213,15 @@ public class GuiGravitationModule extends GuiContainerGC implements ITextBoxCall
    
 	}
 	
-	protected void sendDataToServer()
+    protected void sendDataToServer()
     {
         BlockVec3 pos = new BlockVec3(tileEntity);
-        int actualStrength = radius;
+        int actualRadius = Math.max(1, Math.min(16, radius));
+        float actualStrength = Math.max(0.0F, Math.min(2.0F, strength));
 
-        GalaxySpace.packetPipeline.sendToServer(new GSPacketSimple(GSEnumSimplePacket.S_GRAVITY_RADIUS, pos, actualStrength));
-        tileEntity.setGravityRadius(actualStrength);
+        GalaxySpace.packetPipeline.sendToServer(new GSPacketSimple(GSEnumSimplePacket.S_GRAVITY_DATA, pos, actualRadius, Float.valueOf(actualStrength)));
+        tileEntity.setGravityRadius(actualRadius);
+        tileEntity.setGravityStrength(actualStrength);
     }
 
 	@Override
@@ -270,41 +279,69 @@ public class GuiGravitationModule extends GuiContainerGC implements ITextBoxCall
 
 	@Override
 	public void onTextChanged(GuiElementTextBox textBox, String newText) {
-		if(newText == null) {
-            // don't do anything
+		if (newText == null) {
             return;
         }
         double newValue;
-        try
-        {
+        try {
             newValue = Double.parseDouble(newText);
-            //newValue = Integer.parseInt(newText);
-        } catch(NumberFormatException wat) {
-            // this is ridiculous
+        } catch (NumberFormatException exception) {
             return;
         }
-        if (Double.isNaN(newValue) || newValue < 1.0D || newValue > 16.0D || newValue != Math.floor(newValue)) {
+        if (Double.isNaN(newValue) || Double.isInfinite(newValue)) {
             return;
         }
-        
-        switch(textBox.id) {
-        case FIELD_STRENGTH:
-            radius = (int) newValue;
+
+        boolean changed = false;
+        switch (textBox.id) {
+        case FIELD_RADIUS:
+        {
+            if (newValue != Math.floor(newValue)) {
+                return;
+            }
+            int newRadius = (int) Math.max(1.0D, Math.min(16.0D, newValue));
+            if (newRadius != (int) newValue) {
+                radiusField.text = Integer.toString(newRadius);
+            }
+            if (newRadius != radius) {
+                radius = newRadius;
+                changed = true;
+            }
             break;
+        }
+        case FIELD_STRENGTH:
+        {
+            if (newValue < 0.0D) {
+                return;
+            }
+            float newStrength = (float) Math.min(2.0D, newValue);
+            if (newValue > 2.0D) {
+                strengthField.text = Float.toString(newStrength);
+            }
+            if (Float.compare(newStrength, strength) != 0) {
+                strength = newStrength;
+                changed = true;
+            }
+            break;
+        }
         default:
             return;
         }
-        this.sendDataToServer();
+        if (changed) {
+            this.sendDataToServer();
+        }
 	}
 
 	@Override
 	public String getInitialText(GuiElementTextBox textBox) {
-		switch(textBox.id) {
-		case FIELD_STRENGTH:
+		switch (textBox.id) {
+        case FIELD_RADIUS:
             return Integer.toString(radius);
-		}
-
-		return Integer.toString(textBox.id);
+        case FIELD_STRENGTH:
+            return Float.toString(strength);
+        default:
+            return "";
+        }
 	}
 
 	@Override

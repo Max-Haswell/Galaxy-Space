@@ -83,6 +83,8 @@ tile.DecoCobaltum.name=装饰钴块
 tile.DecoMagnesium.name=装饰镁块
 tile.DecoNickel.name=装饰镍块
 tile.DecoCopper.name=装饰铜块
+tile.DecoAluminum1.name=装饰铝块
+tile.DecoAluminum2.name=铝制面板块
 
 tile.CobaltOre.name=钴矿石
 tile.NickelOre.name=镍矿石
@@ -516,6 +518,7 @@ gui.quantbow.desc2=炙热的箭头
 
 gui.status.nowind.name=没有风!
 gui.gravity.radius.name=作用半径:
+gui.gravity.strength.name=重力强度:
 
 
 |/////////////////////////////////////////|

@@ -83,6 +83,8 @@ tile.DecoCobaltum.name=Декоративный Кобальтовый Блок
 tile.DecoMagnesium.name=Декоративный Магниевый Блок
 tile.DecoNickel.name=Декоративный Никелевый Блок
 tile.DecoCopper.name=Декоративный Медный Блок
+tile.DecoAluminum1.name=Декоративный алюминиевый блок
+tile.DecoAluminum2.name=Алюминиевая панель
 
 tile.CobaltOre.name=Кобальтовая Руда
 tile.NickelOre.name=Никелевая Руда
@@ -587,6 +589,13 @@ gui.quantbow.desc2=Зажигательные стрелы.
 
 gui.status.nowind.name=Нет ветра!
 gui.gravity.radius.name=Радиус действия:
+gui.gravity.strength.name=Сила гравитации:
+
+gs.configgui.storageOxygenTankTier4=Вместимость кислородного баллона 4-го уровня
+gs.configgui.storageOxygenTankTier5=Вместимость кислородного баллона 5-го уровня
+gs.configgui.storageOxygenTankTier6=Вместимость кислородного баллона 6-го уровня
+gs.configgui.storageOxygenTankTierEPP=Вместимость кислородного баллона EPP
+gs.configgui.rechargeOxygenTankTierEPP=Количество кислорода, восстанавливаемого EPP за интервал
 
 gui.tank.passiveOxygenRegen.desc1=Пассивная генерация кислорода,
 gui.tank.passiveOxygenRegen.desc2=если игрок находится в пригодной сфере (Пузырь, Уплотненная комната).

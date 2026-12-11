@@ -23,7 +23,9 @@ public class BlockDecoMetals extends Block implements ITerraformableBlock
 		"DecoCobaltum",
 		"DecoMagnesium",		
 		"DecoNickel",		
-		"DecoCopper"
+		"DecoCopper",
+		"DecoAluminum1",
+		"DecoAluminum2"
 	};
     
     protected IIcon[] BlockIconSide = new IIcon[this.metadata.length];
@@ -61,6 +63,14 @@ public class BlockDecoMetals extends Block implements ITerraformableBlock
         BlockIconSide[3] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksdecometals/deco_copper_1");
         BlockIconTop[3] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksdecometals/deco_copper_2");
         BlockIconBottom[3] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksdecometals/deco_copper_2");
+
+        BlockIconSide[4] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksdecometals/deco_adm_1");
+        BlockIconTop[4] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksdecometals/deco_adm_2");
+        BlockIconBottom[4] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksdecometals/deco_adm_2");
+
+        BlockIconSide[5] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksdecometals/deco_adm_2");
+        BlockIconTop[5] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksdecometals/deco_adm_2");
+        BlockIconBottom[5] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksdecometals/deco_adm_2");
    
     }
     

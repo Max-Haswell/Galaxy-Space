@@ -37,6 +37,7 @@ import galaxyspace.core.configs.GSConfigCore;
 import galaxyspace.core.configs.GSConfigDimensions;
 import galaxyspace.core.configs.GSConfigEnergy;
 import galaxyspace.core.configs.GSConfigSchematics;
+import galaxyspace.core.configs.GSConfigWorld;
 import galaxyspace.core.events.GSEventHandler;
 import galaxyspace.core.handler.GSFuelHandler;
 import galaxyspace.core.handler.GSGuiHandler;
@@ -156,6 +157,7 @@ public class GalaxySpace
     	new GSConfigBiomes(new File(event.getModConfigurationDirectory(), "GalaxySpace/biomes.conf"));
     	new GSConfigSchematics(new File(event.getModConfigurationDirectory(), "GalaxySpace/schematics.conf"));
     	new GSConfigCore(new File(event.getModConfigurationDirectory(), "GalaxySpace/core.conf"));
+	new GSConfigWorld(new File(event.getModConfigurationDirectory(), "GalaxySpace/world.conf"));
     	new GSConfigEnergy(new File(event.getModConfigurationDirectory(), "GalaxySpace/energy.conf"));    	
     	
     	this.initModInfo(event.getModMetadata());

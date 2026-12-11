@@ -103,11 +103,11 @@ public class GSItems {
     public static Item SpacesuitLeg;
     public static Item SpacesuitBoots;
     
-    public static Item OxygenTankTier4 = new ItemGSOxygenTank(3, "oxygentank_t4", 3500, false);
-    public static Item OxygenTankTier5 = new ItemGSOxygenTank(4, "oxygentank_t5", 4000, false);
-    public static Item OxygenTankTier6 = new ItemGSOxygenTank(5, "oxygentank_t6", 4500, false);
+    public static Item OxygenTankTier4 = new ItemGSOxygenTank(3, "oxygentank_t4", GSConfigCore.storageOxygenTankTier4, false);
+    public static Item OxygenTankTier5 = new ItemGSOxygenTank(4, "oxygentank_t5", GSConfigCore.storageOxygenTankTier5, false);
+    public static Item OxygenTankTier6 = new ItemGSOxygenTank(5, "oxygentank_t6", GSConfigCore.storageOxygenTankTier6, false);
     
-    public static Item OxygenTankEPPTier1 = new ItemGSOxygenTank(6, "oxygentank_epp_t1", 3500, true);
+    public static Item OxygenTankEPPTier1 = new ItemGSOxygenTank(6, "oxygentank_epp_t1", GSConfigCore.storageOxygenTankTierEPP, true);
     
     public static Item WaterBucket;
     public static Item IceBucket;

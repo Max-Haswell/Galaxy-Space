@@ -63,7 +63,7 @@ public class GSPacketSimple extends Packet implements IPacket
     public static enum GSEnumSimplePacket
     {
         // SERVER
-        S_GRAVITY_RADIUS(Side.SERVER, BlockVec3.class, Integer.class),   
+        S_GRAVITY_DATA(Side.SERVER, BlockVec3.class, Integer.class, Float.class),
         S_REVERSE_SEPATATOR(Side.SERVER, BlockVec3.class),   
         S_ON_ADVANCED_GUI_CLICKED_INT(Side.SERVER, Integer.class, Integer.class, Integer.class, Integer.class, Integer.class),
         S_CHANGE_FLIGHT_STATE(Side.SERVER, Boolean.class),
@@ -486,11 +486,14 @@ public class GSPacketSimple extends Packet implements IPacket
         case S_CHANGE_FLIGHT_STATE:
             GSEventHandler.enableFlight(player, (Boolean) this.data.get(0));
             break;
-        case S_GRAVITY_RADIUS:
+        case S_GRAVITY_DATA:
         {
             BlockVec3 pos = (BlockVec3) this.data.get(0);
             int radius = (Integer) this.data.get(1);
-            if (radius < 1 || radius > 16 || !(playerBase.openContainer instanceof ContainerGravitationModule))
+            float strength = (Float) this.data.get(2);
+            if (radius < 1 || radius > 16 || Float.isNaN(strength) || Float.isInfinite(strength)
+                    || strength < 0.0F || strength > 2.0F
+                    || !(playerBase.openContainer instanceof ContainerGravitationModule))
             {
                 break;
             }
@@ -503,6 +506,7 @@ public class GSPacketSimple extends Packet implements IPacket
             }
 
             gravitationModule.setGravityRadius(radius);
+            gravitationModule.setGravityStrength(strength);
             gravitationModule.markDirty();
             playerBase.worldObj.markBlockForUpdate(gravitationModule.xCoord, gravitationModule.yCoord,
                     gravitationModule.zCoord);

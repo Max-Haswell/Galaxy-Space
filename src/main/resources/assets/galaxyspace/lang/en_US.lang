@@ -83,6 +83,8 @@ tile.DecoCobaltum.name=Cobalt Decoration Block
 tile.DecoMagnesium.name=Magnesium Decoration Block
 tile.DecoNickel.name=Nickel Decoration Block
 tile.DecoCopper.name=Copper Decoration Block
+tile.DecoAluminum1.name=Aluminum Decoration Block
+tile.DecoAluminum2.name=Aluminum Panel Block
 
 tile.CobaltOre.name=Cobalt Ore
 tile.NickelOre.name=Nickel Ore
@@ -604,6 +606,14 @@ gui.quantbow.desc2=Fiery Arrows
 
 gui.status.nowind.name=No Wind!
 gui.gravity.radius.name=Radius of action:
+gui.gravity.strength.name=Gravity strength:
+
+# Oxygen tank settings
+gs.configgui.storageOxygenTankTier4=Tier 4 oxygen tank capacity
+gs.configgui.storageOxygenTankTier5=Tier 5 oxygen tank capacity
+gs.configgui.storageOxygenTankTier6=Tier 6 oxygen tank capacity
+gs.configgui.storageOxygenTankTierEPP=EPP oxygen tank capacity
+gs.configgui.rechargeOxygenTankTierEPP=EPP oxygen restored per recharge interval
 
 
 |/////////////////////////////////////////|

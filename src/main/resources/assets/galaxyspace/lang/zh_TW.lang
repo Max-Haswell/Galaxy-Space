@@ -85,6 +85,8 @@ tile.DecoOriharukon.name=裝飾山銅塊
 tile.DecoPlatinum.name=裝飾鉑塊
 tile.DecoWolframium.name=裝飾鎢塊
 tile.DecoCopper.name=裝飾銅塊
+tile.DecoAluminum1.name=裝飾鋁塊
+tile.DecoAluminum2.name=鋁製面板塊
 
 tile.FutureGlass_None.name=未來玻璃
 tile.FutureGlass_Black.name=黑色未來玻璃
@@ -472,6 +474,9 @@ planet.Barnarda4=巴納德e
 planet.Barnarda5=巴納德f
 planet.Barnarda6=巴納德g
 planet.BarnardaAsteroids=巴納德星系小行星帶
+
+gui.gravity.radius.name=作用半徑:
+gui.gravity.strength.name=重力強度:
 
 solarsystem.VegaSystem=織女星系
 star.Vega=織女一
