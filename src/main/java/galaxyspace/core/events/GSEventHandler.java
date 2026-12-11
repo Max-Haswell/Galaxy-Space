@@ -295,6 +295,7 @@ public class GSEventHandler {
 				if(e.block instanceof BlockLeavesBase)
 				{
 					e.setCanceled(true);
+					e.world.setBlock(e.x, e.y, e.z, GSBlocks.DryLeaves, 0, 3);
 				}
 				
 				if(e.block instanceof BlockSapling || (e.block instanceof BlockBush && e.block != Blocks.deadbush))
@@ -937,7 +938,7 @@ public class GSEventHandler {
 			
 			else if(world.getBlock(x, y, z) instanceof BlockLeavesBase)
 			{
-				world.setBlock(x, y, z, Blocks.air, 0, 3);
+				world.setBlock(x, y, z, GSBlocks.DryLeaves, 0, 3);
 			}
 		}
 	}
