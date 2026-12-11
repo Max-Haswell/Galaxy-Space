@@ -31,7 +31,9 @@ public class GSFluids
 	public static Fluid Hydrogen2;
 	public static Fluid HeliumHydrogen;
 	public static Fluid SulfurAcid;
+	public static Fluid NatureGas;
 	//--------------------------------------
+	public static Block BlockNatureGas;
 	public static Block BlockHelium3;
 	public static Block BlockHydrogen2;
 	public static Block BlockLiquidMethane;
@@ -54,6 +56,8 @@ public class GSFluids
 		
 		HeliumHydrogen = registerFluid("heliumhydrogen", 1200, 1500, 10, false);
 		SulfurAcid = registerFluid("sulfuricacid", 1000, 1500, 150, false);
+		NatureGas = registerFluid("naturegas", -800, 1000, 10, true);
+		NatureGas.setGaseous(true);
 		
         FluidRegistry.registerFluid(LiquidEthaneMethane);
         FluidRegistry.registerFluid(Helium3);
@@ -78,13 +82,15 @@ public class GSFluids
         BlockHelium3 = new BlockFluidGS(Helium3, Material.water, false).setBlockName("Helium3");
         BlockHydrogen2 = new BlockFluidGS(Hydrogen2, Material.water, false).setBlockName("Hydrogen2");
         BlockHeliumHydrogen = new BlockFluidGS(HeliumHydrogen, Material.water, false).setBlockName("HeliumHydrogen"); 
-        BlockSulfurAcid = new BlockFluidGS(SulfurAcid, Material.water, true).setBlockName("SulfurAcid"); 
+        BlockSulfurAcid = new BlockFluidGS(SulfurAcid, Material.water, true).setBlockName("SulfurAcid");
+        BlockNatureGas = new BlockFluidGS(NatureGas, Material.water, false).setBlockName("NatureGas");
         
         GameRegistry.registerBlock(BlockLiquidMethane, "liquidethanemethane");
         GameRegistry.registerBlock(BlockHelium3, "helium3");
         GameRegistry.registerBlock(BlockHydrogen2, "hydrogen2");
         GameRegistry.registerBlock(BlockHeliumHydrogen, "heliumhydrogen");
         GameRegistry.registerBlock(BlockSulfurAcid, "sulfuracid");
+        GameRegistry.registerBlock(BlockNatureGas, "naturegas");
 	}
 	
 	public static void ItemsFluidRegistration()

@@ -449,6 +449,8 @@ fluid.hydrogen2=Тяжелая Вода
 fluid.heliumhydrogen=Обогащенный гелием Водород
 fluid.liquidethanemethane=Этано-Метановая смесь
 fluid.sulfuricacid=Серная Кислота
+fluid.naturegas=Природный газ
+tile.NatureGas.name=Природный газ
 |/////////////////////////////////////////|
 #||||||||||||||||Potions|||||||||||||||||||
 |\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\|
@@ -704,6 +706,7 @@ moon.barnarda_c1=Барнарда C1
 planet.barnarda_e=Барнарда Е
 gc.configgui.dimensionIDBarnardaC1=ID измерения Барнарды C1
 gc.configgui.enableBarnardaC1=Включить Барнарду C1
+gc.configgui.enableNatureGasGen=Генерировать природный газ в Верхнем мире
 
 solarsystem.vega=Система Вега
 star.Vega=Вега

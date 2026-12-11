@@ -10,7 +10,9 @@ import galaxyspace.api.BodiesHelper.BodiesData;
 import galaxyspace.api.IBodiesHandler;
 import galaxyspace.api.dimension.world.OreGenerator;
 import galaxyspace.core.configs.GSConfigCore;
+import galaxyspace.core.prefab.world.gen.WorldGenNaturalGas;
 import galaxyspace.core.configs.GSConfigDimensions;
+import galaxyspace.core.configs.GSConfigWorld;
 import galaxyspace.core.registers.blocks.GSBlocks;
 import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.core.util.GSUtils;
@@ -222,6 +224,11 @@ public class SolarSystemBodies implements IBodiesHandler{
 		
 		// --------------------------------------------
 		// TODO Overworld -----------------------------
+		if (GSConfigWorld.enableNatureGasGen)
+		{
+			GameRegistry.registerWorldGenerator(new WorldGenNaturalGas(6, 35, 45, Blocks.stone, 0, 10, 0), 1);
+		}
+
 		if(GSConfigCore.enableOverworldGeneration) 
 		{
 			GameRegistry.registerWorldGenerator(new OreGenerator(GSBlocks.Ores, 0, 12, 0, 60, 5, Blocks.stone, 0, 0), 4);

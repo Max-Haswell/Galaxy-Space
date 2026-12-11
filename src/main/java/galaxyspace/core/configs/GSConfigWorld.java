@@ -34,6 +34,7 @@ public class GSConfigWorld {
     private static List<OreGenSetting> parsedSettings;
 
     public static boolean enableMarsNewOres = true;
+    public static boolean enableNatureGasGen = true;
     public static String[] OREGEN_SETTINGS = new String[] { DEFAULT_OREGEN_SETTING };
 
     public GSConfigWorld(File file) {
@@ -57,6 +58,12 @@ public class GSConfigWorld {
             prop.comment = "Enable or disable the additional Mars ore generation (diamond, coal, gold, and more).";
             prop.setLanguageKey("gc.configgui.enableMarsNewOres").setRequiresMcRestart(true);
             enableMarsNewOres = prop.getBoolean(true);
+            propertyOrder.add(prop.getName());
+
+            prop = config.get(Constants.CONFIG_CATEGORY_WORLDGEN, "enableNatureGasGen", true);
+            prop.comment = "Enable or disable natural gas deposits in the Overworld.";
+            prop.setLanguageKey("gc.configgui.enableNatureGasGen").setRequiresMcRestart(true);
+            enableNatureGasGen = prop.getBoolean(true);
             propertyOrder.add(prop.getName());
 
             prop = config.get(Constants.CONFIG_CATEGORY_WORLDGEN, "oreGenSettings", new String[] { DEFAULT_OREGEN_SETTING });

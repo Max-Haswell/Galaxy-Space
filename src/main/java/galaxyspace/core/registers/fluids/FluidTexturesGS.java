@@ -28,6 +28,7 @@ public class FluidTexturesGS
             GSFluids.Hydrogen2.setIcons(event.map.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blockfluids/hydrogen2still"));
             GSFluids.HeliumHydrogen.setIcons(event.map.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blockfluids/heliumhydrogenstill"));
             GSFluids.SulfurAcid.setIcons(event.map.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blockfluids/sulfuricacidstill"));
+            GSFluids.NatureGas.setIcons(event.map.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blockfluids/naturegasstill"));
             
         }
     }
