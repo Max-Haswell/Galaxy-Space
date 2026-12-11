@@ -698,8 +698,8 @@ public class GSEventHandler {
 							{
 								if(player.worldObj.provider instanceof WorldProviderSurface || player.worldObj.provider instanceof IGalacticraftWorldProvider && ((IGalacticraftWorldProvider)player.worldObj.provider).hasBreathableAtmosphere() || OxygenUtil.isAABBInBreathableAirBlock(player) || OxygenUtil.inOxygenBubble(world, player.posX, player.posY, player.posZ))
 								{
-									ItemStack tank = inv.getStackInSlot(i);
-									tank.setItemDamage(Math.max(0, tank.getItemDamage() - GSConfigCore.rechargeOxygenTankTierEPP));
+									ItemStack oxygenTankStack = inv.getStackInSlot(i);
+									oxygenTankStack.setItemDamage(Math.max(0, oxygenTankStack.getItemDamage() - GSConfigCore.rechargeOxygenTankTierEPP));
 								}
 							}
 						}
