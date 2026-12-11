@@ -444,6 +444,14 @@ fluid.heliumhydrogen=Helium-Hydrogen Fluid
 fluid.liquidethanemethane=Ethane-Methane Fluid
 fluid.sulfuricacid=Sulfur Acid
 fluid.naturegas=Natural Gas
+
+tile.GasGenerator.name=Gas Generator
+tile.GasGenerator.desc=Generates energy by burning gases.
+item.gas_extractor.name=Gas Extractor
+item.naturegasCanister.name=Natural Gas Canister
+item.naturegasCanisterPartial.name=Partially Filled Natural Gas Canister
+gui.gas_extractor.desc=Collects natural gas into a canister in your inventory.
+gc.configgui.coefficientGasGenerator=Gas Generator power factor
 tile.NatureGas.name=Natural Gas
 |/////////////////////////////////////////|
 #||||||||||||||||Potions|||||||||||||||||||

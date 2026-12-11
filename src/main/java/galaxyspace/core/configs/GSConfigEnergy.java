@@ -29,6 +29,7 @@ public class GSConfigEnergy
     }
 
     public static float coefficientFuelGenerator = 1.0F;
+    public static float coefficientGasGenerator = 1.0F;
     public static float coefficientNuclearGenerator = 1;
     public static float coefficientSolarWindPanel = 1;
     public static float coefficientSolarPanel = 1;
@@ -57,7 +58,13 @@ public class GSConfigEnergy
             prop.setLanguageKey("gc.configgui.coefficientFuelGenerator").setRequiresMcRestart(true);
             coefficientFuelGenerator = (float) prop.getDouble();
             propOrder.add(prop.getName());
-            
+
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "coefficientGasGenerator", coefficientGasGenerator);
+            prop.comment = "Gas Generator power factor";
+            prop.setLanguageKey("gc.configgui.coefficientGasGenerator").setRequiresMcRestart(true);
+            coefficientGasGenerator = (float) prop.getDouble();
+            propOrder.add(prop.getName());
+
             prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "coefficientNuclearGenerator", coefficientNuclearGenerator);
             prop.comment = "Nuclear Generator power factor";
             prop.setLanguageKey("gc.configgui.coefficientNuclearGenerator").setRequiresMcRestart(true);

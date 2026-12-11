@@ -47,7 +47,7 @@ public class GSUtils {
 	private static Set<ItemModule> modules = new HashSet<ItemModule>();
 	
 	public enum Module_Type {
-		SPACESUIT, ROCKET, OXYGEN_TANK, ALL
+		TOOLS, SPACESUIT, ROCKET, OXYGEN_TANK, ALL
 	}
 	
 	public static void registerModules() {

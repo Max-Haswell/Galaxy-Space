@@ -7,6 +7,7 @@ import galaxyspace.core.registers.blocks.GSBlocks;
 import galaxyspace.core.registers.fluids.GSFluids;
 import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.systems.SolarSystem.moons.moon.recipe.AlienRecipes;
+import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGasGenerator;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityHydroponicBase;
 import ic2.api.item.IC2Items;
 import micdoodle8.mods.galacticraft.api.recipe.CircuitFabricatorRecipes;
@@ -93,6 +94,10 @@ public class CraftingRecipesOverworld {
 	   
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.SolarWindPanel, 1, 0), new Object[] { "XYX", "XZX", "VWV", 'V', new ItemStack(GCBlocks.aluminumWire, 1, 0), 'W', new ItemStack(GSBlocks.MachineFrames, 1, 0), 'X', plateSteel, 'Y', new ItemStack(GSItems.BasicItems, 1, 2), 'Z', GCItems.flagPole });
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.FuelGenerator, 1, 0), new Object[] { "WYW", "WZW", "XXX", 'W', new ItemStack(GCItems.canister, 1, 1), 'X', plateSteel, 'Y', new ItemStack(Blocks.glass_pane, 1, 0), 'Z', new ItemStack(GCBlocks.machineBase, 1, 0)});
+		// Legacy Galacticraft has no clear space-glass block or itemBasicMoon meta.
+		// Use the available glass pane and compressed meteoric iron equivalents.
+		RecipeUtil.addRecipe(new ItemStack(GSBlocks.GasGenerator, 1, 0), new Object[] { "WYW", "WZW", "XVX", 'W', new ItemStack(GCItems.canister, 1, 1), 'X', new ItemStack(GCItems.meteoricIronIngot, 1, 1), 'Y', new ItemStack(Blocks.glass_pane, 1, 0), 'Z', new ItemStack(GSBlocks.FuelGenerator, 1, 0), 'V', new ItemStack(GSItems.BasicItems, 1, 7)});
+		RecipeUtil.addRecipe(new ItemStack(GSItems.GasExtractor, 1, GSItems.GasExtractor.getMaxDamage()), new Object[] { "XY ", "YZC", " CV", 'X', new ItemStack(GCBlocks.oxygenPipe, 1, 0), 'Y', new ItemStack(Items.dye, 1, 6), 'Z', new ItemStack(GCItems.oxygenVent, 1, 0), 'C', plateSteel, 'V', new ItemStack(GCItems.basicItem, 1, 14)});
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.AssemblyMachine, 1, 0), new Object[] { "VWV", "XYX", "ZWC", 'V', new ItemStack(GCItems.basicItem, 1, 9), 'W', new ItemStack(GCBlocks.aluminumWire, 1, 0), 'X', new ItemStack(GCItems.basicItem, 1, 13), 'Y', new ItemStack(Blocks.crafting_table, 1, 0), 'Z', new ItemStack(GCBlocks.machineBase, 1, 12), 'C', new ItemStack(GCBlocks.machineBase2, 1, 4)});
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.ConverterSurface, 1, 0), new Object[] { "XVX", "XCX", "WZW", 'X', "ingotDesh", 'V', new ItemStack(AsteroidsItems.basicItem, 1, 8), 'C', new ItemStack(MarsBlocks.machine, 1, 0), 'W', plateSteel, 'Z', new ItemStack(MarsItems.marsItemBasic, 1, 6)});
 		
@@ -283,7 +288,10 @@ public class CraftingRecipesOverworld {
 	   TileEntityHydroponicBase.addPlant(new ItemStack(Items.potato), new ItemStack(Items.potato), new ItemStack(Items.poisonous_potato), 2, Blocks.potatoes, 3, new boolean[] {true, false});
 	   TileEntityHydroponicBase.addPlant(new ItemStack(Items.melon_seeds), new ItemStack(Blocks.melon_block), null, 100, Blocks.melon_stem, 1, new boolean[] {false, false});
 	   TileEntityHydroponicBase.addPlant(new ItemStack(Items.pumpkin_seeds), new ItemStack(Blocks.pumpkin), null, 100, Blocks.pumpkin_stem, 3, new boolean[] {false, false});
-	
+
+	   TileEntityGasGenerator.registerNewFuel(GSFluids.NatureGas, 2, 0.8F, 1);
+	   TileEntityGasGenerator.registerNewFuel(FluidRegistry.getFluid("hydrogen"), 4, 1.1F, 3);
+	   TileEntityGasGenerator.registerNewFuel(FluidRegistry.getFluid("methane"), 4, 1.2F, 3);
    }
    public static void parseRecipes() 
    {

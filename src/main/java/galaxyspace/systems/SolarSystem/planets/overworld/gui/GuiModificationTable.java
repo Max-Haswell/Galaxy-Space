@@ -70,7 +70,7 @@ public class GuiModificationTable extends GuiContainerGC{
 			{			
 				for(ItemModule module : GSUtils.getListModule())
 				{
-					if(!module.getType().equals(((IModificationItem)stack.getItem()).getType(stack))) continue;	
+					if(module.getType() != Module_Type.ALL && !module.getType().equals(((IModificationItem)stack.getItem()).getType(stack))) continue;
 					
 					if(stack.getItem() instanceof ItemArmor)
 					{

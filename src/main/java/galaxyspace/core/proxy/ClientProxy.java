@@ -119,6 +119,7 @@ public class ClientProxy extends CommonProxy {
 
 	private static int ceresMachineRenderID;
 	private static int fuelGeneratorRenderID;
+	private static int gasGeneratorRenderID;
 	private static int solarWindPanelRenderID;
 	private static int convertersurfaceRenderID;
 	private static int storagemoduleRenderID;
@@ -233,6 +234,9 @@ public class ClientProxy extends CommonProxy {
 		ClientProxy.fuelGeneratorRenderID = RenderingRegistry.getNextAvailableRenderId();
 		RenderingRegistry.registerBlockHandler(new BlockRendererMachine(ClientProxy.fuelGeneratorRenderID));
 		
+		ClientProxy.gasGeneratorRenderID = RenderingRegistry.getNextAvailableRenderId();
+		RenderingRegistry.registerBlockHandler(new BlockRendererMachine(ClientProxy.gasGeneratorRenderID));
+
 		ClientProxy.solarWindPanelRenderID = RenderingRegistry.getNextAvailableRenderId();
 		RenderingRegistry.registerBlockHandler(new BlockRendererMachine(ClientProxy.solarWindPanelRenderID));
 		
@@ -376,6 +380,7 @@ public class ClientProxy extends CommonProxy {
 		if (block == GSBlocks.AssemblyMachine) return ClientProxy.ceresMachineRenderID;
 		if (block == GSBlocks.StorageModuleT3) return ClientProxy.storagemoduleRenderID;
 		if (block == GSBlocks.FuelGenerator) return ClientProxy.fuelGeneratorRenderID;
+		if (block == GSBlocks.GasGenerator) return ClientProxy.gasGeneratorRenderID;
 		if (block == GSBlocks.SolarWindPanel) return ClientProxy.solarWindPanelRenderID;
 		if (block == GSBlocks.ConverterSurface)	return ClientProxy.convertersurfaceRenderID;
 		if (block == GSBlocks.OxStorageModuleT2) return ClientProxy.oxstoragemoduleRenderID;

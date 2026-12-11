@@ -10,6 +10,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemGSCanisterGen
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemHeliumCanister;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemHeliumHydrogenCanister;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemHydrogenCanister;
+import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemNatureGasCanister;
 import micdoodle8.mods.galacticraft.core.items.GCItems;
 import micdoodle8.mods.galacticraft.core.items.ItemCanisterGeneric;
 import net.minecraft.block.Block;
@@ -103,12 +104,14 @@ public class GSFluids
 		GSItems.Helium3Canister = new ItemHeliumCanister("ItemHelium3Canister");
 		GSItems.HydrogenCanister = new ItemHydrogenCanister("ItemHydrogenCanister");
 		GSItems.HeliumHydrogenCanister = new ItemHeliumHydrogenCanister("ItemHeliumHydrogenCanister");
+		GSItems.NatureGasCanister = new ItemNatureGasCanister("ItemNatureGasCanister");
 		GSItems.SulfurAcidBucket = new ItemGSBucket(BlockSulfurAcid, "SulfurAcidBucket", "bucket_sulfur_acid");
 		
         GSItems.registerItem(GSItems.EthaneMethaneBucket);
         GSItems.registerItem(GSItems.Helium3Canister);
         GSItems.registerItem(GSItems.HydrogenCanister);
         GSItems.registerItem(GSItems.HeliumHydrogenCanister);
+        GSItems.registerItem(GSItems.NatureGasCanister);
 
         GSItems.registerItem(GSItems.IceBucket);
         GSItems.registerItem(GSItems.SulfurAcidBucket);
@@ -120,6 +123,7 @@ public class GSFluids
         //FluidContainerRegistry.registerFluidContainer(new FluidContainerData(new FluidStack(Hydrogen2, FluidContainerRegistry.BUCKET_VOLUME), new ItemStack(GSItems.DetheriumBucket), new ItemStack(Items.bucket)));
         FluidContainerRegistry.registerFluidContainer(new FluidContainerData(new FluidStack(SulfurAcid, FluidContainerRegistry.BUCKET_VOLUME), new ItemStack(GSItems.SulfurAcidBucket), new ItemStack(Items.bucket)));
         FluidContainerRegistry.registerFluidContainer(new FluidContainerData(new FluidStack(Helium3, 1000), new ItemStack(GSItems.Helium3Canister, 1, 1), new ItemStack(GSItems.Helium3Canister, 1, ItemGSCanisterGeneric.EMPTY)));
+        FluidContainerRegistry.registerFluidContainer(new FluidContainerData(new FluidStack(NatureGas, 1000), new ItemStack(GSItems.NatureGasCanister, 1, 1), new ItemStack(GCItems.oilCanister, 1, ItemCanisterGeneric.EMPTY)));
 	}
 
 	/**

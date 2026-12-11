@@ -39,6 +39,6 @@ public class Energy extends ItemModule {
 
 	@Override
 	public Module_Type getType() {
-		return Module_Type.SPACESUIT;
+		return Module_Type.ALL;
 	}
 }

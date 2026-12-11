@@ -450,6 +450,14 @@ fluid.heliumhydrogen=Обогащенный гелием Водород
 fluid.liquidethanemethane=Этано-Метановая смесь
 fluid.sulfuricacid=Серная Кислота
 fluid.naturegas=Природный газ
+
+tile.GasGenerator.name=Газовый генератор
+tile.GasGenerator.desc=Вырабатывает энергию, сжигая газы.
+item.gas_extractor.name=Газовый экстрактор
+item.naturegasCanister.name=Канистра природного газа
+item.naturegasCanisterPartial.name=Частично заполненная канистра природного газа
+gui.gas_extractor.desc=Собирает природный газ в канистру в инвентаре.
+gc.configgui.coefficientGasGenerator=Коэффициент мощности газового генератора
 tile.NatureGas.name=Природный газ
 |/////////////////////////////////////////|
 #||||||||||||||||Potions|||||||||||||||||||

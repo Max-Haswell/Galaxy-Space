@@ -36,6 +36,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.items.rockets.ItemTier5
 import galaxyspace.systems.SolarSystem.planets.overworld.items.rockets.ItemTier6Rocket;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.tools.ItemAncientPickaxe;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.tools.ItemAncientSword;
+import galaxyspace.systems.SolarSystem.planets.overworld.items.tools.ItemGasExtractor;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.tools.ItemQuantBow;
 import micdoodle8.mods.galacticraft.core.items.GCItems;
 import micdoodle8.mods.galacticraft.planets.asteroids.items.AsteroidsItems;
@@ -95,6 +96,8 @@ public class GSItems {
     public static Item Helium3Canister;
     public static Item HydrogenCanister;
     public static Item HeliumHydrogenCanister;
+    public static Item NatureGasCanister;
+    public static Item GasExtractor = new ItemGasExtractor();
     public static Item GlowstoneDusts = new ItemGlowstoneDusts();
     public static Item OxygenCanister = new ItemOxygenCanisterBase("small_oxygen_canister", 20000);
     
@@ -194,7 +197,8 @@ public class GSItems {
 		registerItem(QuantBow);
 		//registerItem(PlasmaGun);
 		registerItem(GlowstoneDusts);				
-		registerItem(OxygenCanister);				
+		registerItem(OxygenCanister);
+		registerItem(GasExtractor);
 
 		registerItem(OxygenTankTier4);
 		registerItem(OxygenTankTier5);
