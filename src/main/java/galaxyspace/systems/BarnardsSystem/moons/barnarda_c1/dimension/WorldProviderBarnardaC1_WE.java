@@ -18,6 +18,7 @@ import galaxyspace.systems.BarnardsSystem.moons.barnarda_c1.dimension.sky.SkyPro
 import galaxyspace.systems.BarnardsSystem.moons.barnarda_c1.world.gen.WorldGenBarnardaC1BiomeDecoration;
 import galaxyspace.systems.BarnardsSystem.moons.barnarda_c1.world.gen.WorldGenBarnardaC1Dungeon;
 import galaxyspace.systems.BarnardsSystem.moons.barnarda_c1.world.gen.WorldGenBarnardaC1Ores;
+import galaxyspace.systems.BarnardsSystem.planets.barnardaC.dimension.WorldChunkManagerBarnardaC;
 import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
 import micdoodle8.mods.galacticraft.api.prefab.world.gen.BiomeDecoratorSpace;
 import micdoodle8.mods.galacticraft.api.vector.Vector3;
@@ -25,6 +26,7 @@ import micdoodle8.mods.galacticraft.core.client.CloudRenderer;
 import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.MathHelper;
+import net.minecraft.world.biome.WorldChunkManager;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraftforge.client.IRenderHandler;
 
@@ -40,6 +42,11 @@ public class WorldProviderBarnardaC1_WE extends WE_WorldProvider {
     @Override
     public Class<? extends IChunkProvider> getChunkProviderClass() {
         return WE_ChunkProvider.class;
+    }
+
+    @Override
+    public Class<? extends WorldChunkManager> getWorldChunkManagerClass() {
+        return WorldChunkManagerBarnardaC.class;
     }
 
     @Override
