@@ -40,6 +40,7 @@ import galaxyspace.systems.SolarSystem.planets.mercury.dimension.TeleportTypeMer
 import galaxyspace.systems.SolarSystem.planets.mercury.dimension.WorldProviderMercury;
 import galaxyspace.systems.SolarSystem.planets.mercury.recipe.CraftingRecipesMercury;
 import galaxyspace.systems.SolarSystem.planets.overworld.recipe.CraftingRecipesOverworld;
+import galaxyspace.systems.SolarSystem.planets.overworld.world.gen.NickelGenerator;
 import galaxyspace.systems.SolarSystem.planets.overworld.recipe.schematic.*;
 import galaxyspace.systems.SolarSystem.planets.overworld.schematic.SchematicBody;
 import galaxyspace.systems.SolarSystem.planets.overworld.schematic.SchematicBooster;
@@ -235,6 +236,7 @@ public class SolarSystemBodies implements IBodiesHandler{
 			GameRegistry.registerWorldGenerator(new OreGenerator(GSBlocks.Ores, 1, 6, 0, 45, 4, Blocks.stone, 0, 0), 4);
 			//GameRegistry.registerWorldGenerator(new OreGenerator(GSBlocks.Ores, 2, 8, 0, 25, 4, Blocks.stone, 0, 0), 4);
 			GameRegistry.registerWorldGenerator(new OreGenerator(GSBlocks.Ores, 3, 6, 0, 40, 4, Blocks.stone, 0, 0), 4);
+			GameRegistry.registerWorldGenerator(new NickelGenerator(), 1);
 		}
 		GalacticraftCore.satelliteSpaceStation.setRingColorRGB(0.0F, 0.4F, 0.9F);		
 		// --------------------------------------------
