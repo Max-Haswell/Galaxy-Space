@@ -453,6 +453,9 @@ fluid.naturegas=Природный газ
 
 tile.GasGenerator.name=Газовый генератор
 tile.GasGenerator.desc=Вырабатывает энергию, сжигая газы.
+tile.GasCollector.name=Сборщик газа
+tile.GasCollector.desc=Собирает газовые источники в области 5 на 5 над механизмом.
+gui.gas_collector.container=Вставьте пустую газовую канистру, чтобы наполнить её из бака.
 item.gas_extractor.name=Газовый экстрактор
 item.naturegasCanister.name=Канистра природного газа
 item.naturegasCanisterPartial.name=Частично заполненная канистра природного газа

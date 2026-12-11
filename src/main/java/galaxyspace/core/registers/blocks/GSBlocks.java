@@ -53,6 +53,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockCo
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockFluidTank;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockFuelGenerator;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockGasGenerator;
+import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockGasCollector;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockGravitationModule;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockHydroponicBase;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockHydroponicFarm;
@@ -98,6 +99,7 @@ public class GSBlocks {
 		public static Block DecoMetalsBlock = new BlockDecoMetals();
 		public static Block FuelGenerator = new BlockFuelGenerator("FuelGenerator");
 		public static Block GasGenerator = new BlockGasGenerator();
+		public static Block GasCollector = new BlockGasCollector();
 		public static Block SolarWindPanel = new BlockSolarWindPanel();
 		public static Block AssemblyMachine = new BlockAssemblyMachine();
 		public static Block MachineFrames = new BlockMachineFrames();
@@ -203,6 +205,7 @@ public class GSBlocks {
 			GameRegistry.registerBlock(MachineFrames, ItemBlocksMachineFrames.class, "machineframes"); 
 			GameRegistry.registerBlock(FuelGenerator, GSItemBlockDesc.class, "fuelgenerator");
 			GameRegistry.registerBlock(GasGenerator, GSItemBlockDesc.class, "gasgenerator");
+			GameRegistry.registerBlock(GasCollector, GSItemBlockDesc.class, "gascollector");
 			GameRegistry.registerBlock(SolarWindPanel, GSItemBlockDesc.class, "solarwindpanel");
 			GameRegistry.registerBlock(AssemblyMachine, GSItemBlockDesc.class, "assemblymachine");
 			GameRegistry.registerBlock(ConverterSurface, GSItemBlockDesc.class, "convertersurface");

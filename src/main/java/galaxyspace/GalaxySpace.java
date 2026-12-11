@@ -84,6 +84,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityConverte
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityFluidTank;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityFuelGenerator;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGasGenerator;
+import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGasCollector;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGravitationModule;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityHydroponicBase;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityHydroponicFarm;
@@ -321,6 +322,7 @@ public class GalaxySpace
     	GameRegistry.registerTileEntity(TileEntityAssemblyMachine.class, "GS Assembly Machine");
     	GameRegistry.registerTileEntity(TileEntityFuelGenerator.class, "GS Fuel Generator");
         GameRegistry.registerTileEntity(TileEntityGasGenerator.class, "GS Gas Generator");
+        GameRegistry.registerTileEntity(TileEntityGasCollector.class, "GS Gas Collector");
     	GameRegistry.registerTileEntity(TileEntityConverterSurface.class, "GS Converter Surface");
     	GameRegistry.registerTileEntity(TileEntitySolarWind.class, "GS Solar Wind Panel");
     	GameRegistry.registerTileEntity(TileEntityStorageModule.class, "GS Storage Module");

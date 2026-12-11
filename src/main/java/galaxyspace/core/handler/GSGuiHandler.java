@@ -13,6 +13,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.gui.GuiAssemblyMachine;
 import galaxyspace.systems.SolarSystem.planets.overworld.gui.GuiConverterSurface;
 import galaxyspace.systems.SolarSystem.planets.overworld.gui.GuiFuelGenerator;
 import galaxyspace.systems.SolarSystem.planets.overworld.gui.GuiGasGenerator;
+import galaxyspace.systems.SolarSystem.planets.overworld.gui.GuiGasCollector;
 import galaxyspace.systems.SolarSystem.planets.overworld.gui.GuiGravitationModule;
 import galaxyspace.systems.SolarSystem.planets.overworld.gui.GuiHydroponicBase;
 import galaxyspace.systems.SolarSystem.planets.overworld.gui.GuiLiquidExtractor;
@@ -34,6 +35,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.inventory.ContainerAsse
 import galaxyspace.systems.SolarSystem.planets.overworld.inventory.ContainerConverterSurface;
 import galaxyspace.systems.SolarSystem.planets.overworld.inventory.ContainerFuelGenerator;
 import galaxyspace.systems.SolarSystem.planets.overworld.inventory.ContainerGasGenerator;
+import galaxyspace.systems.SolarSystem.planets.overworld.inventory.ContainerGasCollector;
 import galaxyspace.systems.SolarSystem.planets.overworld.inventory.ContainerGravitationModule;
 import galaxyspace.systems.SolarSystem.planets.overworld.inventory.ContainerHydroponicBase;
 import galaxyspace.systems.SolarSystem.planets.overworld.inventory.ContainerLiquidExtractor;
@@ -55,6 +57,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityAssembly
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityConverterSurface;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityFuelGenerator;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGasGenerator;
+import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGasCollector;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGravitationModule;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityHydroponicBase;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityLiquidExtractor;
@@ -115,6 +118,8 @@ public class GSGuiHandler implements IGuiHandler
                 return new ContainerFuelGenerator(player.inventory, (TileEntityFuelGenerator) tile);
             else if (tile instanceof TileEntityGasGenerator)
                 return new ContainerGasGenerator(player.inventory, (TileEntityGasGenerator) tile);
+            else if (tile instanceof TileEntityGasCollector)
+                return new ContainerGasCollector(player.inventory, (TileEntityGasCollector) tile);
             
             else if (tile instanceof TileEntityStorageModule)
                 return new ContainerStorageModule(player.inventory, (TileEntityStorageModule) tile);
@@ -206,6 +211,8 @@ public class GSGuiHandler implements IGuiHandler
                 return new GuiFuelGenerator(player.inventory, (TileEntityFuelGenerator) tile);
             else if (tile instanceof TileEntityGasGenerator)
                 return new GuiGasGenerator(player.inventory, (TileEntityGasGenerator) tile);
+            else if (tile instanceof TileEntityGasCollector)
+                return new GuiGasCollector(player.inventory, (TileEntityGasCollector) tile);
             
             else if (tile instanceof TileEntityStorageModule)            
                 return new GuiStorageModule(player.inventory, (TileEntityStorageModule) world.getTileEntity(position.intX(), position.intY(), position.intZ()));
