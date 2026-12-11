@@ -13,6 +13,7 @@ public class BRItems {
 	
 	public static void initialize() 
 	{
+		registerItem(Basic);
 		registerItem(Food);
 	}
 	

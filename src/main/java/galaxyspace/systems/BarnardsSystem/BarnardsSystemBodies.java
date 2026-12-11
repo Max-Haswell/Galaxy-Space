@@ -13,6 +13,8 @@ import galaxyspace.api.IBodiesHandler;
 import galaxyspace.systems.BarnardsSystem.core.configs.BRConfigDimensions;
 import galaxyspace.systems.BarnardsSystem.core.registers.blocks.BRBlocks;
 import galaxyspace.systems.BarnardsSystem.core.registers.blocks.BRItems;
+import galaxyspace.systems.BarnardsSystem.moons.barnarda_c1.dimension.WorldProviderBarnardaC1_WE;
+import galaxyspace.systems.BarnardsSystem.moons.barnarda_c1.recipes.CraftingRecipesBarnarda_C1;
 import galaxyspace.systems.BarnardsSystem.planets.barnardaC.dimension.TeleportTypeBarnardaC;
 import galaxyspace.systems.BarnardsSystem.planets.barnardaC.dimension.WorldProviderBarnardaC_WE;
 import galaxyspace.systems.BarnardsSystem.planets.barnardaC.recipes.CraftingRecipesBarnardaC;
@@ -20,6 +22,7 @@ import galaxyspace.systems.BarnardsSystem.planets.barnardaE.dimension.TeleportTy
 import galaxyspace.systems.BarnardsSystem.planets.barnardaE.dimension.WorldProviderBarnardaE_WE;
 import micdoodle8.mods.galacticraft.api.GalacticraftRegistry;
 import micdoodle8.mods.galacticraft.api.galaxies.GalaxyRegistry;
+import micdoodle8.mods.galacticraft.api.galaxies.Moon;
 import micdoodle8.mods.galacticraft.api.galaxies.Planet;
 import micdoodle8.mods.galacticraft.api.galaxies.SolarSystem;
 import micdoodle8.mods.galacticraft.api.vector.Vector3;
@@ -31,6 +34,7 @@ public class BarnardsSystemBodies implements IBodiesHandler{
 	public static SolarSystem BarnardsSystem;
     public static Planet barnardaB;
     public static Planet barnardaC;
+    public static Moon barnardaC1;
 	public static Planet barnardaE;
     
     @Override
@@ -51,6 +55,11 @@ public class BarnardsSystemBodies implements IBodiesHandler{
         BarnardsSystem = BodiesHelper.registerSolarSystem(GalaxySpace.ASSET_PREFIX, "barnards", Galaxies.MILKYWAY, new Vector3(1.0F, -2.0F, 0.0F), "barnarda_a", 1.0F);
         barnardaB = (Planet) BodiesHelper.registerPlanet(BarnardsSystem, "barnarda_b", GalaxySpace.ASSET_PREFIX, null, -1, -1, (float) Math.PI, 1.0F, 0.5F, 2.5F);
         barnardaC = (Planet) BodiesHelper.registerPlanet(BarnardsSystem, "barnarda_c", GalaxySpace.ASSET_PREFIX, WorldProviderBarnardaC_WE.class, BRConfigDimensions.dimensionIDBarnardaC, 6, (float) Math.PI / 2, 1.0F, 0.75F, 6.5F).setRingColorRGB(0.0F, 1.1F, 0.0F).atmosphereComponent(IAtmosphericGas.CO2).atmosphereComponent(IAtmosphericGas.OXYGEN).atmosphereComponent(IAtmosphericGas.ARGON);
+        barnardaC1 = (Moon) BodiesHelper.registerMoon(barnardaC, "barnarda_c1", GalaxySpace.ASSET_PREFIX,
+                BRConfigDimensions.enableBarnardaC1 ? WorldProviderBarnardaC1_WE.class : null,
+                BRConfigDimensions.dimensionIDBarnardaC1, BRConfigDimensions.enableBarnardaC1 ? 6 : -1,
+                (float) Math.PI / 2, 0.0017F, 25.5F, 45000.0F);
+        barnardaC1.atmosphereComponent(IAtmosphericGas.CO2).atmosphereComponent(IAtmosphericGas.NITROGEN).atmosphereComponent(IAtmosphericGas.ARGON);
         barnardaE = (Planet) BodiesHelper.registerPlanet(BarnardsSystem, "barnarda_e", GalaxySpace.ASSET_PREFIX, WorldProviderBarnardaE_WE.class, BRConfigDimensions.dimensionIDBarnardaC-1, 6, (float) Math.PI / 4, 1.0F, 2.3F, 12.5F);
         
         // ---------------------------------------------
@@ -71,23 +80,32 @@ public class BarnardsSystemBodies implements IBodiesHandler{
 		BodiesData unreachableData = new BodiesData(null, 0F, 0, 0, 0, 0, false, false);
 		BodiesHelper.registerBody(barnardaB, unreachableData, true);
 		
-		BodiesData data = new BodiesData(null, BodiesHelper.calculateGravity(8.5F), 1, 0, 1.0F, 36000L, true, false);
-		BodiesHelper.registerBody(barnardaC, data, true);
-		
-		data = new BodiesData(null, BodiesHelper.calculateGravity(4.5F), 6, -2, 0.4F, 68000L, false, false);
+        BodiesData data = new BodiesData(null, BodiesHelper.calculateGravity(8.5F), 1, 0, 1.0F, 36000L, true, false);
+        BodiesHelper.registerBody(barnardaC, data, true);
+
+        if (BRConfigDimensions.enableBarnardaC1) {
+            data = new BodiesData(null, BodiesHelper.calculateGravity(6.5F), 0, -1.3F, 3.0F, 45000L, false, false);
+            BodiesHelper.registerBody(barnardaC1, data, true);
+        }
+
+        data = new BodiesData(null, BodiesHelper.calculateGravity(4.5F), 6, -2, 0.4F, 68000L, false, false);
 		BodiesHelper.registerBody(barnardaE, data, true);
 	}
 	
 	private static void registryteleport()
 	{
-		GalacticraftRegistry.registerTeleportType(WorldProviderBarnardaC_WE.class, new TeleportTypeBarnardaC());
-		GalacticraftRegistry.registerTeleportType(WorldProviderBarnardaE_WE.class, new TeleportTypeBarnardaE());
+        GalacticraftRegistry.registerTeleportType(WorldProviderBarnardaC_WE.class, new TeleportTypeBarnardaC());
+        if (BRConfigDimensions.enableBarnardaC1) {
+            GalacticraftRegistry.registerTeleportType(WorldProviderBarnardaC1_WE.class, new TeleportTypeBarnardaC());
+        }
+        GalacticraftRegistry.registerTeleportType(WorldProviderBarnardaE_WE.class, new TeleportTypeBarnardaE());
 		//GalacticraftRegistry.registerTeleportType(WorldProviderBarnardaF.class, new WorldProviderBarnardaF());
 	}
 
 	@Override
 	public void postInit(FMLPostInitializationEvent event) {
 		CraftingRecipesBarnardaC.loadRecipes();
+		CraftingRecipesBarnarda_C1.loadRecipes();
 	}
 	
 	

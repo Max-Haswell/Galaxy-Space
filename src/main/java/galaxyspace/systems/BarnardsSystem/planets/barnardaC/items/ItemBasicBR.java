@@ -8,86 +8,81 @@ import galaxyspace.GalaxySpace;
 import galaxyspace.core.util.GSCreativeTabs;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.EnumAction;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
-import net.minecraft.world.World;
 
-public class ItemBasicBR extends Item
-{
-    public static String[] names = 
-    { 
-    		"yellow_fruit"  	
+public class ItemBasicBR extends Item {
+
+    // Keep the existing yellow-fruit metadata at zero; metadata three is the
+    // Barnarda C1 onyx drop and is also used by the Circuit Fabricator recipe.
+    public static final String[] names = {
+            "yellow_fruit",
+            "null",
+            "null",
+            "onyx"
     };
-    
-    protected IIcon[] icons = new IIcon[ItemBasicBR.names.length];
 
-    public ItemBasicBR()
-    {
-        super();
+    protected final IIcon[] icons = new IIcon[names.length];
+
+    public ItemBasicBR() {
         this.setHasSubtypes(true);
+        this.setMaxDamage(0);
         this.setMaxStackSize(64);
-        this.setUnlocalizedName("br_basic");        
+        this.setUnlocalizedName("br_basic");
     }
 
-    @SideOnly(Side.CLIENT)
     @Override
-    public CreativeTabs getCreativeTab()
-    {
+    @SideOnly(Side.CLIENT)
+    public CreativeTabs getCreativeTab() {
         return GSCreativeTabs.GSItemsTab;
     }
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void registerIcons(IIconRegister iconRegister)
-    {
-        int i = 0;
+    public void registerIcons(IIconRegister iconRegister) {
+        for (int i = 0; i < names.length; i++) {
+            if ("null".equals(names[i])) {
+                continue;
+            }
 
-        for (String name : ItemBasicBR.names)
-        {
-            this.icons[i++] = iconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "barnarda/basic/" + name);
+            String texturePath = "yellow_fruit".equals(names[i])
+                    ? "barnarda/food/yellow_fruits"
+                    : "barnarda/basic/" + names[i];
+            this.icons[i] = iconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + texturePath);
         }
     }
 
     @Override
-    public IIcon getIconFromDamage(int damage)
-    {
-        if (this.icons.length > damage)
-        {
+    @SideOnly(Side.CLIENT)
+    public IIcon getIconFromDamage(int damage) {
+        if (damage >= 0 && damage < this.icons.length && this.icons[damage] != null) {
             return this.icons[damage];
         }
-
         return super.getIconFromDamage(damage);
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
-    public void getSubItems(Item par1, CreativeTabs par2CreativeTabs, List par3List)
-    {
-        for (int i = 0; i < ItemBasicBR.names.length; i++)
-        {
-            par3List.add(new ItemStack(par1, 1, i));
+    public void getSubItems(Item item, CreativeTabs tab, List list) {
+        for (int i = 0; i < names.length; i++) {
+            if (!"null".equals(names[i])) {
+                list.add(new ItemStack(item, 1, i));
+            }
         }
     }
 
     @Override
-    public String getUnlocalizedName(ItemStack par1ItemStack)
-    {
-        if (this.icons.length > par1ItemStack.getItemDamage())
-        {
-            return "item." + ItemBasicBR.names[par1ItemStack.getItemDamage()];
+    public String getUnlocalizedName(ItemStack stack) {
+        int damage = stack.getItemDamage();
+        if (damage >= 0 && damage < names.length && !"null".equals(names[damage])) {
+            return "item." + names[damage];
         }
-
-        return "unnamed";
+        return super.getUnlocalizedName(stack);
     }
 
     @Override
-    public int getMetadata(int par1)
-    {
-        return par1;
+    public int getMetadata(int damage) {
+        return damage;
     }
-
 }

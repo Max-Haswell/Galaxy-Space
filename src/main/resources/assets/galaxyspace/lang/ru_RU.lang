@@ -205,6 +205,19 @@ tile.BarnardaCBlocks.stone.name=Камень Барнарды С
 tile.BarnardaCBlocks.cobblestone.name=Булыжник Барнарды С
 tile.BarnardaCBlocks.stone_bricks.name=Каменные кирпичи Барнарды С
 tile.BarnardaCBlocks.oak_planks.name=Фиолетовые доски Барнарды С
+tile.BarnardaC1Blocks.snowy_surface.name=Снежная поверхность Барнарды C1
+tile.BarnardaC1Blocks.snowy_subsurface.name=Снежный грунт Барнарды C1
+tile.BarnardaC1Blocks.icy_subsurface.name=Ледяной грунт Барнарды C1
+tile.BarnardaC1Blocks.stone.name=Камень Барнарды C1
+tile.BarnardaC1Blocks.onyx_ore.name=Ониксовая руда Барнарды C1
+tile.BarnardaC1Blocks.iron_ore.name=Железная руда Барнарды C1
+tile.BarnardaC1Blocks.copper_ore.name=Медная руда Барнарды C1
+tile.BarnardaC1Blocks.tin_ore.name=Оловянная руда Барнарды C1
+tile.BarnardaC1Decorations.icy_dripstone_base.name=Основание ледяного сталактита Барнарды C1
+tile.BarnardaC1Decorations.icy_dripstone_large.name=Большой ледяной сталактит Барнарды C1
+tile.BarnardaC1Decorations.icy_dripstone_medium.name=Средний ледяной сталактит Барнарды C1
+tile.BarnardaC1Decorations.icy_dripstone_small.name=Малый ледяной сталактит Барнарды C1
+tile.BarnardaC1Decorations.icy_dripstone_thin.name=Тонкий ледяной сталактит Барнарды C1
 tile.BarnardaCOres.coal_ore.name=Угольная Руда
 tile.BarnardaCOres.iron_ore.name=Железная Руда
 tile.BarnardaCOres.gold_ore.name=Золотая Руда
@@ -395,6 +408,7 @@ item.IoGlowstoneDust.name=Светопыль Ио
 item.small_oxygen_canister.name=Малая канистра кислорода
 
 item.yellow_fruit.name=Желтые Фрукты
+item.onyx.name=Оникс
 
 |/////////////////////////////////////////|
 #||||||||||||Armors\Weapons||||||||||||||||
@@ -686,7 +700,10 @@ solarsystem.barnards=Барнарда
 star.barnarda_a=Барнарда А
 planet.barnarda_b=Барнарда B
 planet.barnarda_c=Барнарда C
+moon.barnarda_c1=Барнарда C1
 planet.barnarda_e=Барнарда Е
+gc.configgui.dimensionIDBarnardaC1=ID измерения Барнарды C1
+gc.configgui.enableBarnardaC1=Включить Барнарду C1
 
 solarsystem.vega=Система Вега
 star.Vega=Вега

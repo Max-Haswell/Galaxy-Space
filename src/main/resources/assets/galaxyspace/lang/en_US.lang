@@ -205,6 +205,19 @@ tile.BarnardaCBlocks.stone.name=Barnarda C Stone
 tile.BarnardaCBlocks.cobblestone.name=Barnarda C Cobblestone
 tile.BarnardaCBlocks.stone_bricks.name=Barnarda C Stonebricks
 tile.BarnardaCBlocks.oak_planks.name=Barnarda C Violet Oak Planks
+tile.BarnardaC1Blocks.snowy_surface.name=Barnarda C1 Snowy Surface
+tile.BarnardaC1Blocks.snowy_subsurface.name=Barnarda C1 Snowy Subsurface
+tile.BarnardaC1Blocks.icy_subsurface.name=Barnarda C1 Icy Subsurface
+tile.BarnardaC1Blocks.stone.name=Barnarda C1 Stone
+tile.BarnardaC1Blocks.onyx_ore.name=Barnarda C1 Onyx Ore
+tile.BarnardaC1Blocks.iron_ore.name=Barnarda C1 Iron Ore
+tile.BarnardaC1Blocks.copper_ore.name=Barnarda C1 Copper Ore
+tile.BarnardaC1Blocks.tin_ore.name=Barnarda C1 Tin Ore
+tile.BarnardaC1Decorations.icy_dripstone_base.name=Barnarda C1 Icy Dripstone Base
+tile.BarnardaC1Decorations.icy_dripstone_large.name=Barnarda C1 Large Icy Dripstone
+tile.BarnardaC1Decorations.icy_dripstone_medium.name=Barnarda C1 Medium Icy Dripstone
+tile.BarnardaC1Decorations.icy_dripstone_small.name=Barnarda C1 Small Icy Dripstone
+tile.BarnardaC1Decorations.icy_dripstone_thin.name=Barnarda C1 Thin Icy Dripstone
 tile.BarnardaCOres.coal_ore.name=Coal Ore
 tile.BarnardaCOres.iron_ore.name=Iron Ore
 tile.BarnardaCOres.gold_ore.name=Gold Ore
@@ -420,6 +433,7 @@ item.IoGlowstoneDust.name=Io Glowstone Dust
 item.small_oxygen_canister.name=Small Oxygen Canister
 
 item.yellow_fruit.name=Yellow Fruits
+item.onyx.name=Onyx
 
 |/////////////////////////////////////////|
 #||||||||||||||||||Fluids||||||||||||||||||
@@ -682,7 +696,10 @@ solarsystem.barnards=Barnard's System
 star.barnarda_a=Barnarda A
 planet.barnarda_b=Barnarda B
 planet.barnarda_c=Barnarda C
+moon.barnarda_c1=Barnarda C1
 planet.barnarda_e=Barnarda E
+gc.configgui.dimensionIDBarnardaC1=Dimension ID for Barnarda C1
+gc.configgui.enableBarnardaC1=Enable Barnarda C1
 
 solarsystem.vega=Vega System
 star.Vega=Vega
