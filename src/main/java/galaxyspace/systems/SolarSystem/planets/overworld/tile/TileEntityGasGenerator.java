@@ -230,7 +230,7 @@ public class TileEntityGasGenerator extends TileBaseUniversalElectricalSource im
             return false;
         }
 
-        if (this.fuelTank.getFluidAmount() <= this.currentFuel.drainAmount)
+        if (this.fuelTank.getFluidAmount() < this.currentFuel.drainAmount)
         {
             this.heatGJperTick = 0.0F;
             return false;

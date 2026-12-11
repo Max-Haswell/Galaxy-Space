@@ -19,10 +19,8 @@ import galaxyspace.systems.SolarSystem.planets.overworld.items.modules.Energy;
 import micdoodle8.mods.galacticraft.api.item.ElectricItemHelper;
 import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
 import micdoodle8.mods.galacticraft.core.items.GCItems;
-import micdoodle8.mods.galacticraft.core.items.ISortableItem;
 import micdoodle8.mods.galacticraft.core.items.ItemCanisterGeneric;
 import micdoodle8.mods.galacticraft.core.util.EnumColor;
-import micdoodle8.mods.galacticraft.core.util.EnumSortCategoryItem;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.block.Block;
 import net.minecraft.client.settings.GameSettings;
@@ -38,7 +36,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
-public class ItemGasExtractor extends ItemElectricBase implements ISortableItem, IModificationItem
+public class ItemGasExtractor extends ItemElectricBase implements IModificationItem
 {
     private static final int DISCHARGE_COUNT = 100;
     private static final int EXTRACTION_AMOUNT = 200;
@@ -213,8 +211,10 @@ public class ItemGasExtractor extends ItemElectricBase implements ISortableItem,
                 continue;
             }
 
-            if ((canister.getItem() == GSItems.NatureGasCanister && canister.getItemDamage() > 1)
-                    || (canister.getItem() == GCItems.oilCanister && canister.getItemDamage() == ItemCanisterGeneric.EMPTY))
+            if ((canister.getItem() == GSItems.NatureGasCanister
+                    && canister.getItemDamage() - 1 >= EXTRACTION_AMOUNT)
+                    || (canister.getItem() == GCItems.oilCanister
+                    && canister.getItemDamage() == ItemCanisterGeneric.EMPTY))
             {
                 return slot;
             }
@@ -228,8 +228,7 @@ public class ItemGasExtractor extends ItemElectricBase implements ISortableItem,
         ItemStack canister = player.inventory.mainInventory[slot];
         if (canister.getItem() == GSItems.NatureGasCanister)
         {
-            int amountToFill = Math.min(amount, canister.getItemDamage() - 1);
-            canister.setItemDamage(canister.getItemDamage() - amountToFill);
+            canister.setItemDamage(canister.getItemDamage() - amount);
             player.inventory.setInventorySlotContents(slot, canister);
         }
         else
@@ -237,12 +236,6 @@ public class ItemGasExtractor extends ItemElectricBase implements ISortableItem,
             player.inventory.setInventorySlotContents(slot, new ItemStack(GSItems.NatureGasCanister, 1,
                     GSItems.NatureGasCanister.getMaxDamage() - amount));
         }
-    }
-
-    @Override
-    public EnumSortCategoryItem getCategory(int meta)
-    {
-        return EnumSortCategoryItem.TOOLS;
     }
 
     @Override
