@@ -2,12 +2,8 @@ package galaxyspace.systems.SolarSystem.moons.europa.recipe;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 import galaxyspace.core.registers.blocks.GSBlocks;
-import galaxyspace.core.registers.items.GSItems;
-import galaxyspace.systems.SolarSystem.planets.overworld.recipe.RecyclerRecipes;
 import micdoodle8.mods.galacticraft.core.items.GCItems;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidRegistry;
-import net.minecraftforge.fluids.FluidStack;
 
 
 public class CraftingRecipesEuropa {
@@ -18,7 +14,6 @@ public class CraftingRecipesEuropa {
       addBlockSmelting();  
       addCompressor();
       addAssembly();
-      addRecycler();
    }
 
    private static void addBlockRecipes() {
@@ -44,9 +39,5 @@ public class CraftingRecipesEuropa {
    private static void addAssembly() {
 	   
 	 	    
-   }
-   private static void addRecycler() {
-	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSBlocks.EuropaBlocks, 1, 2), new ItemStack(GSItems.BasicItems, 1, 8), new FluidStack(FluidRegistry.WATER, 10));
-			  
    }
 }

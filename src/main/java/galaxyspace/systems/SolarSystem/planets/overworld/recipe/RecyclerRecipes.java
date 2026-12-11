@@ -1,93 +1,178 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.recipe;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
-public class RecyclerRecipes {
-	
-	 private static final RecyclerRecipes recyclerBase = new RecyclerRecipes();
-	 private List<RecycleRecipe> recipes = new ArrayList<RecycleRecipe>();
+public class RecyclerRecipes
+{
+    private static final RecyclerRecipes recyclerBase = new RecyclerRecipes();
+    private final List<RecycleRecipe> recipes = new ArrayList<RecycleRecipe>();
 
-	 public static RecyclerRecipes recycling()
-	 {
-		 return recyclerBase;
-	 }
+    public static RecyclerRecipes recycling()
+    {
+        return recyclerBase;
+    }
 
-	 public void addNewRecipe(ItemStack stack, ItemStack result, FluidStack fluidstack)
-	 {
-		 this.recipes.add(new RecycleRecipe(stack, result, fluidstack));
-	 }
- 
-	 public void addNewRecipe(ItemStack stack, ItemStack result, int chance, FluidStack fluidstack)
-	 {
-		 this.recipes.add(new RecycleRecipe(stack, result, fluidstack, chance));
-	 }
-	 	 	 
-	 public List<RecycleRecipe> getRecipes()
-	 {
-		 return recipes;
-	 }	
-	 
-	public void removeRecipe(ItemStack stack) {
-		int index = 0;
-		for (RecycleRecipe recipes : getRecipes()) {
-			if (recipes.getInput().isItemEqual(stack)) {
-				index = getRecipes().indexOf(recipes);
-			}
-		}
-		
-		getRecipes().remove(index);
-	}
-	 
-	 public class RecycleRecipe
-	 {
-		 private ItemStack input, output;
-		 private FluidStack fluid;
-		 private int chance_procent = 100;
-		 private boolean chance = false;
-		 
-		 public RecycleRecipe(ItemStack input, ItemStack output, FluidStack fluid)
-		 {
-			 this.input = input;
-			 this.output = output;
-			 this.fluid = fluid;
-		 }
-		 
-		 public RecycleRecipe(ItemStack input, ItemStack output, FluidStack fluid, int chance)
-		 {			 
-			 this.input = input;
-			 this.output = output;
-			 this.fluid = fluid;
-			 this.chance_procent = chance;
-			 this.chance = true;
-		 }
-		 
-		 public ItemStack getInput()
-		 {
-			 return this.input;
-		 }
-		 
-		 public ItemStack getOutput()
-		 {
-			 return this.output;
-		 }
-		 
-		 public FluidStack getFluidStack()
-		 {
-			 return this.fluid;
-		 }
-		 
-		 public boolean hasChance()
-		 {
-			 return this.chance;
-		 }
-		 
-		 public int getChance()
-		 {
-			 return this.chance_procent;
-		 }
-	 }
+    public void addNewRecipe(ItemStack input, ItemStack output, FluidStack fluid)
+    {
+        this.recipes.add(new RecycleRecipe(input, output, null, 100, 100, fluid));
+    }
+
+    public void addNewRecipe(ItemStack input, ItemStack output, int chance, FluidStack fluid)
+    {
+        this.recipes.add(new RecycleRecipe(input, output, null, chance, 100, fluid));
+    }
+
+    /**
+     * Adds a recipe with two independent item outputs and optional chances.
+     * A null output is allowed, so fluid-only recycling recipes remain valid.
+     */
+    public void addNewRecipe(ItemStack input, ItemStack output, ItemStack output2, int chance, int chance2, FluidStack fluid)
+    {
+        this.recipes.add(new RecycleRecipe(input, output, output2, chance, chance2, fluid));
+    }
+
+    public List<RecycleRecipe> getRecipes()
+    {
+        return this.recipes;
+    }
+
+    public RecycleRecipe getRecipe(ItemStack stack)
+    {
+        if (stack == null)
+        {
+            return null;
+        }
+
+        for (RecycleRecipe recipe : this.recipes)
+        {
+            if (recipe.getInput() != null && recipe.getInput().isItemEqual(stack))
+            {
+                return recipe;
+            }
+        }
+
+        return null;
+    }
+
+    public void removeRecipe(ItemStack stack)
+    {
+        if (stack == null)
+        {
+            return;
+        }
+
+        Iterator<RecycleRecipe> iterator = this.recipes.iterator();
+        while (iterator.hasNext())
+        {
+            RecycleRecipe recipe = iterator.next();
+            if (recipe.getInput() != null && recipe.getInput().isItemEqual(stack))
+            {
+                iterator.remove();
+                return;
+            }
+        }
+    }
+
+    public class RecycleRecipe
+    {
+        private final ItemStack input;
+        private final ItemStack output;
+        private final ItemStack output2;
+        private final FluidStack fluid;
+        private final int chancePercent;
+        private final int chancePercent2;
+
+        public RecycleRecipe(ItemStack input, ItemStack output, FluidStack fluid)
+        {
+            this(input, output, null, 100, 100, fluid);
+        }
+
+        public RecycleRecipe(ItemStack input, ItemStack output, FluidStack fluid, int chance)
+        {
+            this(input, output, null, chance, 100, fluid);
+        }
+
+        public RecycleRecipe(ItemStack input, ItemStack output, ItemStack output2, FluidStack fluid, int chance, int chance2)
+        {
+            this(input, output, output2, chance, chance2, fluid);
+        }
+
+        private RecycleRecipe(ItemStack input, ItemStack output, ItemStack output2, int chance, int chance2, FluidStack fluid)
+        {
+            this.input = input == null ? null : input.copy();
+            this.output = output == null ? null : output.copy();
+            this.output2 = output2 == null ? null : output2.copy();
+            this.fluid = fluid == null ? null : fluid.copy();
+            this.chancePercent = normalizeChance(chance);
+            this.chancePercent2 = normalizeChance(chance2);
+        }
+
+        private int normalizeChance(int chance)
+        {
+            return Math.max(0, Math.min(100, chance));
+        }
+
+        public ItemStack getInput()
+        {
+            return this.input;
+        }
+
+        public ItemStack getOutput()
+        {
+            return this.output;
+        }
+
+        public ItemStack getOutput2()
+        {
+            return this.output2;
+        }
+
+        /** Retains the reference implementation's method name for recipe integrations. */
+        public ItemStack getOutput_2()
+        {
+            return this.output2;
+        }
+
+        public FluidStack getFluidStack()
+        {
+            return this.fluid;
+        }
+
+        public boolean hasChance()
+        {
+            return this.chancePercent < 100;
+        }
+
+        public int getChance()
+        {
+            return this.chancePercent;
+        }
+
+        public boolean hasChance2()
+        {
+            return this.chancePercent2 < 100;
+        }
+
+        /** Retains the reference implementation's method name for recipe integrations. */
+        public boolean hasChance_2()
+        {
+            return this.hasChance2();
+        }
+
+        public int getChance2()
+        {
+            return this.chancePercent2;
+        }
+
+        /** Retains the reference implementation's method name for recipe integrations. */
+        public int getChance_2()
+        {
+            return this.chancePercent2;
+        }
+    }
 }

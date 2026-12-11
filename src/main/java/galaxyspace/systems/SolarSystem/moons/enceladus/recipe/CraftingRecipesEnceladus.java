@@ -1,11 +1,5 @@
 package galaxyspace.systems.SolarSystem.moons.enceladus.recipe;
 
-import galaxyspace.core.registers.blocks.GSBlocks;
-import galaxyspace.systems.SolarSystem.planets.overworld.recipe.RecyclerRecipes;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidRegistry;
-import net.minecraftforge.fluids.FluidStack;
-
 
 public class CraftingRecipesEnceladus {
 
@@ -15,7 +9,6 @@ public class CraftingRecipesEnceladus {
       addBlockSmelting();  
       addCompressor();
       addAssembly();
-      addRecycler();
    }
 
    private static void addBlockRecipes() {
@@ -42,10 +35,5 @@ public class CraftingRecipesEnceladus {
    private static void addAssembly() {
 	   
 	 	    
-   }
-   private static void addRecycler() {
-	   
-	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSBlocks.EnceladusBlocks, 1, 0), null, new FluidStack(FluidRegistry.WATER, 100));
-  
    }
 }

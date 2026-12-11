@@ -9,6 +9,7 @@ import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.systems.SolarSystem.moons.moon.recipe.AlienRecipes;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGasGenerator;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityHydroponicBase;
+import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemIngots;
 import ic2.api.item.IC2Items;
 import micdoodle8.mods.galacticraft.api.recipe.CircuitFabricatorRecipes;
 import micdoodle8.mods.galacticraft.api.recipe.CompressorRecipes;
@@ -156,7 +157,18 @@ public class CraftingRecipesOverworld {
 		  
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.BasicItems, 1, 14), new Object[] { "XZX", "CYC", "BBB", 'X', new ItemStack(GCBlocks.aluminumWire, 1, 1), 'Y', new ItemStack(GSItems.BasicItems, 1, 13), 'Z', Items.redstone, 'C', new ItemStack(Items.gold_ingot, 1, 0), 'B', plateSteel });
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.BasicItems, 1, 15), new Object[] { "XZX", "CYC", "BBB", 'X', new ItemStack(GCBlocks.aluminumWire, 1, 1), 'Y', new ItemStack(GSItems.BasicItems, 1, 10), 'Z', new ItemStack(GSItems.BasicItems, 1, 7), 'C', new ItemStack(Items.gold_ingot, 1, 0), 'B', plateSteel });
-		  
+
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.RecyclerUpgrades, 1, 0), new Object[] { " Z ", "XYX", "BCB", 'X', new ItemStack(GCBlocks.aluminumWire, 1, 1), 'Y', new ItemStack(GSItems.BasicItems, 1, 0), 'Z', new ItemStack(AsteroidsItems.canisterLN2, 1, 1), 'B', new ItemStack(GSItems.Ingots, 1, 2), 'C', new ItemStack(GSItems.BasicItems, 1, 7) });
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.RecyclerUpgrades, 1, 1), new Object[] { " Z ", "XYX", "BCB", 'X', new ItemStack(GCBlocks.aluminumWire, 1, 1), 'Y', new ItemStack(GSItems.BasicItems, 1, 0), 'Z', new ItemStack(GSItems.BasicItems, 1, 10), 'B', new ItemStack(GSItems.Ingots, 1, 0), 'C', new ItemStack(GSItems.BasicItems, 1, 7) });
+
+	   for (int nuggetType = 0; nuggetType < ItemIngots.names.length; nuggetType++)
+	   {
+	       GameRegistry.addShapelessRecipe(new ItemStack(GSItems.Nuggets, 9, nuggetType),
+	               new ItemStack(GSItems.Ingots, 1, nuggetType));
+	       GameRegistry.addRecipe(new ItemStack(GSItems.Ingots, 1, nuggetType),
+	               new Object[] { "XXX", "XXX", "XXX", 'X', new ItemStack(GSItems.Nuggets, 1, nuggetType) });
+	   }
+
 	   int var2 = 100;
 
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.JetPack, 1, 100), new Object[] { "ABA", "CDC", "EFE", 'A', MarsBlocks.hydrogenPipe, 'B', new ItemStack(GCItems.battery, 1, var2), 'C', "compressedMeteoricIron", 'D', GCItems.steelChestplate, 'E', new ItemStack(GCItems.fuelCanister, 1, 1), 'F', new ItemStack(GCBlocks.aluminumWire, 1, 1) });
@@ -264,9 +276,27 @@ public class CraftingRecipesOverworld {
 	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(MarsBlocks.marsBlock, 20, 5), new ItemStack(GSItems.BasicItems, 1, 8), null);
 	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(MarsBlocks.marsBlock, 1, 4), new ItemStack(Blocks.cobblestone, 1, 0), null);
 	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSItems.BasicItems, 1, 9), new ItemStack(Items.gunpowder, 1, 0), new FluidStack(GSFluids.SulfurAcid, 5));
-	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(Blocks.packed_ice, 1), null, new FluidStack(FluidRegistry.WATER, 100));  
+	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(Blocks.packed_ice, 1), null, new FluidStack(FluidRegistry.WATER, 500));
 	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSBlocks.SurfaceIce, 1), null, new FluidStack(FluidRegistry.WATER, 100));
 	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSBlocks.Ores, 1, 3), new ItemStack(GSItems.BasicItems, 1, 16), null);
+
+	   // Additional legacy-compatible recipes from the Universal Recycler table.
+	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSBlocks.EuropaBlocks, 1, 2),
+	           new ItemStack(GSItems.BasicItems, 1, 8), 20, new FluidStack(FluidRegistry.WATER, 100));
+	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSBlocks.MercuryBlocks, 1, 0),
+	           new ItemStack(GSBlocks.MercuryBlocks, 1, 1), new FluidStack(GSFluids.Helium3, 100));
+	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSBlocks.MercuryBlocks, 1, 2),
+	           new ItemStack(GSItems.BasicItems, 1, 9), 50, null);
+	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSBlocks.VenusBlocks, 20, 0),
+	           new ItemStack(GSItems.BasicItems, 1, 13), 50, null);
+	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSBlocks.EnceladusBlocks, 1, 0),
+	           new ItemStack(Items.snowball, 4, 0), new FluidStack(FluidRegistry.WATER, 200));
+	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSBlocks.EnceladusCrystal, 1, 0),
+	           new ItemStack(GSItems.BasicItems, 4, 10), null);
+
+	   // Dual-output recipe: the nickel nugget is a separate 30% salvage roll.
+	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GCItems.meteoricIronRaw, 2, 0),
+	           new ItemStack(Items.iron_ingot, 1, 0), new ItemStack(GSItems.Nuggets, 1, 2), 100, 30, null);
    }
    
    private static void addRocketRecipe(Item rocket, Item parts, int metafirstparts)

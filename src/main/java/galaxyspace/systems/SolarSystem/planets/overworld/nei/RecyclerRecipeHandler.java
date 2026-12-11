@@ -26,7 +26,6 @@ public class RecyclerRecipeHandler extends TemplateRecipeHandler
     private static final ResourceLocation guiTexture = new ResourceLocation(GalaxySpace.ASSET_PREFIX, "textures/gui/base_gui.png");
     public static int ticksPassed;
     private int alternate = 0;
-    static boolean hasLiquid = false;
     
     private FluidStack fluidresult = null;
     //int fluidcount = 0;
@@ -56,6 +55,7 @@ public class RecyclerRecipeHandler extends TemplateRecipeHandler
         
         GuiDraw.drawTexturedModalRect(15, 36 + yoffset, 192, 26, 20, 20);
         GuiDraw.drawTexturedModalRect(125, 45 + yoffset, 192, 26, 20, 20);
+        GuiDraw.drawTexturedModalRect(125, 64 + yoffset, 192, 26, 20, 20);
         GuiDraw.drawTexturedModalRect(148, 19 + yoffset, 192, 26, 20, 20);
         
         
@@ -144,7 +144,7 @@ public class RecyclerRecipeHandler extends TemplateRecipeHandler
         	
         	for (RecycleRecipe recipe : recipes)
             {
-                this.arecipes.add(new RecyclerRecipe(recipe.getInput(), recipe.getOutput()));
+                this.arecipes.add(new RecyclerRecipe(recipe.getInput(), recipe.getOutput(), recipe.getOutput2()));
             }
         }
         else
@@ -156,15 +156,20 @@ public class RecyclerRecipeHandler extends TemplateRecipeHandler
     @Override
     public void loadCraftingRecipes(ItemStack result)
     {
-    	List<RecycleRecipe> recipes = RecyclerRecipes.recycling().getRecipes();
-    	
-    	for (RecycleRecipe recipe : recipes)
-    	{
-    		if (NEIServerUtils.areStacksSameTypeCrafting(recipe.getOutput(), result))
-    		{    			
-                this.arecipes.add(new RecyclerRecipe(recipe.getInput(), recipe.getOutput()));
+        List<RecycleRecipe> recipes = RecyclerRecipes.recycling().getRecipes();
+
+        for (RecycleRecipe recipe : recipes)
+        {
+            if (this.matchesOutput(recipe.getOutput(), result) || this.matchesOutput(recipe.getOutput2(), result))
+            {
+                this.arecipes.add(new RecyclerRecipe(recipe.getInput(), recipe.getOutput(), recipe.getOutput2()));
             }
         }
+    }
+
+    private boolean matchesOutput(ItemStack output, ItemStack result)
+    {
+        return output != null && result != null && NEIServerUtils.areStacksSameTypeCrafting(output, result);
     }
 
     @Override
@@ -178,7 +183,7 @@ public class RecyclerRecipeHandler extends TemplateRecipeHandler
     		{*/
     			if (NEIServerUtils.areStacksSameTypeCrafting(recipe.getInput(), ingredient))
 	            {
-	    			RecyclerRecipe arecipe = new RecyclerRecipe(recipe.getInput(), recipe.getOutput());
+                RecyclerRecipe arecipe = new RecyclerRecipe(recipe.getInput(), recipe.getOutput(), recipe.getOutput2());
 	    			arecipe.setIngredientPermutation(Arrays.asList(arecipe.input), ingredient);
 	    			this.arecipes.add(arecipe);
 	                break;                
@@ -197,70 +202,49 @@ public class RecyclerRecipeHandler extends TemplateRecipeHandler
     @Override
     public PositionedStack getResultStack(int recipe)
     {
-    	PositionedStack input = this.arecipes.get(recipe).getIngredient();
-        
-        this.hasLiquid = false;
+        PositionedStack input = this.arecipes.get(recipe).getIngredient();
+        this.fluidresult = null;
+        this.hasRand = false;
+        this.chanceRand = 0;
 
-		List<RecycleRecipe> recyclerecipes = RecyclerRecipes.recycling().getRecipes(); 
-		
-		RecycleRecipe rec_recipe = null;
-		for(RecycleRecipe recipes : recyclerecipes)
-		{
-			if(recipes.getInput().isItemEqual(input.item))
-			{
-				rec_recipe = recipes;
-				break;
-			}
-		}
-		
-		if(rec_recipe != null)
-		{
+        if (input == null || input.item == null || RecyclerRecipeHandler.ticksPassed % 70 < 53)
+        {
+            return null;
+        }
 
-	       /* this.fluidcount = 0;
-	        if(rec_recipe.getFluidStack() != null) 
-	        	this.fluidcount = rec_recipe.getFluidStack().amount;*/
-	        
-	        if (RecyclerRecipeHandler.ticksPassed % 70 >= 53)
-	        {
-	        	if(rec_recipe.hasChance())
-	        	{
-	        		this.hasRand = rec_recipe.hasChance();
-	        		this.chanceRand = rec_recipe.getChance();
-	        	}
-	        	else
-	        	{
-	        		this.hasRand = false;
-	        	}
-	        	
-	        	if(rec_recipe.getFluidStack() != null) 
-	        	{
-	        		this.fluidresult = rec_recipe.getFluidStack();
-	        		
-	        		this.hasLiquid = true;
-	        		
-	        	}
-	        	else
-	        	{
-	        		this.hasLiquid = false;
-	        	}
-	        	
-	        	
-	            return this.arecipes.get(recipe).getResult();
-	        }
-		}
-        
-        return null;
+        RecycleRecipe matchedRecipe = RecyclerRecipes.recycling().getRecipe(input.item);
+        if (matchedRecipe == null)
+        {
+            return null;
+        }
+
+        if (matchedRecipe.getOutput() != null && matchedRecipe.hasChance())
+        {
+            this.hasRand = true;
+            this.chanceRand = matchedRecipe.getChance();
+        }
+        else if (matchedRecipe.getOutput2() != null && matchedRecipe.hasChance2())
+        {
+            this.hasRand = true;
+            this.chanceRand = matchedRecipe.getChance2();
+        }
+
+        this.fluidresult = matchedRecipe.getFluidStack();
+        RecyclerRecipe cachedRecipe = (RecyclerRecipe) this.arecipes.get(recipe);
+        PositionedStack primaryOutput = cachedRecipe.getResult();
+        return primaryOutput != null ? primaryOutput : cachedRecipe.output2;
     }
 
     public class RecyclerRecipe extends TemplateRecipeHandler.CachedRecipe
     {
         public PositionedStack input;
         public PositionedStack output;
+        public PositionedStack output2;
 
         @Override
         public PositionedStack getIngredient()
         {
-        	return this.input;
+            return this.input;
         }
 
         @Override
@@ -269,28 +253,21 @@ public class RecyclerRecipeHandler extends TemplateRecipeHandler
             return this.output;
         }
 
-        public RecyclerRecipe(ItemStack ingred, ItemStack result)
-        {
-            super();
-
-            this.input = new PositionedStack(ingred, 17, 38 + yoffset);
-            if(result != null) this.output = new PositionedStack(result, 127, 47 + yoffset);
-        }
-
-/*
         @Override
         public PositionedStack getOtherStack()
         {
-            if (RecyclerRecipeHandler.ticksPassed % 70 >= 53 && RecyclerRecipeHandler.hasLiquid)
-            {
-                PositionedStack outputCopy = new PositionedStack(new ItemStack(GSItems.Helium3Canister, 1, 1), 150, 21 + yoffset);
-                //outputCopy.rely += 18;
-                return outputCopy;
-            }
-
-            return null;
+            return this.output == null ? null : this.output2;
         }
-        */
+
+        public RecyclerRecipe(ItemStack ingred, ItemStack result, ItemStack result2)
+        {
+            super();
+
+            this.input = ingred == null ? null : new PositionedStack(ingred.copy(), 17, 38 + yoffset);
+            this.output = result == null ? null : new PositionedStack(result.copy(), 127, 47 + yoffset);
+            this.output2 = result2 == null ? null : new PositionedStack(result2.copy(), 127, 66 + yoffset);
+        }
+
         
     }
 

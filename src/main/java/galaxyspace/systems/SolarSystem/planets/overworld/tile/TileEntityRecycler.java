@@ -1,11 +1,10 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.tile;
 
-import java.util.List;
-
 import cpw.mods.fml.relauncher.Side;
 import galaxyspace.core.registers.fluids.GSFluids;
 import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemGSCanisterGeneric;
+import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemRecyclerUpgrade;
 import galaxyspace.systems.SolarSystem.planets.overworld.recipe.RecyclerRecipes;
 import galaxyspace.systems.SolarSystem.planets.overworld.recipe.RecyclerRecipes.RecycleRecipe;
 import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
@@ -33,7 +32,15 @@ import net.minecraftforge.fluids.IFluidHandler;
 
 public class TileEntityRecycler extends TileBaseElectricBlockWithInventory implements IFluidHandler, ISidedInventory, IPacketReceiver
 {
-	int PROCESS_TIME_REQUIRED = 130;
+    public static final int SLOT_BATTERY = 0;
+    public static final int SLOT_INPUT = 1;
+    public static final int SLOT_FLUID_CONTAINER = 2;
+    public static final int SLOT_OUTPUT = 3;
+    public static final int SLOT_LIQUID_INPUT = 4;
+    public static final int SLOT_OUTPUT_2 = 5;
+    public static final int SLOT_UPGRADE_FIRST = 6;
+    public static final int SLOT_UPGRADE_LAST = 9;
+    private static final int PROCESS_TIME_REQUIRED = 130;
 
     @NetworkedField(targetSide = Side.CLIENT)
     public int processTimeRequired = PROCESS_TIME_REQUIRED;
@@ -49,7 +56,8 @@ public class TileEntityRecycler extends TileBaseElectricBlockWithInventory imple
     @NetworkedField(targetSide = Side.CLIENT)
     public FluidTank waterTank2 = new FluidTank(this.tankCapacity);
 
-    private ItemStack[] containingItems = new ItemStack[5];
+    // Keep legacy slots 0-4 unchanged for existing recycler saves; add a second output and four upgrade slots.
+    private ItemStack[] containingItems = new ItemStack[10];
     //public final Set<EntityPlayer> playersUsing = new HashSet<EntityPlayer>();
 
     //private boolean initialised = false;
@@ -68,79 +76,98 @@ public class TileEntityRecycler extends TileBaseElectricBlockWithInventory imple
     {
         super.updateEntity();
 
-        if (!this.worldObj.isRemote)
+        if (this.worldObj.isRemote)
         {
-        	checkFluidTankTransfer(2, this.waterTank);
-        	
-        	if (this.containingItems[4] != null)
-            {
-            	 FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[4]);
-            		
-	                if (liquid != null)
-	                {
-	                	boolean isWater = FluidRegistry.getFluidName(liquid).startsWith("liquidethanemethane");
-		
-		                if (isWater)
-		                {
-		                    if (this.waterTank.getFluid() == null || this.waterTank.getFluid().amount + liquid.amount <= this.waterTank.getCapacity())
-		                    {
-		                        this.waterTank.fill(new FluidStack(GSFluids.LiquidEthaneMethane, liquid.amount), true);
-		
-		                        if (FluidContainerRegistry.isBucket(this.containingItems[4]) && FluidContainerRegistry.isFilledContainer(this.containingItems[4]))
-		                        {
-		                            final int amount = this.containingItems[4].stackSize;
-		                            if (amount > 1) this.waterTank.fill(new FluidStack(GSFluids.LiquidEthaneMethane, (amount - 1) * FluidContainerRegistry.BUCKET_VOLUME), true);
-		                            this.containingItems[4] = new ItemStack(Items.bucket, amount);
-		                        }
-		                        else
-		                        {
-		                            this.containingItems[4].stackSize--;
-		
-		                            if (this.containingItems[4].stackSize == 0)
-		                            {
-		                                this.containingItems[4] = null;
-		                            }
-		                        }
-		                    }
-		                }
-	                }
-            }
-        	
-            if (this.hasEnoughEnergyToRun)
-            {
-            	if (this.canProcess())
-                {
-                    //50% extra speed boost for Tier 2 machine if powered by Tier 2 power
-                    if (this.tierGC == 2) this.processTimeRequired = 200 / (1 + this.poweredByTierGC);
+            return;
+        }
 
-                    if (this.processTicks == 0)
-                    {
-                        this.processTicks = this.processTimeRequired;
-                    }
-                    else
-                    {
-                        if (--this.processTicks <= 0)
-                        {
-                        	this.smeltItem();                           
-                          
-                            this.processTicks = this.canProcess() ? this.processTimeRequired : 0;
-                        }
-                    }
-                }
-                else if (this.processTicks > 0 && this.processTicks < this.processTimeRequired)
-                {
-                    //Apply a "cooling down" process if the electric furnace runs out of energy while smelting
-                    if (this.worldObj.rand.nextInt(4) == 0)
-                    {
-                        this.processTicks++;
-                    }
-                }
-            }            
-            else
+        this.checkFluidTankTransfer(SLOT_FLUID_CONTAINER, this.waterTank);
+        this.processLiquidInput();
+
+        if (this.hasEnoughEnergyToRun)
+        {
+            if (this.canProcess())
             {
-                this.processTicks = 0;
+                // Preserve the tier-2 timing behavior if this tile is ever upgraded by another caller.
+                if (this.tierGC == 2)
+                {
+                    this.processTimeRequired = 200 / (1 + this.poweredByTierGC);
+                }
+                else
+                {
+                    this.processTimeRequired = PROCESS_TIME_REQUIRED;
+                }
+
+                int speedModules = this.getUpgradeCount(ItemRecyclerUpgrade.SPEED);
+                int energyModules = this.getUpgradeCount(ItemRecyclerUpgrade.ENERGY);
+                this.storage.setMaxExtract(ConfigManagerCore.hardMode
+                        ? 90 + (60 * speedModules) - (20 * energyModules)
+                        : 75 + (55 * speedModules) - (15 * energyModules));
+
+                if (this.processTicks <= 0)
+                {
+                    this.processTicks = this.processTimeRequired;
+                }
+                else
+                {
+                    this.processTicks -= 1 + speedModules;
+                    if (this.processTicks <= 0)
+                    {
+                        this.smeltItem();
+                        this.processTicks = this.canProcess() ? this.processTimeRequired : 0;
+                    }
+                }
             }
-            
+            else if (this.processTicks > 0 && this.processTicks < this.processTimeRequired)
+            {
+                // Retain the legacy recycler's gradual cooldown while an output is blocked.
+                if (this.worldObj.rand.nextInt(4) == 0)
+                {
+                    this.processTicks++;
+                }
+            }
+        }
+        else
+        {
+            this.processTicks = 0;
+        }
+    }
+
+    private void processLiquidInput()
+    {
+        ItemStack input = this.containingItems[SLOT_LIQUID_INPUT];
+        if (input == null)
+        {
+            return;
+        }
+
+        FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(input);
+        if (liquid == null || liquid.getFluid() != GSFluids.LiquidEthaneMethane)
+        {
+            return;
+        }
+
+        boolean bucket = FluidContainerRegistry.isBucket(input) && FluidContainerRegistry.isFilledContainer(input);
+        int containerCount = bucket ? input.stackSize : 1;
+        int amount = liquid.amount * containerCount;
+        FluidStack transfer = new FluidStack(GSFluids.LiquidEthaneMethane, amount);
+        if (this.waterTank.fill(transfer, false) != amount)
+        {
+            return;
+        }
+
+        this.waterTank.fill(transfer, true);
+        if (bucket)
+        {
+            this.containingItems[SLOT_LIQUID_INPUT] = new ItemStack(Items.bucket, containerCount);
+        }
+        else
+        {
+            input.stackSize--;
+            if (input.stackSize <= 0)
+            {
+                this.containingItems[SLOT_LIQUID_INPUT] = null;
+            }
         }
     }
 
@@ -165,9 +192,16 @@ public class TileEntityRecycler extends TileBaseElectricBlockWithInventory imple
     }
     
     public static boolean isValidContainer(ItemStack slotItem)
-	{
-		return slotItem != null && slotItem.stackSize == 1 && (slotItem.getItem() instanceof ItemCanisterGeneric || slotItem.getItem() instanceof ItemGSCanisterGeneric || FluidContainerRegistry.isContainer(slotItem));
-	}
+    {
+        return slotItem != null && slotItem.stackSize == 1 && isValidContainerItem(slotItem);
+    }
+
+    private static boolean isValidContainerItem(ItemStack stack)
+    {
+        return stack != null && (stack.getItem() instanceof ItemCanisterGeneric
+                || stack.getItem() instanceof ItemGSCanisterGeneric
+                || FluidContainerRegistry.isContainer(stack));
+    }
     
     public static void tryFillContainer(FluidTank tank, FluidStack liquid, ItemStack[] inventory, int slot, Item canisterType)
 	{
@@ -200,124 +234,150 @@ public class TileEntityRecycler extends TileBaseElectricBlockWithInventory imple
 	}
     
     /**
-     * @return Is this machine able to process its specific task?
+     * @return whether the current input can be processed without losing any output.
      */
     public boolean canProcess()
     {
-    	//FluidStack fluid1 = RecyclerRecipes.recycling().getRecyclingFluid1(this.waterTank1.getFluid());
-    	//if(fluid1 != null) GalaxySpace.debug(fluid1.getFluid().getName() + "");
-    	
-    	if(this.containingItems[1] != null)
-    	{    	
-    		ItemStack input = this.containingItems[1];
-    		List<RecycleRecipe> recipes = RecyclerRecipes.recycling().getRecipes(); 
-    		RecycleRecipe recipe = null;
-    		for(RecycleRecipe rec : recipes)
-    		{
-    			if(input.isItemEqual(rec.getInput())) 
-    			{
-    				recipe = rec;
-    				break;
-    			}
-    		}
-    		
-    		if(recipe != null)
-    		//for(RecycleRecipe recipe : recipes)
-        	{
-    			if(recipe.getInput() == null) 
-    				return false;
-    			
-    			//if(!input.isItemEqual(recipe.getInput())) 
-    				//return false;
-    			
-    			if(input.stackSize < recipe.getInput().stackSize) 
-    				return false;
-    				
-    			if(recipe.getFluidStack() != null)
-        		{
-    				if (this.waterTank.getFluidAmount() > 0 && !this.waterTank.getFluid().isFluidEqual(recipe.getFluidStack()))
-        				return false;
-        				
-        			if (this.waterTank.getFluidAmount() >= this.waterTank.getCapacity())
-        				return false;
-        		}
-    				
-    			if(recipe.getOutput() != null)
-        		{
-    				if (this.containingItems[3] == null) return true;    				
-        			if (!this.containingItems[3].isItemEqual(recipe.getOutput())) return false;
-        				
-        			int result = this.containingItems[3].stackSize + recipe.getOutput().stackSize;
-        			return result <= getInventoryStackLimit() && result <= this.containingItems[3].getMaxStackSize();
-        		}
-        	}
-    		return false; 
-    	}
-    	
-    	return false;
+        ItemStack input = this.containingItems[SLOT_INPUT];
+        if (input == null)
+        {
+            return false;
+        }
+
+        RecycleRecipe recipe = RecyclerRecipes.recycling().getRecipe(input);
+        if (recipe == null || recipe.getInput() == null || recipe.getInput().stackSize <= 0
+                || input.stackSize < recipe.getInput().stackSize)
+        {
+            return false;
+        }
+
+        ItemStack output = recipe.getOutput();
+        ItemStack output2 = recipe.getOutput2();
+        FluidStack fluid = recipe.getFluidStack();
+        if ((output == null || recipe.getChance() <= 0)
+                && (output2 == null || recipe.getChance2() <= 0) && fluid == null)
+        {
+            return false;
+        }
+
+        if (!this.canFitOutput(SLOT_OUTPUT, output, recipe.getChance())
+                || !this.canFitOutput(SLOT_OUTPUT_2, output2, recipe.getChance2()))
+        {
+            return false;
+        }
+
+        if (fluid != null)
+        {
+            FluidStack storedFluid = this.waterTank.getFluid();
+            if (storedFluid != null && !storedFluid.isFluidEqual(fluid))
+            {
+                return false;
+            }
+
+            if (this.waterTank.fill(fluid, false) < fluid.amount)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
-    /**
-     * Turn one item from the furnace source stack into the appropriate smelted
-     * item in the furnace result stack
-     */
+    private boolean canFitOutput(int slot, ItemStack result, int chance)
+    {
+        if (result == null || result.stackSize <= 0 || chance <= 0)
+        {
+            return true;
+        }
+
+        ItemStack existing = this.containingItems[slot];
+        if (existing == null)
+        {
+            return result.stackSize <= this.getInventoryStackLimit() && result.stackSize <= result.getMaxStackSize();
+        }
+
+        if (!existing.isItemEqual(result))
+        {
+            return false;
+        }
+
+        int combinedSize = existing.stackSize + result.stackSize;
+        return combinedSize <= this.getInventoryStackLimit() && combinedSize <= existing.getMaxStackSize();
+    }
+
+    private int getUpgradeCount(int upgradeType)
+    {
+        int count = 0;
+        for (int slot = SLOT_UPGRADE_FIRST; slot <= SLOT_UPGRADE_LAST; slot++)
+        {
+            ItemStack upgrade = this.containingItems[slot];
+            if (upgrade != null && upgrade.getItem() == GSItems.RecyclerUpgrades
+                    && upgrade.getItemDamage() == upgradeType)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private boolean rollOutputChance(int chance)
+    {
+        return chance >= 100 || chance > 0 && this.worldObj.rand.nextInt(100) < chance;
+    }
+
+    private void addOutput(int slot, ItemStack result)
+    {
+        if (result == null || result.stackSize <= 0)
+        {
+            return;
+        }
+
+        if (this.containingItems[slot] == null)
+        {
+            this.containingItems[slot] = result.copy();
+        }
+        else
+        {
+            this.containingItems[slot].stackSize += result.stackSize;
+        }
+    }
+
+    /** Processes one complete recipe, including both optional item outputs and fluid. */
     public void smeltItem()
     {
-    	
-        if (this.canProcess())
+        if (!this.canProcess())
         {
-        	
-        	ItemStack input = this.containingItems[1];
-			List<RecycleRecipe> recyclerecipes = RecyclerRecipes.recycling().getRecipes(); 
-			RecycleRecipe recipe = null;
-			for(RecycleRecipe recipes : recyclerecipes)
-    		{
-    			if(recipes.getInput().isItemEqual(input))
-    			{
-    				recipe = recipes;
-    				break;
-    			}
-    		}
-			
-			if(recipe != null)
-    		{
-    			boolean hasRand = recipe.hasChance();
-    			
-    			if(!hasRand) 
-    			{
-	    			if(this.containingItems[3] == null)
-	    				this.containingItems[3] = recipe.getOutput().copy();	 
-	    			else if(this.containingItems[3].isItemEqual(recipe.getOutput()))
-	    				this.containingItems[3].stackSize += recipe.getOutput().stackSize;  
-    			}
-    			else
-	    		{
-	    			if(this.containingItems[3] == null)
-	    			{
-	    				if(this.worldObj.rand.nextInt(100) <= recipe.getChance()) 
-	    					this.containingItems[3] = recipe.getOutput().copy();	 
-	    			}
-	    			else if(this.containingItems[3].isItemEqual(recipe.getOutput()))
-	    			{
-	    				if(this.worldObj.rand.nextInt(100) <= recipe.getChance()) 
-	    					this.containingItems[3].stackSize += recipe.getOutput().stackSize;
-	    			}
-	    		}
-    			
-    			if (this.containingItems[1].stackSize == 1)
-    	        	this.containingItems[1] = null;
-    	        else 
-    	        	this.containingItems[1].stackSize--;  
-    			
-    			if(recipe.getFluidStack() != null)
-    				this.waterTank.fill(new FluidStack(recipe.getFluidStack().getFluid(), recipe.getFluidStack().amount > this.waterTank.getCapacity() ? this.waterTank.getCapacity() : recipe.getFluidStack().amount), true);           
-    	        
-    		}
+            return;
+        }
 
-	            		
-        	
-        }        
-        
+        ItemStack input = this.containingItems[SLOT_INPUT];
+        RecycleRecipe recipe = RecyclerRecipes.recycling().getRecipe(input);
+        if (recipe == null)
+        {
+            return;
+        }
+
+        if (this.rollOutputChance(recipe.getChance()))
+        {
+            this.addOutput(SLOT_OUTPUT, recipe.getOutput());
+        }
+        if (this.rollOutputChance(recipe.getChance2()))
+        {
+            this.addOutput(SLOT_OUTPUT_2, recipe.getOutput2());
+        }
+
+        input.stackSize -= recipe.getInput().stackSize;
+        if (input.stackSize <= 0)
+        {
+            this.containingItems[SLOT_INPUT] = null;
+        }
+
+        if (recipe.getFluidStack() != null)
+        {
+            this.waterTank.fill(recipe.getFluidStack(), true);
+        }
+
+        this.markDirty();
     }
 
     @Override
@@ -385,33 +445,58 @@ public class TileEntityRecycler extends TileBaseElectricBlockWithInventory imple
     @Override
     public boolean isItemValidForSlot(int slotID, ItemStack itemStack)
     {
-    	switch (slotID)
+        if (itemStack == null)
         {
-        case 0:
-            return ItemElectricBase.isElectricItem(itemStack.getItem());
-        case 1:
-            return true;
+            return false;
         }
 
-        return false;
+        switch (slotID)
+        {
+        case SLOT_BATTERY:
+            return ItemElectricBase.isElectricItem(itemStack.getItem());
+        case SLOT_INPUT:
+            return true;
+        case SLOT_FLUID_CONTAINER:
+            return isValidContainerItem(itemStack);
+        case SLOT_LIQUID_INPUT:
+            FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(itemStack);
+            return liquid != null && liquid.getFluid() == GSFluids.LiquidEthaneMethane;
+        default:
+            if (slotID >= SLOT_UPGRADE_FIRST && slotID <= SLOT_UPGRADE_LAST)
+            {
+                return itemStack.getItem() == GSItems.RecyclerUpgrades
+                        && (itemStack.getItemDamage() == ItemRecyclerUpgrade.SPEED
+                        || itemStack.getItemDamage() == ItemRecyclerUpgrade.ENERGY);
+            }
+            return false;
+        }
     }
 
     @Override
     public int[] getAccessibleSlotsFromSide(int side)
     {
-        return new int[] { 0, 1, 3, 4 };
+        return new int[] { SLOT_BATTERY, SLOT_INPUT, SLOT_OUTPUT, SLOT_LIQUID_INPUT, SLOT_OUTPUT_2 };
     }
 
     @Override
-    public boolean canInsertItem(int slotID, ItemStack par2ItemStack, int par3)
+    public boolean canInsertItem(int slotID, ItemStack itemStack, int side)
     {
-        return this.isItemValidForSlot(slotID, par2ItemStack);
+        if (slotID == SLOT_FLUID_CONTAINER)
+        {
+            return itemStack != null && itemStack.stackSize == 1 && this.isItemValidForSlot(slotID, itemStack);
+        }
+        if (slotID >= SLOT_UPGRADE_FIRST && slotID <= SLOT_UPGRADE_LAST)
+        {
+            return itemStack != null && itemStack.stackSize == 1 && this.containingItems[slotID] == null
+                    && this.isItemValidForSlot(slotID, itemStack);
+        }
+        return this.isItemValidForSlot(slotID, itemStack);
     }
 
     @Override
-    public boolean canExtractItem(int slotID, ItemStack par2ItemStack, int par3)
+    public boolean canExtractItem(int slotID, ItemStack itemStack, int side)
     {
-        return slotID == 3;
+        return slotID == SLOT_OUTPUT || slotID == SLOT_OUTPUT_2;
     }
 
     @Override

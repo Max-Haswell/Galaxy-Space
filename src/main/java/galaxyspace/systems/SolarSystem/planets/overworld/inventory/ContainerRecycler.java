@@ -1,148 +1,183 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.inventory;
 
-import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemGSCanisterGeneric;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityRecycler;
-import micdoodle8.mods.galacticraft.api.item.IItemElectric;
 import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
 import micdoodle8.mods.galacticraft.core.inventory.SlotSpecific;
-import micdoodle8.mods.galacticraft.core.items.GCItems;
 import micdoodle8.mods.galacticraft.core.items.ItemCanisterGeneric;
+import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemGSCanisterGeneric;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.init.Items;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
 import net.minecraft.inventory.SlotFurnace;
+import net.minecraft.item.ItemBucket;
 import net.minecraft.item.ItemStack;
 
 public class ContainerRecycler extends Container
 {
-    private TileEntityRecycler tileEntity;
+    private static final int MACHINE_SLOT_COUNT = TileEntityRecycler.SLOT_UPGRADE_LAST + 1;
+    private final TileEntityRecycler tileEntity;
 
-    public ContainerRecycler(InventoryPlayer par1InventoryPlayer, TileEntityRecycler tileEntity)
+    public ContainerRecycler(InventoryPlayer playerInventory, final TileEntityRecycler tileEntity)
     {
         this.tileEntity = tileEntity;
 
-        // Battery Slot
-        this.addSlotToContainer(new SlotSpecific(tileEntity, 0, 79, 101, ItemElectricBase.class));
-        this.addSlotToContainer(new Slot(tileEntity, 1, 45, 19));
-        
-        this.addSlotToContainer(new SlotSpecific(tileEntity, 2, 148, 19, ItemGSCanisterGeneric.class, ItemCanisterGeneric.class));
-        this.addSlotToContainer(new SlotFurnace(par1InventoryPlayer.player, tileEntity, 3, 105, 45));
-        
-       // this.addSlotToContainer(new SlotSpecific(tileEntity, 4, 6, 19, ItemGSBucket.class));
-        // Smelting result
-        //this.addSlotToContainer(new SlotFurnace(par1InventoryPlayer.player, tileEntity, 1, 15, 36));
-
-
-        int var3;
-
-        for (var3 = 0; var3 < 3; ++var3)
+        this.addSlotToContainer(new SlotSpecific(tileEntity, TileEntityRecycler.SLOT_BATTERY, 79, 101, ItemElectricBase.class));
+        this.addSlotToContainer(new Slot(tileEntity, TileEntityRecycler.SLOT_INPUT, 45, 19));
+        this.addSlotToContainer(new SlotSpecific(tileEntity, TileEntityRecycler.SLOT_FLUID_CONTAINER, 148, 19,
+                ItemGSCanisterGeneric.class, ItemCanisterGeneric.class, ItemBucket.class)
         {
-            for (int var4 = 0; var4 < 9; ++var4)
+            @Override
+            public boolean isItemValid(ItemStack stack)
             {
-                this.addSlotToContainer(new Slot(par1InventoryPlayer, var4 + var3 * 9 + 9, 8 + var4 * 18, 127 + var3 * 18));
+                return tileEntity.isItemValidForSlot(TileEntityRecycler.SLOT_FLUID_CONTAINER, stack);
+            }
+
+            @Override
+            public int getSlotStackLimit()
+            {
+                return 1;
+            }
+        });
+        this.addSlotToContainer(new SlotFurnace(playerInventory.player, tileEntity, TileEntityRecycler.SLOT_OUTPUT, 105, 45));
+        this.addSlotToContainer(new Slot(tileEntity, TileEntityRecycler.SLOT_LIQUID_INPUT, 79, 19)
+        {
+            @Override
+            public boolean isItemValid(ItemStack stack)
+            {
+                return tileEntity.isItemValidForSlot(TileEntityRecycler.SLOT_LIQUID_INPUT, stack);
+            }
+
+            @Override
+            public int getSlotStackLimit()
+            {
+                return 1;
+            }
+        });
+        this.addSlotToContainer(new SlotFurnace(playerInventory.player, tileEntity, TileEntityRecycler.SLOT_OUTPUT_2, 105, 66));
+
+        for (int slot = TileEntityRecycler.SLOT_UPGRADE_FIRST; slot <= TileEntityRecycler.SLOT_UPGRADE_LAST; slot++)
+        {
+            final int upgradeSlot = slot;
+            this.addSlotToContainer(new Slot(tileEntity, upgradeSlot, 176, 18 + (21 * (upgradeSlot - TileEntityRecycler.SLOT_UPGRADE_FIRST)))
+            {
+                @Override
+                public boolean isItemValid(ItemStack stack)
+                {
+                    return tileEntity.isItemValidForSlot(upgradeSlot, stack);
+                }
+
+                @Override
+                public int getSlotStackLimit()
+                {
+                    return 1;
+                }
+            });
+        }
+
+        for (int row = 0; row < 3; row++)
+        {
+            for (int column = 0; column < 9; column++)
+            {
+                this.addSlotToContainer(new Slot(playerInventory, column + row * 9 + 9,
+                        8 + column * 18, 127 + row * 18));
             }
         }
 
-        for (var3 = 0; var3 < 9; ++var3)
+        for (int column = 0; column < 9; column++)
         {
-            this.addSlotToContainer(new Slot(par1InventoryPlayer, var3, 8 + var3 * 18, 185));
+            this.addSlotToContainer(new Slot(playerInventory, column, 8 + column * 18, 185));
         }
     }
 
     @Override
-    public void onContainerClosed(EntityPlayer entityplayer)
+    public boolean canInteractWith(EntityPlayer player)
     {
-        super.onContainerClosed(entityplayer);
+        return this.tileEntity.isUseableByPlayer(player);
     }
 
     @Override
-    public boolean canInteractWith(EntityPlayer par1EntityPlayer)
+    public ItemStack transferStackInSlot(EntityPlayer player, int index)
     {
-        return this.tileEntity.isUseableByPlayer(par1EntityPlayer);
-    }
-
-    /**
-     * Called to transfer a stack from one inventory to the other eg. when shift
-     * clicking.
-     */
-    @Override
-    public ItemStack transferStackInSlot(EntityPlayer par1EntityPlayer, int par1)
-    {
-        ItemStack var2 = null;
-        Slot var3 = (Slot) this.inventorySlots.get(par1);
-
-        if (var3 != null && var3.getHasStack())
+        if (index < 0 || index >= this.inventorySlots.size())
         {
-            ItemStack var4 = var3.getStack();
-            var2 = var4.copy();
+            return null;
+        }
 
-            if (par1 <= 3)
+        ItemStack original = null;
+        Slot slot = (Slot) this.inventorySlots.get(index);
+        if (slot != null && slot.getHasStack())
+        {
+            ItemStack stack = slot.getStack();
+            original = stack.copy();
+
+            if (index < MACHINE_SLOT_COUNT)
             {
-                if (!this.mergeItemStack(var4, 4, 35, true))
+                if (!this.mergeItemStack(stack, MACHINE_SLOT_COUNT, this.inventorySlots.size(), true))
                 {
                     return null;
                 }
 
-                if (par1 == 1)
+                if (index == TileEntityRecycler.SLOT_OUTPUT || index == TileEntityRecycler.SLOT_OUTPUT_2)
                 {
-                	var3.onSlotChange(var4, var2);
+                    slot.onSlotChange(stack, original);
                 }
             }
-            else
+            else if (this.tileEntity.isItemValidForSlot(TileEntityRecycler.SLOT_BATTERY, stack))
             {
-                if (var4.getItem() instanceof IItemElectric)
-                {
-                    if (!this.mergeItemStack(var4, 0, 1, false))
-                    {
-                        return null;
-                    }
-                }                
-                else if (var4.getItem() == Items.bucket || var4.getItem() == GCItems.oilCanister && var4.getItemDamage() == GCItems.oilCanister.getMaxDamage())
-                {
-                    if (!this.mergeItemStack(var4, 2, 3, false))
-                    {
-                        return null;
-                    }
-                }
-                else
-                {
-                    if (!this.mergeItemStack(var4, 1, 2, false))
-                    {
-                        return null;
-                    }
-                }/*
-                else if (par1 < 38)
-                {
-                    if (!this.mergeItemStack(var4, 0, 9, false) && !this.mergeItemStack(var4, 38, 48, false))
-                    {
-                        return null;
-                    }
-                }
-                else if (!this.mergeItemStack(var4, 0, 9, false) && !this.mergeItemStack(var4, 11, 38, false))
+                if (!this.mergeItemStack(stack, TileEntityRecycler.SLOT_BATTERY,
+                        TileEntityRecycler.SLOT_BATTERY + 1, false))
                 {
                     return null;
-                }*/
+                }
             }
-
-            if (var4.stackSize == 0)
+            else if (this.tileEntity.isItemValidForSlot(TileEntityRecycler.SLOT_LIQUID_INPUT, stack))
             {
-                var3.putStack((ItemStack) null);
+                if (!this.mergeItemStack(stack, TileEntityRecycler.SLOT_LIQUID_INPUT,
+                        TileEntityRecycler.SLOT_LIQUID_INPUT + 1, false))
+                {
+                    return null;
+                }
             }
-            else
+            else if (this.tileEntity.isItemValidForSlot(TileEntityRecycler.SLOT_FLUID_CONTAINER, stack))
             {
-                var3.onSlotChanged();
+                if (!this.mergeItemStack(stack, TileEntityRecycler.SLOT_FLUID_CONTAINER,
+                        TileEntityRecycler.SLOT_FLUID_CONTAINER + 1, false))
+                {
+                    return null;
+                }
             }
-
-            if (var4.stackSize == var2.stackSize)
+            else if (this.tileEntity.isItemValidForSlot(TileEntityRecycler.SLOT_UPGRADE_FIRST, stack))
+            {
+                if (!this.mergeItemStack(stack, TileEntityRecycler.SLOT_UPGRADE_FIRST,
+                        MACHINE_SLOT_COUNT, false))
+                {
+                    return null;
+                }
+            }
+            else if (!this.mergeItemStack(stack, TileEntityRecycler.SLOT_INPUT,
+                    TileEntityRecycler.SLOT_INPUT + 1, false))
             {
                 return null;
             }
 
-            var3.onPickupFromSlot(par1EntityPlayer, var4);
+            if (stack.stackSize == 0)
+            {
+                slot.putStack(null);
+            }
+            else
+            {
+                slot.onSlotChanged();
+            }
+
+            if (stack.stackSize == original.stackSize)
+            {
+                return null;
+            }
+
+            slot.onPickupFromSlot(player, stack);
         }
 
-        return var2;
+        return original;
     }
 }

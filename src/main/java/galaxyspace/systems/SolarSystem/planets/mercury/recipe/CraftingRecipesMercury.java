@@ -2,12 +2,9 @@ package galaxyspace.systems.SolarSystem.planets.mercury.recipe;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 import galaxyspace.core.registers.blocks.GSBlocks;
-import galaxyspace.core.registers.fluids.GSFluids;
 import galaxyspace.core.registers.items.GSItems;
-import galaxyspace.systems.SolarSystem.planets.overworld.recipe.RecyclerRecipes;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidStack;
 
 public class CraftingRecipesMercury {
 
@@ -17,7 +14,6 @@ public class CraftingRecipesMercury {
       addBlockSmelting();  
       addCompressor();
       addAssembly();
-      addRecycle();
    }
 
    private static void addBlockRecipes() {}
@@ -29,10 +25,4 @@ public class CraftingRecipesMercury {
    }   
    private static void addCompressor() {}   
    private static void addAssembly() {}
-   private static void addRecycle() {
-	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSBlocks.MercuryBlocks, 1, 0), new ItemStack(GSBlocks.MercuryBlocks, 1, 1), new FluidStack(GSFluids.Helium3, 100));
-	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSBlocks.MercuryBlocks, 1, 2), new ItemStack(GSItems.BasicItems, 1, 9), 50, null);
-	  
-   }   
-   
 }

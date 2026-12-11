@@ -8,6 +8,7 @@ import org.lwjgl.opengl.GL11;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import galaxyspace.GalaxySpace;
+import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.core.util.GSUtils;
 import galaxyspace.systems.SolarSystem.planets.overworld.inventory.ContainerRecycler;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityRecycler;
@@ -17,6 +18,7 @@ import micdoodle8.mods.galacticraft.core.energy.EnergyDisplayHelper;
 import micdoodle8.mods.galacticraft.core.util.EnumColor;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.FluidStack;
 
@@ -27,13 +29,14 @@ public class GuiRecycler extends GuiContainerGC
     private TileEntityRecycler tileEntity;
     private GuiElementInfoRegion electricInfoRegion = new GuiElementInfoRegion(0, 0, 56, 9, null, 0, 0, this);
     private GuiElementInfoRegion processInfoRegion = new GuiElementInfoRegion(0, 0, 52, 25, null, 0, 0, this);
-    private GuiElementInfoRegion fuelTankRegion = new GuiElementInfoRegion((this.width - this.xSize) / 2 + 7, (this.height - this.ySize) / 2 + 28, 16, 38, new ArrayList<String>(), this.width, this.height, this);
-    private GuiElementInfoRegion waterTankRegion = new GuiElementInfoRegion((this.width - this.xSize) / 2 + 7, (this.height - this.ySize) / 2 + 28, 16, 38, new ArrayList<String>(), this.width, this.height, this);
+    private GuiElementInfoRegion fuelTankRegion = new GuiElementInfoRegion(0, 0, 16, 38, new ArrayList<String>(), this.width, this.height, this);
+    private GuiElementInfoRegion upgradeInfoRegion = new GuiElementInfoRegion(0, 0, 18, 84, new ArrayList<String>(), this.width, this.height, this);
     
     public GuiRecycler(InventoryPlayer par1InventoryPlayer, TileEntityRecycler tileEntity)
     {
         super(new ContainerRecycler(par1InventoryPlayer, tileEntity));
         this.tileEntity = tileEntity;
+        this.xSize = 196;
         this.ySize = 204;
     }
 
@@ -63,28 +66,29 @@ public class GuiRecycler extends GuiContainerGC
         int fuelCapacity = this.tileEntity.waterTank != null ? this.tileEntity.waterTank.getCapacity() : 0;
         fuelTankDesc.add(EnumColor.YELLOW + GCCoreUtil.translate("gui.message.fuel.name") + ": " + fuelLevel + " / " + fuelCapacity);
         this.fuelTankRegion.tooltipStrings = fuelTankDesc;
-        this.fuelTankRegion.xPosition = (this.width - this.xSize) - 84;
+        this.fuelTankRegion.xPosition = (this.width - this.xSize) / 2 + 148;
         this.fuelTankRegion.yPosition = (this.height - this.ySize) / 2 + 40;
         this.fuelTankRegion.parentWidth = this.width;
         this.fuelTankRegion.parentHeight = this.height;
         this.infoRegions.add(this.fuelTankRegion);
-       /* 
-        List<String> water1TankDesc = new ArrayList<String>();
-        int water1Level = this.tileEntity.waterTank1 != null && this.tileEntity.waterTank1.getFluid() != null ? this.tileEntity.waterTank1.getFluid().amount : 0;
-        int water1Capacity = this.tileEntity.waterTank1 != null ? this.tileEntity.waterTank1.getCapacity() : 0;
-        water1TankDesc.add(EnumColor.YELLOW + GCCoreUtil.translate("gui.message.fuel.name") + ": " + water1Level + " / " + water1Capacity);
-        this.waterTankRegion.tooltipStrings = water1TankDesc;
-        this.waterTankRegion.xPosition = (this.width - this.xSize) - 226;
-        this.waterTankRegion.yPosition = (this.height - this.ySize) / 2 + 40;
-        this.waterTankRegion.parentWidth = this.width;
-        this.waterTankRegion.parentHeight = this.height;
-        this.infoRegions.add(this.waterTankRegion);*/
+
+        List<String> upgradeDesc = new ArrayList<String>();
+        upgradeDesc.add(EnumColor.BRIGHT_GREEN + GCCoreUtil.translate("gui.module.available_modules"));
+        upgradeDesc.add("");
+        upgradeDesc.add("- " + new ItemStack(GSItems.RecyclerUpgrades, 1, 0).getDisplayName());
+        upgradeDesc.add("- " + new ItemStack(GSItems.RecyclerUpgrades, 1, 1).getDisplayName());
+        this.upgradeInfoRegion.tooltipStrings = upgradeDesc;
+        this.upgradeInfoRegion.xPosition = (this.width - this.xSize) / 2 + 176;
+        this.upgradeInfoRegion.yPosition = (this.height - this.ySize) / 2 + 18;
+        this.upgradeInfoRegion.parentWidth = this.width;
+        this.upgradeInfoRegion.parentHeight = this.height;
+        this.infoRegions.add(this.upgradeInfoRegion);
     }
 
     @Override
     protected void drawGuiContainerForegroundLayer(int par1, int par2)
     {
-    	this.fontRendererObj.drawString(EnumColor.WHITE + this.tileEntity.getInventoryName(), 86 - (this.fontRendererObj.getStringWidth(this.tileEntity.getInventoryName()) / 2), 1, 4210752);
+        this.fontRendererObj.drawString(EnumColor.WHITE + this.tileEntity.getInventoryName(), 96 - (this.fontRendererObj.getStringWidth(this.tileEntity.getInventoryName()) / 2), 1, 4210752);
           
         String displayText;
 
@@ -210,26 +214,16 @@ public class GuiRecycler extends GuiContainerGC
         }
  
         //FluidTank
-        this.drawTexturedModalRect(containerWidth + this.xSize - 30, containerHeight + 38, 192, 66, 20, 42);
+        this.drawTexturedModalRect(containerWidth + 146, containerHeight + 38, 192, 66, 20, 42);
        // this.drawTexturedModalRect(containerWidth + 4, containerHeight + 38, 192, 66, 20, 42);
         
-        FluidStack fluid = this.tileEntity.waterTank.getFluid();        
-        FluidStack fluid1 = this.tileEntity.waterTank1.getFluid();  
-        GL11.glPushMatrix();        
-        if(fluid != null)
+        FluidStack fluid = this.tileEntity.waterTank.getFluid();
+        GL11.glPushMatrix();
+        if (fluid != null)
         {
-        	GL11.glPushMatrix();	        
- 	        GSUtils.drawFluid(fluid, (this.width - this.xSize) / 2 + 148, this.height / 2 - 62, 16, 38, this.tileEntity.waterTank.getCapacity());
- 			GL11.glPopMatrix();
+            GSUtils.drawFluid(fluid, (this.width - this.xSize) / 2 + 148, this.height / 2 - 62,
+                    16, 38, this.tileEntity.waterTank.getCapacity());
         }
-        /*
-        if(fluid1 != null)
-        {
-        	
-			GL11.glPushMatrix();	        
-	        GSUtils.drawFluid(fluid1, (this.width - this.xSize) / 2 + 6, this.height / 2 - 62, 16, 38, this.tileEntity.waterTank1.getCapacity());
-			GL11.glPopMatrix();
-        }*/
         GL11.glPopMatrix();
 
         this.mc.renderEngine.bindTexture(this.guiTexture);
@@ -242,12 +236,5 @@ public class GuiRecycler extends GuiContainerGC
         int fuelCapacity = this.tileEntity.waterTank != null ? this.tileEntity.waterTank.getCapacity() : 0;
         if(fluid != null) fuelTankDesc.add(EnumColor.YELLOW + fluid.getLocalizedName() + ": " + fuelLevel + " / " + fuelCapacity);       
         this.fuelTankRegion.tooltipStrings = fuelTankDesc;
-        /*
-        List<String> water1TankDesc = new ArrayList<String>();
-        int water1Level = this.tileEntity.waterTank1 != null && this.tileEntity.waterTank1.getFluid() != null ? this.tileEntity.waterTank1.getFluid().amount : 0;
-        int water1Capacity = this.tileEntity.waterTank1 != null ? this.tileEntity.waterTank1.getCapacity() : 0;
-        if(fluid1 != null) water1TankDesc.add(EnumColor.YELLOW + fluid1.getLocalizedName() + ": " + water1Level + " / " + water1Capacity);       
-        this.waterTankRegion.tooltipStrings = water1TankDesc;       
-        */
     }
 }

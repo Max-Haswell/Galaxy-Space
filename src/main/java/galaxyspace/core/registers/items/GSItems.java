@@ -21,8 +21,10 @@ import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemGlowstoneDust
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemHeavyDutyPlates;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemIngots;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemModulesRocket;
+import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemNuggets;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemOxygenCanisterBase;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemRocketParts;
+import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemRecyclerUpgrade;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemSchematics;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemThermalClothTier2;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemTierKeysChest;
@@ -51,6 +53,8 @@ import net.minecraftforge.oredict.OreDictionary;
 public class GSItems {
 	
 	public static Item BasicItems = new ItemBasicGS();
+	public static Item RecyclerUpgrades = new ItemRecyclerUpgrade();
+	public static Item Nuggets = new ItemNuggets();
 	
 	public static Item Schematics = new ItemSchematics();
 	public static Item TierKeys = new ItemTierKeysChest();
@@ -159,6 +163,8 @@ public class GSItems {
 	private static void registerItems()
     {
 		registerItem(BasicItems);
+		registerItem(RecyclerUpgrades);
+		registerItem(Nuggets);
 		
 		registerItem(Schematics);
 		registerItem(TierKeys);
