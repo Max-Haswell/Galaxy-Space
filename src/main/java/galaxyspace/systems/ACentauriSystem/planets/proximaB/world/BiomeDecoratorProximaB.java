@@ -1,5 +1,6 @@
 package galaxyspace.systems.ACentauriSystem.planets.proximaB.world;
 
+import galaxyspace.core.world.gen.WorldGenPool;
 import galaxyspace.core.world.worldengine.WE_Biome;
 import galaxyspace.systems.ACentauriSystem.core.registers.blocks.ACBlocks;
 import galaxyspace.systems.ACentauriSystem.planets.proximaB.dimension.WorldProviderProximaB;
@@ -8,6 +9,7 @@ import galaxyspace.systems.ACentauriSystem.planets.proximaB.world.we.Proxima_B_F
 import galaxyspace.systems.ACentauriSystem.planets.proximaB.world.we.Proxima_B_Ice_Plains;
 import micdoodle8.mods.galacticraft.api.prefab.core.BlockMetaPair;
 import micdoodle8.mods.galacticraft.api.prefab.world.gen.BiomeDecoratorSpace;
+import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.world.gen.WorldGenMinableMeta;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
@@ -17,6 +19,7 @@ public class BiomeDecoratorProximaB extends BiomeDecoratorSpace
 {
 	private World world;
 	private WorldGenerator tree_1, coalOre, goldOre, tinOre, copperOre, siliconOre, emeraldOre, subsurfaceGen;
+	private WorldGenPool oilPool;
 
 
 	public BiomeDecoratorProximaB()
@@ -29,6 +32,10 @@ public class BiomeDecoratorProximaB extends BiomeDecoratorSpace
 		siliconOre = new WorldGenMinableMeta(ACBlocks.ProximaBBlocks, 4, 9, true, ACBlocks.ProximaBBlocks, 2);
 		emeraldOre = new WorldGenMinableMeta(ACBlocks.ProximaBBlocks, 3, 10, true, ACBlocks.ProximaBBlocks, 2);
 		subsurfaceGen = new WorldGenMinableMeta(ACBlocks.ProximaBBlocks, 14, 1, true, ACBlocks.ProximaBBlocks, 2);
+		if (GalacticraftCore.fluidOil != null && GalacticraftCore.fluidOil.getBlock() != null)
+		{
+			oilPool = new WorldGenPool(ACBlocks.ProximaBBlocks, 2, GalacticraftCore.fluidOil.getBlock(), 5);
+		}
 	}	
 
 	@Override
@@ -116,6 +123,14 @@ public class BiomeDecoratorProximaB extends BiomeDecoratorSpace
 			{
 				this.getCurrentWorld().setBlock(randPosX, randPosY + 1, randPosZ, Blocks.deadbush, 0, 3);
 			}
+		}
+
+		if (this.oilPool != null && this.rand.nextInt(50) == 0)
+		{
+			int poolX = this.chunkX + this.rand.nextInt(16) + 8;
+			int poolZ = this.chunkZ + this.rand.nextInt(16) + 8;
+			int poolY = this.getCurrentWorld().getTopSolidOrLiquidBlock(poolX, poolZ) - 20 - this.rand.nextInt(25);
+			this.oilPool.generate(this.getCurrentWorld(), this.rand, poolX, poolY, poolZ);
 		}
 	}
 
