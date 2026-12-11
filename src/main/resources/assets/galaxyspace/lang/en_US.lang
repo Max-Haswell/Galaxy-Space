@@ -392,6 +392,13 @@ item.UraniumFragments.name=Uranium
 item.AncientRelic.name=Ancient Relic
 item.GuideBook.name=[WIP] Guide Book
 item.UraniumRod.name=Uranium Rod
+item.OxygenIceCrystal.name=Oxygen Ice Crystal
+item.NitrogenIceCrystal.name=Nitrogen Ice Crystal
+item.MethaneIceCrystal.name=Methane Ice Crystal
+item.HydrogenIceCrystal.name=Hydrogen Ice Crystal
+item.DryIceCrystal.name=Dry Ice Crystal
+item.RawPlastic.name=Raw Plastic
+item.Plastic.name=Plastic
 
 item.ModuleSmallFuelCanister.name=Small Fuel Canister
 item.ModuleSmallCanister.name=Blank Fuel Tank

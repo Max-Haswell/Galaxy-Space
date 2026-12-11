@@ -210,6 +210,7 @@ public class CraftingRecipesOverworld {
 	   GameRegistry.addSmelting(new ItemStack(GSBlocks.Ores, 1, 1), new ItemStack(GSItems.Ingots, 1, 2), 1.0F);
 	   GameRegistry.addSmelting(GSItems.IceBucket, new ItemStack(Items.water_bucket), 0.0F);
 	   GameRegistry.addSmelting(new ItemStack(GSItems.BasicItems, 1, 8), new ItemStack(Items.iron_ingot, 2), 1.0F);
+	   GameRegistry.addSmelting(new ItemStack(GSItems.BasicItems, 1, 25), new ItemStack(GSItems.BasicItems, 1, 26), 0.0F);
 	   		  
    }
    
@@ -294,11 +295,33 @@ public class CraftingRecipesOverworld {
 	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSBlocks.EnceladusCrystal, 1, 0),
 	           new ItemStack(GSItems.BasicItems, 4, 10), null);
 
+	   // Bring forward the legacy-version ice-crystal salvage recipes.
+	   addFluidRecyclerRecipe(new ItemStack(GSItems.BasicItems, 1, 20), "oxygen", 25);
+	   addFluidRecyclerRecipe(new ItemStack(GSItems.BasicItems, 1, 21), "nitrogen", 20);
+	   addFluidRecyclerRecipe(new ItemStack(GSItems.BasicItems, 1, 22), "methane", 20);
+	   addFluidRecyclerRecipe(new ItemStack(GSItems.BasicItems, 1, 23), "hydrogen", 20);
+	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GSItems.BasicItems, 1, 24), null,
+	           new FluidStack(FluidRegistry.WATER, 50));
+
+	   // Without a registered pure ethane fluid, retain the item salvage only.
+	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GCItems.oilCanister, 1, 1),
+	           new ItemStack(GSItems.BasicItems, 1, 25), new ItemStack(GSItems.BasicItems, 1, 25),
+	           100, 10, FluidRegistry.getFluidStack("ethane", 100));
+
 	   // Dual-output recipe: the nickel nugget is a separate 30% salvage roll.
 	   RecyclerRecipes.recycling().addNewRecipe(new ItemStack(GCItems.meteoricIronRaw, 2, 0),
 	           new ItemStack(Items.iron_ingot, 1, 0), new ItemStack(GSItems.Nuggets, 1, 2), 100, 30, null);
    }
-   
+
+   private static void addFluidRecyclerRecipe(ItemStack input, String fluidName, int amount)
+   {
+       FluidStack output = FluidRegistry.getFluidStack(fluidName, amount);
+       if (output != null)
+       {
+           RecyclerRecipes.recycling().addNewRecipe(input, null, output);
+       }
+   }
+
    private static void addRocketRecipe(Item rocket, Item parts, int metafirstparts)
    {
 	   /**

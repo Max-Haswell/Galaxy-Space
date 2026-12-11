@@ -64,7 +64,7 @@ import net.minecraftforge.event.entity.player.BonemealEvent;
 
 public class ItemBasicGS
 extends Item {
-    public static String[] names = new String[]{"ModuleSmallCanister", "PartSolarFlares", "SolarFlares", "ModuleElectrolyse", "DolomiteCrystal", "DolomiteMeal", "Sapphire", "WaferModern", "Hematite", "Sulfur", "UnknowCrystal", "Antiradiation", "SchematicBox", "VolcanicStone", "ModuleExpander", "ModulePressure", "UraniumFragments", "AncientRelic", "GuideBook", "UraniumRod"};
+    public static String[] names = new String[]{"ModuleSmallCanister", "PartSolarFlares", "SolarFlares", "ModuleElectrolyse", "DolomiteCrystal", "DolomiteMeal", "Sapphire", "WaferModern", "Hematite", "Sulfur", "UnknowCrystal", "Antiradiation", "SchematicBox", "VolcanicStone", "ModuleExpander", "ModulePressure", "UraniumFragments", "AncientRelic", "GuideBook", "UraniumRod", "OxygenIceCrystal", "NitrogenIceCrystal", "MethaneIceCrystal", "HydrogenIceCrystal", "DryIceCrystal", "RawPlastic", "Plastic"};
     protected IIcon[] icons = new IIcon[names.length];
 
     public ItemBasicGS() {

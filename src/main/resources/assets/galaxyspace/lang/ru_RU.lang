@@ -369,6 +369,13 @@ item.UraniumFragments.name=Уран
 item.AncientRelic.name=Древняя Реликвия
 item.GuideBook.name=[WIP] Инфо-Планшет
 item.UraniumRod.name=Урановый Стержень
+item.OxygenIceCrystal.name=Кристалл кислородного льда
+item.NitrogenIceCrystal.name=Кристалл азотного льда
+item.MethaneIceCrystal.name=Кристалл метанового льда
+item.HydrogenIceCrystal.name=Кристалл водородного льда
+item.DryIceCrystal.name=Кристалл сухого льда
+item.RawPlastic.name=Необработанный пластик
+item.Plastic.name=Пластик
 
 item.hydrogenCanister.name=Канистра Водорода
 item.heliumCanister.name=Канистра Жидкого Гелия
