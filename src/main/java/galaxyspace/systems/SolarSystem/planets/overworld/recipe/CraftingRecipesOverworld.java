@@ -172,6 +172,8 @@ public class CraftingRecipesOverworld {
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.ThermalPaddingTier4, 1, 2), new Object[] { "XXX", "X X", "X X", 'X', new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.THERMAL_CLOTH_T4_META) });
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.ThermalPaddingTier4, 1, 3), new Object[] { "X X", "X X", 'X', new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.THERMAL_CLOTH_T4_META) });
 
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.AnimalCage, 1), new Object[] { "XXX", "ZYZ", "XXX", 'X', plateSteel, 'Y', new ItemStack(Blocks.carpet, 1, OreDictionary.WILDCARD_VALUE), 'Z', Blocks.iron_bars });
+
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.BasicItems, 1, 3), new Object[] { "XZX", "CYC", "BBB", 'X', new ItemStack(GCBlocks.aluminumWire, 1, 1), 'Y', new ItemStack(MarsItems.marsItemBasic, 1, 6), 'Z', Items.redstone, 'C', new ItemStack(GSItems.Ingots, 1, 0), 'B', plateSteel });
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.BasicItems, 3, 11), new Object[] { "XXX", "CYC", "XXX", 'X', plateIron, 'C', new ItemStack(GCItems.canister, 1, 0), 'Y', Items.milk_bucket});
 		  

@@ -411,6 +411,9 @@ item.thermal_helm_t4.name=Шлем термозащиты (уровень 4)
 item.thermal_chestplate_t4.name=Нагрудник термозащиты (уровень 4)
 item.thermal_leggings_t4.name=Поножи термозащиты (уровень 4)
 item.thermal_boots_t4.name=Ботинки термозащиты (уровень 4)
+item.animal_cage.name=Клетка для животных
+gui.animal_cage.desc=Позволяет переносить животных. Клетка ломается после трёх выпусков.
+gui.animal_cage_stored.desc=В клетке:
 
 item.PartSolarFlares.name=Часть Солнечного Паруса
 item.SolarFlares.name=Солнечный Парус

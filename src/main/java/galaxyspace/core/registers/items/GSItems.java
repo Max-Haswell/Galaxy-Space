@@ -16,6 +16,7 @@ import galaxyspace.core.prefab.items.ItemSwordGS;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemBasicGS;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemBattery;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemCompressedPlates;
+import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemAnimalCage;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemGSOxygenTank;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemGlowstoneDusts;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemHeavyDutyPlates;
@@ -54,6 +55,7 @@ import net.minecraftforge.oredict.OreDictionary;
 public class GSItems {
 	
 	public static Item BasicItems = new ItemBasicGS();
+	public static Item AnimalCage = new ItemAnimalCage();
 	public static Item RecyclerUpgrades = new ItemRecyclerUpgrade();
 	public static Item Nuggets = new ItemNuggets();
 	
@@ -166,6 +168,7 @@ public class GSItems {
 	private static void registerItems()
     {
 		registerItem(BasicItems);
+		registerItem(AnimalCage);
 		registerItem(RecyclerUpgrades);
 		registerItem(Nuggets);
 		

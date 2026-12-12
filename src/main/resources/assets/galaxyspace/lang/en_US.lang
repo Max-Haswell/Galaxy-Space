@@ -429,6 +429,9 @@ item.thermal_helm_t4.name=Thermal Padding Helmet (Tier 4)
 item.thermal_chestplate_t4.name=Thermal Padding Chestplate (Tier 4)
 item.thermal_leggings_t4.name=Thermal Padding Leggings (Tier 4)
 item.thermal_boots_t4.name=Thermal Padding Boots (Tier 4)
+item.animal_cage.name=Animal Cage
+gui.animal_cage.desc=Allows you to transport animals. It is destroyed after three releases.
+gui.animal_cage_stored.desc=Stored animal:
 
 item.RocketCone.name=Durable Nose Cone
 item.RocketBody.name=Durable Rocket Body
