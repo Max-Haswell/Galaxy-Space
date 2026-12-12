@@ -6,7 +6,6 @@ import java.util.List;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import galaxyspace.systems.SolarSystem.moons.triton.dimension.WorldProviderTriton;
 import micdoodle8.mods.galacticraft.api.vector.Vector3;
 import net.minecraft.client.particle.EntityFX;
 import net.minecraft.client.renderer.Tessellator;
@@ -101,10 +100,6 @@ public class EntityIceWater3 extends EntityFX {
 		if (super.particleAge > super.particleMaxAge / 10 && this.isGravity)
 			super.motionY -= 0.04D;
 
-		if(this.worldObj.provider instanceof WorldProviderTriton)
-			if(super.particleAge > super.particleMaxAge / 2)
-				super.motionX -= 0.04D;
-		
 		super.motionY += 0.01D;
 		this.moveEntity(super.motionX, super.motionY, super.motionZ);
 		super.motionX *= 0.9599999785423279D;

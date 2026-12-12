@@ -314,7 +314,17 @@ public class WorldProviderGanymede extends WorldProviderAdvancedSpace implements
     public float getSunBrightness(float par1) {
        float f1 = this.worldObj.getCelestialAngle(1.0F);
        float f2 = 1.25F - (MathHelper.cos(f1 * 3.1415927F * 2.0F) * 2.0F + 0.2F);
-       float f3 = this.worldObj.getWorldTime();
+       long dayLength = this.getDayLength();
+       long timeOfDay = this.worldObj.getWorldTime();
+       if (dayLength > 0L)
+       {
+           timeOfDay %= dayLength;
+           if (timeOfDay < 0L)
+           {
+               timeOfDay += dayLength;
+           }
+       }
+
        if(f2 < 0.0F) {
           f2 = 0.0F;
        }
@@ -324,7 +334,7 @@ public class WorldProviderGanymede extends WorldProviderAdvancedSpace implements
        }
 
        f2 = 1.2F - f2;
-       if(f3 > getDayLength() / 2 * 0.37 && f3 < getDayLength() / 2 * 0.63)
+       if (dayLength > 0L && timeOfDay > dayLength / 2.0D * 0.37D && timeOfDay < dayLength / 2.0D * 0.63D)
        {
     	   return f2 * 0.1F;
        }

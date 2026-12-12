@@ -109,38 +109,54 @@ public class SkyProviderGanymede extends SkyProviderBase{
 		GL11.glEnable(GL11.GL_BLEND);
 		GL11.glDisable(GL11.GL_TEXTURE_2D);
 		f10 = 33.0F;
-		long time = this.mc.thePlayer.getEntityWorld().getWorldTime() % ((WorldProviderSpace) this.mc.theWorld.provider).getDayLength();
-		int k = (int) (time / 200);
-		if(k >= 43 && k < 75) k = 43;
+		long dayLength = ((WorldProviderSpace) this.mc.theWorld.provider).getDayLength();
+		long time = this.mc.theWorld.getWorldTime();
+		long k = -1L;
+		if (dayLength > 0L)
+		{
+			time %= dayLength;
+			if (time < 0L)
+			{
+				time += dayLength;
+			}
+			k = time / 200L;
+		}
+		if (k >= 43L && k < 75L)
+		{
+			k = 43L;
+		}
 		//GL11.glRotatef(180.0F, 0.0F, 1.0F, 0.0F);
 		GL11.glRotatef(180F, 0.0F, 1.0F, 0.0F);
 		GL11.glColor4f(0.0F, 0.0F, 0.0F, 0.8F);
-		
-		if(k <= 43)
-		{		
+
+		if (k >= 0L && k <= 43L)
+		{
+			double shadowEdge = 10.0D - k;
 			tessellator.startDrawingQuads();
-			tessellator.addVertex(-k + 10, -100.0D, f10);
+			tessellator.addVertex(shadowEdge, -100.0D, f10);
 			tessellator.addVertex(f10, -100.0D, f10);
 			tessellator.addVertex(f10, -100.0D, -f10);
-			tessellator.addVertex(-k + 10, -100.0D, -f10);
+			tessellator.addVertex(shadowEdge, -100.0D, -f10);
 			tessellator.draw();
 		}
-		else if(k >= 75)
+		else if (k >= 75L && k <= 141L)
 		{
+			double shadowEdge = f10 - k + 75L;
 			tessellator.startDrawingQuads();
 			tessellator.addVertex(-f10, -100.0D, f10);
-			tessellator.addVertex(f10 - k + 75 , -100.0D, f10);
-			tessellator.addVertex(f10 - k + 75, -100.0D, -f10);
+			tessellator.addVertex(shadowEdge, -100.0D, f10);
+			tessellator.addVertex(shadowEdge, -100.0D, -f10);
 			tessellator.addVertex(-f10, -100.0D, -f10);
 			tessellator.draw();
 		}
-		if(k >= 230)
-		{		
+		if (k >= 230L && k <= 298L)
+		{
+			double shadowEdge = 265.0D - k;
 			tessellator.startDrawingQuads();
-			tessellator.addVertex(-k + 230 + 35, -100.0D, f10);
+			tessellator.addVertex(shadowEdge, -100.0D, f10);
 			tessellator.addVertex(f10, -100.0D, f10);
 			tessellator.addVertex(f10, -100.0D, -f10);
-			tessellator.addVertex(-k + 230 + 35, -100.0D, -f10);
+			tessellator.addVertex(shadowEdge, -100.0D, -f10);
 			tessellator.draw();
 		}
 
