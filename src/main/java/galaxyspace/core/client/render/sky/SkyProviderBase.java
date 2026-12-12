@@ -644,6 +644,19 @@ public abstract class SkyProviderBase extends IRenderHandler
         return var3 * var3 * 1F;
     }
     
+    // Scale the Overworld's 19.5 rendering size by the Sun's apparent angular radius at this AU distance.
+    protected static float sunSizeForDistance(double distanceAu)
+    {
+        if (distanceAu <= 0.0D || Double.isNaN(distanceAu) || Double.isInfinite(distanceAu))
+        {
+            return 19.5F;
+        }
+
+        double earthApparentRadius = Math.toRadians(10.0D);
+        double apparentRadius = Math.atan(Math.tan(earthApparentRadius) / distanceAu);
+        return (float) (19.5D * apparentRadius / earthApparentRadius);
+    }
+
     protected abstract void rendererSky(Tessellator tessellator, float f10, float ticks); 
     protected abstract int modeLight();
     protected abstract boolean enableBaseImages();

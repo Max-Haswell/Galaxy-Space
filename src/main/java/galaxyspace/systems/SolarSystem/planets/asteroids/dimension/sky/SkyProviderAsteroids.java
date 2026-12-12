@@ -26,7 +26,7 @@ public class SkyProviderAsteroids extends SkyProviderBase
 
 	@Override
 	protected float sunSize() {
-		return 8.0F;
+		return sunSizeForDistance(2.8D);
 	}
 
 	@Override

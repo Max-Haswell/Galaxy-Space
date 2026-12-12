@@ -150,7 +150,7 @@ public class SkyProviderEuropa extends SkyProviderBase{
 
 	@Override
 	protected float sunSize() {
-		return 5.0F;
+		return sunSizeForDistance(5.2D);
 	}
 
 	@Override

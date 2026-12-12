@@ -64,7 +64,7 @@ public class SkyProviderMiranda extends SkyProviderBase{
 
 	@Override
 	protected float sunSize() {
-		return 2.5F;
+		return sunSizeForDistance(19.2D);
 	}
 
 	@Override

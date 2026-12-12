@@ -41,7 +41,7 @@ public class SkyProviderPluto extends SkyProviderBase{
 
 	@Override
 	protected float sunSize() {
-		return 1.5F;
+		return sunSizeForDistance(39.5D);
 	}
 
 	@Override

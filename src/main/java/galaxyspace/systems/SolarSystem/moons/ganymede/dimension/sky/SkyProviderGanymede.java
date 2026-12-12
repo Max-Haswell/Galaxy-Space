@@ -171,7 +171,7 @@ public class SkyProviderGanymede extends SkyProviderBase{
 
 	@Override
 	protected float sunSize() {
-		return 10.5F;
+		return sunSizeForDistance(5.2D);
 	}
 
 	@Override

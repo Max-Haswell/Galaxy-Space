@@ -26,7 +26,7 @@ public class SkyProviderKuiper extends SkyProviderBase
 
 	@Override
 	protected float sunSize() {
-		return 1.0F;
+		return sunSizeForDistance(45.0D);
 	}
 
 	@Override

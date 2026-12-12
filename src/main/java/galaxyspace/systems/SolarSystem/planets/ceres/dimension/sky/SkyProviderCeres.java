@@ -51,7 +51,7 @@ public class SkyProviderCeres extends SkyProviderBase
 
 	@Override
 	protected float sunSize() {
-		return 10.5F;
+		return sunSizeForDistance(2.77D);
 	}
 
 	@Override

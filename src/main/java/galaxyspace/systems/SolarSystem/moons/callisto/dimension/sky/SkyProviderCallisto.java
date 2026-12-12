@@ -96,7 +96,7 @@ extends SkyProviderBase {
 
     @Override
     protected float sunSize() {
-        return 10.5f;
+        return sunSizeForDistance(5.2D);
     }
 
     @Override

@@ -91,7 +91,7 @@ public class SkyProviderTriton extends SkyProviderBase{
 
 	@Override
 	protected float sunSize() {
-		return 1.5F;
+		return sunSizeForDistance(30.1D);
 	}
 
 	@Override
