@@ -11,6 +11,7 @@ import java.util.Random;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.eventhandler.Event.Result;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent.PlayerChangedDimensionEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedOutEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent.PlayerRespawnEvent;
@@ -43,6 +44,7 @@ import galaxyspace.core.util.GSAttributePlayer;
 import galaxyspace.core.util.GSDamageSource;
 import galaxyspace.systems.SolarSystem.planets.kuiperbelt.dimension.WorldProviderKuiper;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemGSOxygenTank;
+import galaxyspace.systems.SolarSystem.planets.overworld.items.modules.Stepassist;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.tools.ItemAncientSword;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGravitationModule;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityRadiationStabiliser;
@@ -142,6 +144,13 @@ public class GSEventHandler {
 	    }
 
 	}
+	@SubscribeEvent
+	public void onPlayerTick(TickEvent.PlayerTickEvent event) {
+		if (event.phase == TickEvent.Phase.END) {
+			Stepassist.restoreIfModuleRemoved(event.player);
+		}
+	}
+
 	@SubscribeEvent
 	public void onFall(LivingFallEvent e) {
 		if (e.entityLiving instanceof EntityPlayer) {

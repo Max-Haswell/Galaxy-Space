@@ -57,6 +57,8 @@ import galaxyspace.systems.SolarSystem.planets.venus.recipe.CraftingRecipesVenus
 import galaxyspace.systems.SolarSystem.satellites.TeleportTypeSS;
 import galaxyspace.systems.SolarSystem.satellites.mars.dimension.WorldProviderMarsSS;
 import galaxyspace.systems.SolarSystem.satellites.mars.recipe.CraftingRecipeMarsSS;
+import galaxyspace.systems.SolarSystem.satellites.venus.dimension.WorldProviderVenusSS;
+import galaxyspace.systems.SolarSystem.satellites.venus.recipe.CraftingRecipeVenusSS;
 import micdoodle8.mods.galacticraft.api.GalacticraftRegistry;
 import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
 import micdoodle8.mods.galacticraft.api.galaxies.GalaxyRegistry;
@@ -219,7 +221,7 @@ public class SolarSystemBodies implements IBodiesHandler{
 		venusSpaceStation.setRelativeSize(0.2667F);
 		venusSpaceStation.setRelativeDistanceFromCenter(new CelestialBody.ScalableDistance(10F, 10F));
 		venusSpaceStation.setRelativeOrbitTime(1 / 0.05F);
-		//venusSpaceStation.setDimensionInfo(GSConfigDimensions.dimensionIDVenusOrbit, GSConfigDimensions.dimensionIDVenusOrbitStatic, WorldProviderVenusSS.class);
+		venusSpaceStation.setDimensionInfo(GSConfigDimensions.dimensionIDVenusOrbit, GSConfigDimensions.dimensionIDVenusOrbitStatic, WorldProviderVenusSS.class);
 		venusSpaceStation.setTierRequired(4);
 		venusSpaceStation.setBodyIcon(new ResourceLocation(GalacticraftCore.ASSET_PREFIX, "textures/gui/celestialbodies/spaceStation.png"));
 		
@@ -458,7 +460,7 @@ public class SolarSystemBodies implements IBodiesHandler{
 		BodiesHelper.registerBody(charonPluto, unreachableData, GSConfigCore.enableUnreachable); 	
 		
 		if(GSConfigDimensions.enableMarsSS) GalaxyRegistry.registerSatellite(marsSpaceStation);
-		//if(GSConfigDimensions.enableVenusSS) GalaxyRegistry.registerSatellite(venusSpaceStation);
+		if(GSConfigDimensions.enableVenusSS) GalaxyRegistry.registerSatellite(venusSpaceStation);
 
 	}
 	
@@ -497,19 +499,19 @@ public class SolarSystemBodies implements IBodiesHandler{
 			GalacticraftRegistry.registerTeleportType(WorldProviderMarsSS.class, new TeleportTypeSS());
 			GalacticraftRegistry.registerProvider(GSConfigDimensions.dimensionIDMarsOrbit, WorldProviderMarsSS.class, false, -1040);
 			GalacticraftRegistry.registerProvider(GSConfigDimensions.dimensionIDMarsOrbitStatic, WorldProviderMarsSS.class, true, -1041);
-		}/*
+		}
 		if(GSConfigDimensions.enableVenusSS)
 		{
 			GalacticraftRegistry.registerTeleportType(WorldProviderVenusSS.class, new TeleportTypeSS());
 			GalacticraftRegistry.registerProvider(GSConfigDimensions.dimensionIDVenusOrbit, WorldProviderVenusSS.class, false, -42);
 			GalacticraftRegistry.registerProvider(GSConfigDimensions.dimensionIDVenusOrbitStatic, WorldProviderVenusSS.class, true, -43);
 		}
-		*/
 	}
 	
 	public void postInit(FMLPostInitializationEvent event)
 	{
 		if(GSConfigDimensions.enableMarsSS) CraftingRecipeMarsSS.loadRecipes();
+		if(GSConfigDimensions.enableVenusSS) CraftingRecipeVenusSS.loadRecipes();
 		
 		CraftingRecipesMercury.loadRecipes();
 		CraftingRecipesVenus.loadRecipes();

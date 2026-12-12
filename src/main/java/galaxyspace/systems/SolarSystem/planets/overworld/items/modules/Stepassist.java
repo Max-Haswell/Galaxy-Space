@@ -3,6 +3,8 @@ package galaxyspace.systems.SolarSystem.planets.overworld.items.modules;
 import galaxyspace.core.prefab.items.modules.ItemModule;
 import galaxyspace.core.util.GSUtils.Module_Type;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.armor.ItemSpaceArmors;
+import java.util.Map;
+import java.util.WeakHashMap;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -10,7 +12,33 @@ import net.minecraft.world.World;
 
 public class Stepassist extends ItemModule {
 
+	private static final Map<EntityPlayer, Float> STEP_HEIGHT_BEFORE_ASSIST = new WeakHashMap<EntityPlayer, Float>();
 	private int energy_cost = 0;
+
+	/**
+	 * Restore the player's previous step height after the module stops being worn.
+	 * Armor tick callbacks stop as soon as the boots are removed, so this cleanup
+	 * is called from the common player-tick handler as well.
+	 */
+	public static void restoreIfModuleRemoved(EntityPlayer player) {
+		ItemStack boots = player.getCurrentArmor(0);
+		boolean hasStepAssist = boots != null
+				&& boots.getItem() instanceof ItemSpaceArmors
+				&& ((ItemSpaceArmors) boots.getItem()).getArmorType(boots) == 0
+				&& boots.hasTagCompound()
+				&& boots.getTagCompound().getBoolean("stepassist");
+
+		if (!hasStepAssist) {
+			restoreStepHeight(player);
+		}
+	}
+
+	private static void restoreStepHeight(EntityPlayer player) {
+		Float previousStepHeight = STEP_HEIGHT_BEFORE_ASSIST.remove(player);
+		if (previousStepHeight != null) {
+			player.stepHeight = previousStepHeight;
+		}
+	}
 	
 	@Override
 	public String getName() {
@@ -65,6 +93,9 @@ public class Stepassist extends ItemModule {
 		}
 		
 						
+		if (!STEP_HEIGHT_BEFORE_ASSIST.containsKey(player)) {
+			STEP_HEIGHT_BEFORE_ASSIST.put(player, player.stepHeight);
+		}
 		player.stepHeight = step;
 	}
 

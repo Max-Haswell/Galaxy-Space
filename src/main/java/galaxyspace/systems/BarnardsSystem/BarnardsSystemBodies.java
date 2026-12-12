@@ -81,9 +81,9 @@ public class BarnardsSystemBodies implements IBodiesHandler{
 		BodiesHelper.registerBody(barnardaB, unreachableData, true);
 		
         BodiesData data = new BodiesData(null, BodiesHelper.calculateGravity(8.5F), 1, 0, 1.0F, 36000L, true, false);
-        BodiesHelper.registerBody(barnardaC, data, true);
+        BodiesHelper.registerBody(barnardaC, data, BRConfigDimensions.enableBarnardaC);
 
-        if (BRConfigDimensions.enableBarnardaC1) {
+        if (BRConfigDimensions.enableBarnardaC && BRConfigDimensions.enableBarnardaC1) {
             data = new BodiesData(null, BodiesHelper.calculateGravity(6.5F), 0, -1.3F, 3.0F, 45000L, false, false);
             BodiesHelper.registerBody(barnardaC1, data, true);
         }
@@ -94,8 +94,10 @@ public class BarnardsSystemBodies implements IBodiesHandler{
 	
 	private static void registryteleport()
 	{
-        GalacticraftRegistry.registerTeleportType(WorldProviderBarnardaC_WE.class, new TeleportTypeBarnardaC());
-        if (BRConfigDimensions.enableBarnardaC1) {
+        if (BRConfigDimensions.enableBarnardaC) {
+            GalacticraftRegistry.registerTeleportType(WorldProviderBarnardaC_WE.class, new TeleportTypeBarnardaC());
+        }
+        if (BRConfigDimensions.enableBarnardaC && BRConfigDimensions.enableBarnardaC1) {
             GalacticraftRegistry.registerTeleportType(WorldProviderBarnardaC1_WE.class, new TeleportTypeBarnardaC());
         }
         GalacticraftRegistry.registerTeleportType(WorldProviderBarnardaE_WE.class, new TeleportTypeBarnardaE());

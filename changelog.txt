@@ -16,6 +16,7 @@ r.13. Добавлен механим - Кислородный Наполнит�
 r.14. Добавлен конфиг на отключение ракет в аддоне.
 r.15. Барнарда С.
 r.16. Барнарда Е.
+r.17. Исправлена регистрация станции Венеры, настройка отключения Барнарды C и сброс высоты шага после снятия ботинок Step Assist.
 #en
 e.1. Fixed dupe of liquids in the separator through the BC pipes.
 e.2. Added limit of place multiblocks to y >= 255.
@@ -33,3 +34,4 @@ e.13. Added mechanism - Oxygen Filler.
 e.14. Added config to disable rockets in the addon.
 e.15. Barnard C.
 e.16. Barnard E
+e.17. Fixed Venus Space Station registration, applied the Barnarda C disable config, and restored step height after removing the Step Assist boots.
