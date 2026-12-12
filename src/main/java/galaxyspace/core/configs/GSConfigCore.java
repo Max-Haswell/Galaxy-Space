@@ -82,6 +82,7 @@ public class GSConfigCore
     public static String[] oregenIDs = {};    
     public static String[] tradeIDs = {};
     public static String[] protect_armor = {};
+    public static String[] unsuffocation_entity = {};
 
     public static void syncConfig(boolean load)
     {
@@ -334,6 +335,19 @@ public class GSConfigCore
             prop.setLanguageKey("gc.configgui.tradeIDs").setRequiresMcRestart(true);
             protect_armor = prop.getStringList();
             propOrder.add(prop.getName());
+
+            Property entitiesProp = config.get(Constants.CONFIG_CATEGORY_ENTITIES, "unsuffocation_entity",
+                    new String[] {
+                            "matteroverdrive:rogue_android",
+                            "matteroverdrive:ranged_rogue_android"
+                    });
+            entitiesProp.comment = "Entities exempt from oxygen suffocation damage. Format: 'modid:entity_name'.";
+            entitiesProp.setLanguageKey("gs.configgui.unsuffocation_entity").setRequiresMcRestart(false);
+            unsuffocation_entity = entitiesProp.getStringList();
+            List<String> entityPropOrder = new ArrayList<String>();
+            entityPropOrder.add(entitiesProp.getName());
+            config.setCategoryPropertyOrder(Constants.CONFIG_CATEGORY_ENTITIES, entityPropOrder);
+
             config.setCategoryPropertyOrder(CATEGORY_GENERAL, propOrder);
             
             prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enablePlateOreDict", true);

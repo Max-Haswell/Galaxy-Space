@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map.Entry;
 import java.util.Random;
 
@@ -46,6 +47,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.items.tools.ItemAncient
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGravitationModule;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityRadiationStabiliser;
 import galaxyspace.systems.TCetiSystem.planets.tcetiF.dimension.WorldProviderTCetiF;
+import micdoodle8.mods.galacticraft.api.event.oxygen.GCCoreOxygenSuffocationEvent;
 import micdoodle8.mods.galacticraft.api.event.wgen.GCCoreEventPopulate;
 import micdoodle8.mods.galacticraft.api.inventory.AccessInventoryGC;
 import micdoodle8.mods.galacticraft.api.inventory.IInventoryGC;
@@ -82,6 +84,7 @@ import net.minecraft.block.BlockLeavesBase;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.BlockSapling;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.ai.attributes.IAttribute;
@@ -146,6 +149,58 @@ public class GSEventHandler {
 			// if crashes with NPE - change to ```if (...) e.setCanceled(true)```
 			e.setCanceled(chest != null && chest.getItem() instanceof IJetpack && ((IJetpack) chest.getItem()).canFly(chest, (EntityPlayer) e.entityLiving) && ((IJetpack) chest.getItem()).isActivated(chest));
 		}
+	}
+
+	@SubscribeEvent
+	public void onSuffocationEvent(GCCoreOxygenSuffocationEvent.Pre event)
+	{
+		if (GSConfigCore.unsuffocation_entity == null || GSConfigCore.unsuffocation_entity.length == 0)
+		{
+			return;
+		}
+
+		String registeredEntityId = EntityList.getEntityString(event.entityLiving);
+		if (registeredEntityId == null)
+		{
+			return;
+		}
+
+		String normalizedRegisteredId = normalizeEntityIdentifier(registeredEntityId);
+		if (normalizedRegisteredId.isEmpty())
+		{
+			return;
+		}
+
+		for (String configuredEntityId : GSConfigCore.unsuffocation_entity)
+		{
+			if (configuredEntityId != null
+					&& normalizedRegisteredId.equals(normalizeEntityIdentifier(configuredEntityId)))
+			{
+				event.setCanceled(true);
+				return;
+			}
+		}
+	}
+
+	private static String normalizeEntityIdentifier(String identifier)
+	{
+		String normalized = identifier.trim().replace(':', '.').toLowerCase(Locale.ROOT);
+		if (normalized.startsWith("minecraft."))
+		{
+			normalized = normalized.substring("minecraft.".length());
+		}
+
+		// FML 1.7 stores mod entities as "modid.EntityName"; configuration uses "modid:entity_name".
+		StringBuilder normalizedId = new StringBuilder(normalized.length());
+		for (int i = 0; i < normalized.length(); i++)
+		{
+			char character = normalized.charAt(i);
+			if (Character.isLetterOrDigit(character))
+			{
+				normalizedId.append(character);
+			}
+		}
+		return normalizedId.toString();
 	}
 	
 	@SubscribeEvent

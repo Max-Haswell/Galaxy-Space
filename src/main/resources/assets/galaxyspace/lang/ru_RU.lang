@@ -672,6 +672,7 @@ gs.configgui.storageOxygenTankTier5=Вместимость кислородно�
 gs.configgui.storageOxygenTankTier6=Вместимость кислородного баллона 6-го уровня
 gs.configgui.storageOxygenTankTierEPP=Вместимость кислородного баллона EPP
 gs.configgui.rechargeOxygenTankTierEPP=Количество кислорода, восстанавливаемого EPP за интервал
+gs.configgui.unsuffocation_entity=Сущности, защищённые от кислородного удушья
 
 gui.tank.passiveOxygenRegen.desc1=Пассивная генерация кислорода,
 gui.tank.passiveOxygenRegen.desc2=если игрок находится в пригодной сфере (Пузырь, Уплотненная комната).
