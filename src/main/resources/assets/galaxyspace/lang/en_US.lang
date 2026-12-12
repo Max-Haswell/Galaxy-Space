@@ -399,6 +399,14 @@ item.HydrogenIceCrystal.name=Hydrogen Ice Crystal
 item.DryIceCrystal.name=Dry Ice Crystal
 item.RawPlastic.name=Raw Plastic
 item.Plastic.name=Plastic
+item.IronFan.name=Iron Fan
+item.SteelFan.name=Steel Fan
+item.PlasticFan.name=Plastic Fan
+item.CarbonFan.name=Carbon Fan
+item.fan.durability=Durability
+
+gui.rotor_slot_desc.0=Rotor slot, place a rotor here.
+gui.rotor_slot_desc.1=Better rotors generate more energy.
 
 item.ModuleSmallFuelCanister.name=Small Fuel Canister
 item.ModuleSmallCanister.name=Blank Fuel Tank

@@ -64,8 +64,21 @@ import net.minecraftforge.event.entity.player.BonemealEvent;
 
 public class ItemBasicGS
 extends Item {
-    public static String[] names = new String[]{"ModuleSmallCanister", "PartSolarFlares", "SolarFlares", "ModuleElectrolyse", "DolomiteCrystal", "DolomiteMeal", "Sapphire", "WaferModern", "Hematite", "Sulfur", "UnknowCrystal", "Antiradiation", "SchematicBox", "VolcanicStone", "ModuleExpander", "ModulePressure", "UraniumFragments", "AncientRelic", "GuideBook", "UraniumRod", "OxygenIceCrystal", "NitrogenIceCrystal", "MethaneIceCrystal", "HydrogenIceCrystal", "DryIceCrystal", "RawPlastic", "Plastic"};
+    public static String[] names = new String[]{"ModuleSmallCanister", "PartSolarFlares", "SolarFlares", "ModuleElectrolyse", "DolomiteCrystal", "DolomiteMeal", "Sapphire", "WaferModern", "Hematite", "Sulfur", "UnknowCrystal", "Antiradiation", "SchematicBox", "VolcanicStone", "ModuleExpander", "ModulePressure", "UraniumFragments", "AncientRelic", "GuideBook", "UraniumRod", "OxygenIceCrystal", "NitrogenIceCrystal", "MethaneIceCrystal", "HydrogenIceCrystal", "DryIceCrystal", "RawPlastic", "Plastic", "IronFan", "SteelFan", "PlasticFan", "CarbonFan"};
+    public static final int FIRST_FAN_META = 27;
+    public static final int[] FANS_DURABILITY = new int[]{600 * 3, 1800 * 3, 7200 * 3, 21600 * 3};
     protected IIcon[] icons = new IIcon[names.length];
+
+    public static int getFanType(ItemStack stack)
+    {
+        if (stack == null || stack.getItem() != GSItems.BasicItems)
+        {
+            return -1;
+        }
+
+        int fanType = stack.getItemDamage() - FIRST_FAN_META;
+        return fanType >= 0 && fanType < FANS_DURABILITY.length ? fanType : -1;
+    }
 
     public ItemBasicGS() {
         this.setUnlocalizedName("BasicItems");
@@ -93,6 +106,37 @@ extends Item {
             list.add(GCCoreUtil.translate((String)"gui.ancient_item"));
             list.add(GCCoreUtil.translate((String)"gui.ancient_relic"));
         }
+
+        int fanType = getFanType(is);
+        if (fanType >= 0 && is.hasTagCompound() && is.getTagCompound().hasKey("destroyedLvl")) {
+            int remaining = Math.max(0, FANS_DURABILITY[fanType] - is.getTagCompound().getInteger("destroyedLvl"));
+            list.add(GCCoreUtil.translate("item.fan.durability") + ": " + remaining + " / " + FANS_DURABILITY[fanType]);
+        }
+    }
+
+    @SideOnly(Side.CLIENT)
+    @Override
+    public boolean showDurabilityBar(ItemStack stack)
+    {
+        int fanType = getFanType(stack);
+        if (fanType >= 0 && stack.hasTagCompound() && stack.getTagCompound().hasKey("destroyedLvl"))
+        {
+            return true;
+        }
+        return super.showDurabilityBar(stack);
+    }
+
+    @SideOnly(Side.CLIENT)
+    @Override
+    public double getDurabilityForDisplay(ItemStack stack)
+    {
+        int fanType = getFanType(stack);
+        if (fanType >= 0 && stack.hasTagCompound() && stack.getTagCompound().hasKey("destroyedLvl"))
+        {
+            double wear = (double) stack.getTagCompound().getInteger("destroyedLvl") / FANS_DURABILITY[fanType];
+            return Math.max(0.0D, Math.min(1.0D, wear));
+        }
+        return super.getDurabilityForDisplay(stack);
     }
 
     @SideOnly(value=Side.CLIENT)

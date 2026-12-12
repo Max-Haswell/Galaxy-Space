@@ -1,5 +1,6 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.inventory;
 
+import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemBasicGS;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityWindTurbine;
 import micdoodle8.mods.galacticraft.api.item.IItemElectric;
 import micdoodle8.mods.galacticraft.core.inventory.SlotSpecific;
@@ -17,6 +18,20 @@ public class ContainerWindTurbine extends Container
     {
         this.tileEntity = solarGen;
         this.addSlotToContainer(new SlotSpecific(solarGen, 0, 152, 83, IItemElectric.class));
+        this.addSlotToContainer(new Slot(solarGen, 1, 152, 22)
+        {
+            @Override
+            public boolean isItemValid(ItemStack stack)
+            {
+                return ItemBasicGS.getFanType(stack) >= 0;
+            }
+
+            @Override
+            public int getSlotStackLimit()
+            {
+                return 1;
+            }
+        });
 
         int var6;
         int var7;
@@ -55,7 +70,7 @@ public class ContainerWindTurbine extends Container
             final ItemStack stack = slot.getStack();
             var2 = stack.copy();
 
-            if (par1 == 0)
+            if (par1 == 0 || par1 == 1)
             {
                 if (!this.mergeItemStack(stack, b - 36, b, true))
                 {
@@ -67,6 +82,13 @@ public class ContainerWindTurbine extends Container
                 if (stack.getItem() instanceof IItemElectric)
                 {
                     if (!this.mergeItemStack(stack, 0, 1, false))
+                    {
+                        return null;
+                    }
+                }
+                else if (ItemBasicGS.getFanType(stack) >= 0)
+                {
+                    if (!this.mergeItemStack(stack, 1, 2, false))
                     {
                         return null;
                     }

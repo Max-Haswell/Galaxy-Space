@@ -9,6 +9,7 @@ import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.systems.SolarSystem.moons.moon.recipe.AlienRecipes;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGasGenerator;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityHydroponicBase;
+import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemBasicGS;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemIngots;
 import ic2.api.item.IC2Items;
 import micdoodle8.mods.galacticraft.api.recipe.CircuitFabricatorRecipes;
@@ -135,6 +136,11 @@ public class CraftingRecipesOverworld {
    private static void addItemRecipes()
    {
 
+       RecipeUtil.addRecipe(new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.FIRST_FAN_META),
+               new Object[] { "XYX", "YZY", "XYX", 'X', plateIron, 'Y', Items.redstone, 'Z', new ItemStack(GCItems.basicItem, 1, 13) });
+       RecipeUtil.addRecipe(new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.FIRST_FAN_META + 1),
+               new Object[] { " X ", "YZY", " W ", 'X', new ItemStack(GCItems.basicItem, 1, 14), 'Y', new ItemStack(MarsItems.marsItemBasic, 1, 3), 'Z', new ItemStack(GCItems.oxygenFan, 1, 0), 'W', Items.redstone });
+
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.CobaltHelmet, 1), new Object[] { "XXX", "X X", 'X', "ingotCobalt"});
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.CobaltPlate, 1), new Object[] { "X X", "XXX", "XXX", 'X', "ingotCobalt" });
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.CobaltLeg, 1), new Object[] { "XXX", "X X", "X X",'X', "ingotCobalt"});
@@ -259,7 +265,11 @@ public class CraftingRecipesOverworld {
 	   AssemberRecipes.instance.addShapelessRecipe(new ItemStack(GSItems.HeavyDutyPlates, 1, 2), new ItemStack(GSItems.CompressedPlates, 1, 4), new ItemStack(GSItems.HeavyDutyPlates, 1, 1), new ItemStack(GSItems.BasicItems, 1, 10));
 		  
 	   AssemberRecipes.instance.addShapelessRecipe(new ItemStack(GSBlocks.AdvLandingPad, 5, 0), "compressedTitanium", "compressedTitanium", "compressedTitanium", new ItemStack(GSItems.CompressedPlates, 1, 4), new ItemStack(GSItems.CompressedPlates, 1, 4), new ItemStack(GSItems.CompressedPlates, 1, 4), new ItemStack(GCBlocks.basicBlock, 1, 12), new ItemStack(GCBlocks.basicBlock, 1, 12), new ItemStack(GCBlocks.basicBlock, 1, 12));
-		
+
+       AssemberRecipes.instance.addRecipe(new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.FIRST_FAN_META + 2),
+               new Object[] { "XYX", "ZWZ", "XCX", 'X', new ItemStack(GSItems.BasicItems, 1, 26), 'Y', new ItemStack(GCBlocks.aluminumWire, 1, 1), 'Z', new ItemStack(GSItems.HeavyDutyPlates, 1, 0), 'W', new ItemStack(GSItems.BasicItems, 1, 7), 'C', Items.redstone });
+       AssemberRecipes.instance.addRecipe(new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.FIRST_FAN_META + 3),
+               new Object[] { "X X", " Y ", "X X", 'X', new ItemStack(GSItems.HeavyDutyPlates, 1, 2), 'Y', new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.FIRST_FAN_META + 2) });
    }
    
    private static void addRocketAssembly() {

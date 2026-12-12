@@ -376,6 +376,14 @@ item.HydrogenIceCrystal.name=Кристалл водородного льда
 item.DryIceCrystal.name=Кристалл сухого льда
 item.RawPlastic.name=Необработанный пластик
 item.Plastic.name=Пластик
+item.IronFan.name=Железный ротор
+item.SteelFan.name=Стальной ротор
+item.PlasticFan.name=Пластиковый ротор
+item.CarbonFan.name=Углеродный ротор
+item.fan.durability=Прочность
+
+gui.rotor_slot_desc.0=Слот для ротора.
+gui.rotor_slot_desc.1=Чем лучше ротор, тем больше энергии он вырабатывает.
 
 item.hydrogenCanister.name=Канистра Водорода
 item.heliumCanister.name=Канистра Жидкого Гелия

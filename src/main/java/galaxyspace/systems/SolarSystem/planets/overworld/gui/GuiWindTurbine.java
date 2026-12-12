@@ -75,6 +75,10 @@ extends GuiContainerGC {
         batterySlotDesc.add(GCCoreUtil.translate((String)"gui.batterySlot.desc.0"));
         batterySlotDesc.add(GCCoreUtil.translate((String)"gui.batterySlot.desc.1"));
         this.infoRegions.add(new GuiElementInfoRegion((this.width - this.xSize) / 2 + 151, (this.height - this.ySize) / 2 + 82, 18, 18, batterySlotDesc, this.width, this.height, (GuiContainerGC)this));
+        ArrayList<String> rotorSlotDesc = new ArrayList<String>();
+        rotorSlotDesc.add(GCCoreUtil.translate("gui.rotor_slot_desc.0"));
+        rotorSlotDesc.add(GCCoreUtil.translate("gui.rotor_slot_desc.1"));
+        this.infoRegions.add(new GuiElementInfoRegion((this.width - this.xSize) / 2 + 151, (this.height - this.ySize) / 2 + 21, 18, 18, rotorSlotDesc, this.width, this.height, (GuiContainerGC)this));
         ArrayList<String> sunGenDesc = new ArrayList<String>();
         sunGenDesc.add(this.solarPanel.getWindBoost() > 0.0f ? GCCoreUtil.translate((String)"gui.status.wind.name") : GCCoreUtil.translate((String)"gui.status.nowind.name"));
         this.infoRegions.add(new GuiElementInfoRegion((this.width - this.xSize) / 2 + 47, (this.height - this.ySize) / 2 + 20, 18, 18, sunGenDesc, this.width, this.height, (GuiContainerGC)this));

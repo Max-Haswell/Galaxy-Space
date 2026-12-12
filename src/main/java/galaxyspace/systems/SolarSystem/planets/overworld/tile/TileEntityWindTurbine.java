@@ -6,6 +6,7 @@ import cpw.mods.fml.client.FMLClientHandler;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import galaxyspace.core.configs.GSConfigEnergy;
+import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemBasicGS;
 import galaxyspace.core.registers.blocks.GSBlocks;
 import micdoodle8.mods.galacticraft.api.tile.IDisableableMachine;
 import micdoodle8.mods.galacticraft.api.transmission.NetworkType;
@@ -45,7 +46,7 @@ public class TileEntityWindTurbine extends TileBaseUniversalElectricalSource imp
     public boolean disabled = false;
     @NetworkedField(targetSide = Side.CLIENT)
     public int disableCooldown = 0;
-    private ItemStack[] containingItems = new ItemStack[1];
+    private ItemStack[] containingItems = new ItemStack[2];
     public static final int MAX_GENERATE_WATTS = 450;
     @NetworkedField(targetSide = Side.CLIENT)
     public float generateWatts = 0;
@@ -98,7 +99,7 @@ public class TileEntityWindTurbine extends TileBaseUniversalElectricalSource imp
                 this.disableCooldown--;
             }
 
-            if (!this.getDisabled(0) && this.ticks % 20 == 0)
+            if (!this.getDisabled(0) && this.ticks % 20 == 0 && this.getFanType() >= 0)
             {
                 this.solarStrength = 0;
 
@@ -167,9 +168,10 @@ public class TileEntityWindTurbine extends TileBaseUniversalElectricalSource imp
 
         if (!this.worldObj.isRemote)
         {
-            if (this.getGenerate() > 0.0F && this.worldObj.canBlockSeeTheSky(this.xCoord, this.yCoord, this.zCoord))
+            if (this.getGenerate() > 0.0F && this.worldObj.canBlockSeeTheSky(this.xCoord, this.yCoord + 1, this.zCoord))
             {
                 this.generateWatts = Math.min(Math.max(this.getGenerate(), 0), TileEntityWindTurbine.MAX_GENERATE_WATTS);
+                this.damageFan();
             }
             else
             {
@@ -182,27 +184,89 @@ public class TileEntityWindTurbine extends TileBaseUniversalElectricalSource imp
 
     public float getGenerate()
     {
-       if (this.getDisabled(0))
+        if (this.getDisabled(0))
         {
             return 0;
         }
 
-        float generated = MathHelper.floor_float((50.0F + 5.0F * Math.round(this.yCoord / 10.0F))
-                * this.getWindBoost()) * GSConfigEnergy.coefficientWindTurbine;
+        int fanType = this.getFanType();
+        if (fanType < 0)
+        {
+            return 0;
+        }
+
+        float generated = MathHelper.floor_float((10.0F + 5.0F * (fanType + 1)) * this.getWindBoost())
+                * GSConfigEnergy.coefficientWindTurbine;
         return this.tierGC >= 2 ? generated * 2.0F : generated;
-       
     }
 
     public float getWindBoost()
     {
-    	if(this.worldObj.provider instanceof IGalacticraftWorldProvider && !(this.worldObj.provider instanceof WorldProviderSpaceStation))
-    		if(this.worldObj.canBlockSeeTheSky(this.xCoord, this.yCoord, this.zCoord))
-    			return ((IGalacticraftWorldProvider) this.worldObj.provider).getWindLevel();
-    	
-    	if(this.worldObj.provider instanceof WorldProviderSurface)
-    		return 1.0F;
-    	
+        if (this.worldObj.provider instanceof IGalacticraftWorldProvider
+                && !(this.worldObj.provider instanceof WorldProviderSpaceStation))
+        {
+            if (this.worldObj.canBlockSeeTheSky(this.xCoord, this.yCoord + 1, this.zCoord))
+            {
+                return ((IGalacticraftWorldProvider) this.worldObj.provider).getWindLevel()
+                        * Math.round(this.yCoord / 60.0F);
+            }
+        }
+
+        if (this.worldObj.provider instanceof WorldProviderSurface)
+        {
+            float thunderBonus = this.worldObj.isThundering() ? 3.0F : 1.0F;
+            return thunderBonus * this.yCoord / 60.0F;
+        }
+
         return 0.0F;
+    }
+
+    public int getFanType()
+    {
+        return this.containingItems.length > 1 ? ItemBasicGS.getFanType(this.containingItems[1]) : -1;
+    }
+
+    private void damageFan()
+    {
+        if (this.ticks % 20 != 0)
+        {
+            return;
+        }
+
+        int fanType = this.getFanType();
+        if (fanType < 0)
+        {
+            return;
+        }
+
+        ItemStack fan = this.containingItems[1];
+        NBTTagCompound tag = fan.getTagCompound();
+        if (tag == null)
+        {
+            tag = new NBTTagCompound();
+            fan.setTagCompound(tag);
+        }
+        if (!tag.hasKey("destroyedLvl"))
+        {
+            tag.setInteger("destroyedLvl", 0);
+        }
+
+        int wear = tag.getInteger("destroyedLvl");
+        boolean broken = wear >= ItemBasicGS.FANS_DURABILITY[fanType];
+        if (broken)
+        {
+            this.containingItems[1] = null;
+        }
+        else
+        {
+            tag.setInteger("destroyedLvl", wear + 1);
+        }
+
+        this.markDirty();
+        if (broken)
+        {
+            this.worldObj.markBlockForUpdate(this.xCoord, this.yCoord, this.zCoord);
+        }
     }
 
     @Override
@@ -459,7 +523,7 @@ public class TileEntityWindTurbine extends TileBaseUniversalElectricalSource imp
     @Override
     public int getInventoryStackLimit()
     {
-        return 64;
+        return 1;
     }
 
     @Override
@@ -499,7 +563,17 @@ public class TileEntityWindTurbine extends TileBaseUniversalElectricalSource imp
     @Override
     public boolean isItemValidForSlot(int slotID, ItemStack itemstack)
     {
-        return slotID == 0 && ItemElectricBase.isElectricItem(itemstack.getItem());
+        if (itemstack == null)
+        {
+            return false;
+        }
+
+        if (slotID == 0)
+        {
+            return ItemElectricBase.isElectricItem(itemstack.getItem());
+        }
+
+        return slotID == 1 && ItemBasicGS.getFanType(itemstack) >= 0;
     }
 
     @Override
