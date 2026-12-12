@@ -534,7 +534,10 @@ public class GSEventHandler {
             event.setArmorAddResult(ThermalArmorEvent.ArmorAddResult.REMOVE);
             return;
         }
-        if (event.armorStack.getItem() == GSItems.ThermalPaddingTier2 && event.armorStack.getItemDamage() == event.armorIndex)
+        if ((event.armorStack.getItem() == GSItems.ThermalPaddingTier2
+                || event.armorStack.getItem() == GSItems.ThermalPaddingTier3
+                || event.armorStack.getItem() == GSItems.ThermalPaddingTier4)
+                && event.armorStack.getItemDamage() == event.armorIndex)
         {
             event.setArmorAddResult(ThermalArmorEvent.ArmorAddResult.ADD);
             return;

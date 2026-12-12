@@ -158,6 +158,20 @@ public class CraftingRecipesOverworld {
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.ThermalPaddingTier2, 1, 2), new Object[] { "XXX", "XYX", "X X",'X', GSItems.ThermalClothTier2, 'Y', new ItemStack(AsteroidsItems.thermalPadding, 1, 2)});
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.ThermalPaddingTier2, 1, 3), new Object[] { "X X", "XYX", 'X', GSItems.ThermalClothTier2, 'Y', new ItemStack(AsteroidsItems.thermalPadding, 1, 3)});
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.ThermalClothTier2, 4), new Object[] { "XZX", "ZYZ", "XZX", 'X', Blocks.wool, 'Y', new ItemStack(GSItems.BasicItems, 1, 6), 'Z', "ingotCobalt" });
+
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.THERMAL_CLOTH_T3_META), new Object[] { "XZX", "CYC", "XZX", 'X', new ItemStack(GSItems.BasicItems, 1, 5), 'Y', new ItemStack(AsteroidsItems.canisterLN2, 1, 1), 'Z', new ItemStack(GSItems.BasicItems, 1, 13), 'C', new ItemStack(GSItems.BasicItems, 1, 9) });
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.THERMAL_CLOTH_T4_META), new Object[] { "XZX", "CYC", "XZX", 'X', new ItemStack(GSItems.BasicItems, 1, 13), 'Y', GSItems.IceBucket, 'Z', new ItemStack(GSItems.BasicItems, 1, 10), 'C', new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.THERMAL_CLOTH_T3_META) });
+
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.ThermalPaddingTier3, 1, 0), new Object[] { "XXX", "X X", 'X', new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.THERMAL_CLOTH_T3_META) });
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.ThermalPaddingTier3, 1, 1), new Object[] { "X X", "XXX", "XXX", 'X', new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.THERMAL_CLOTH_T3_META) });
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.ThermalPaddingTier3, 1, 2), new Object[] { "XXX", "X X", "X X", 'X', new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.THERMAL_CLOTH_T3_META) });
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.ThermalPaddingTier3, 1, 3), new Object[] { "X X", "X X", 'X', new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.THERMAL_CLOTH_T3_META) });
+
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.ThermalPaddingTier4, 1, 0), new Object[] { "XXX", "X X", 'X', new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.THERMAL_CLOTH_T4_META) });
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.ThermalPaddingTier4, 1, 1), new Object[] { "X X", "XXX", "XXX", 'X', new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.THERMAL_CLOTH_T4_META) });
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.ThermalPaddingTier4, 1, 2), new Object[] { "XXX", "X X", "X X", 'X', new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.THERMAL_CLOTH_T4_META) });
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.ThermalPaddingTier4, 1, 3), new Object[] { "X X", "X X", 'X', new ItemStack(GSItems.BasicItems, 1, ItemBasicGS.THERMAL_CLOTH_T4_META) });
+
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.BasicItems, 1, 3), new Object[] { "XZX", "CYC", "BBB", 'X', new ItemStack(GCBlocks.aluminumWire, 1, 1), 'Y', new ItemStack(MarsItems.marsItemBasic, 1, 6), 'Z', Items.redstone, 'C', new ItemStack(GSItems.Ingots, 1, 0), 'B', plateSteel });
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.BasicItems, 3, 11), new Object[] { "XXX", "CYC", "XXX", 'X', plateIron, 'C', new ItemStack(GCItems.canister, 1, 0), 'Y', Items.milk_bucket});
 		  

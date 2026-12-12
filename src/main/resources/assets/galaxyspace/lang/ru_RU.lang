@@ -401,6 +401,16 @@ item.thermalHelmT2.name=Теплоустойчивый Шлем
 item.thermalChestplateT2.name=Теплоустойчивая Кираса
 item.thermalLeggingsT2.name=Теплоустойчивые Поножи
 item.thermalBootsT2.name=Теплоустойчивые Ботинки
+item.ThermalClothT3.name=Термостойкая ткань (уровень 3)
+item.ThermalClothT4.name=Термостойкая ткань (уровень 4)
+item.thermal_helm_t3.name=Шлем термозащиты (уровень 3)
+item.thermal_chestplate_t3.name=Нагрудник термозащиты (уровень 3)
+item.thermal_leggings_t3.name=Поножи термозащиты (уровень 3)
+item.thermal_boots_t3.name=Ботинки термозащиты (уровень 3)
+item.thermal_helm_t4.name=Шлем термозащиты (уровень 4)
+item.thermal_chestplate_t4.name=Нагрудник термозащиты (уровень 4)
+item.thermal_leggings_t4.name=Поножи термозащиты (уровень 4)
+item.thermal_boots_t4.name=Ботинки термозащиты (уровень 4)
 
 item.PartSolarFlares.name=Часть Солнечного Паруса
 item.SolarFlares.name=Солнечный Парус

@@ -64,8 +64,10 @@ import net.minecraftforge.event.entity.player.BonemealEvent;
 
 public class ItemBasicGS
 extends Item {
-    public static String[] names = new String[]{"ModuleSmallCanister", "PartSolarFlares", "SolarFlares", "ModuleElectrolyse", "DolomiteCrystal", "DolomiteMeal", "Sapphire", "WaferModern", "Hematite", "Sulfur", "UnknowCrystal", "Antiradiation", "SchematicBox", "VolcanicStone", "ModuleExpander", "ModulePressure", "UraniumFragments", "AncientRelic", "GuideBook", "UraniumRod", "OxygenIceCrystal", "NitrogenIceCrystal", "MethaneIceCrystal", "HydrogenIceCrystal", "DryIceCrystal", "RawPlastic", "Plastic", "IronFan", "SteelFan", "PlasticFan", "CarbonFan"};
+    public static String[] names = new String[]{"ModuleSmallCanister", "PartSolarFlares", "SolarFlares", "ModuleElectrolyse", "DolomiteCrystal", "DolomiteMeal", "Sapphire", "WaferModern", "Hematite", "Sulfur", "UnknowCrystal", "Antiradiation", "SchematicBox", "VolcanicStone", "ModuleExpander", "ModulePressure", "UraniumFragments", "AncientRelic", "GuideBook", "UraniumRod", "OxygenIceCrystal", "NitrogenIceCrystal", "MethaneIceCrystal", "HydrogenIceCrystal", "DryIceCrystal", "RawPlastic", "Plastic", "IronFan", "SteelFan", "PlasticFan", "CarbonFan", "ThermalClothT3", "ThermalClothT4"};
     public static final int FIRST_FAN_META = 27;
+    public static final int THERMAL_CLOTH_T3_META = 31;
+    public static final int THERMAL_CLOTH_T4_META = 32;
     public static final int[] FANS_DURABILITY = new int[]{600 * 3, 1800 * 3, 7200 * 3, 21600 * 3};
     protected IIcon[] icons = new IIcon[names.length];
 
@@ -105,6 +107,10 @@ extends Item {
             }
             list.add(GCCoreUtil.translate((String)"gui.ancient_item"));
             list.add(GCCoreUtil.translate((String)"gui.ancient_relic"));
+        } else if (n == THERMAL_CLOTH_T3_META) {
+            list.add(GCCoreUtil.translate("gui.tier3.desc"));
+        } else if (n == THERMAL_CLOTH_T4_META) {
+            list.add(GCCoreUtil.translate("gui.tier4.desc"));
         }
 
         int fanType = getFanType(is);

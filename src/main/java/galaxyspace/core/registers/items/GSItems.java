@@ -31,6 +31,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemTierKeysChest
 import galaxyspace.systems.SolarSystem.planets.overworld.items.armor.ItemArmors;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.armor.ItemJetPack;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.armor.ItemSpaceArmors;
+import galaxyspace.systems.SolarSystem.planets.overworld.items.armor.ItemThermalPaddingTier;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.armor.ItemThermalPaddingTier2;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.rockets.ItemCargoFluidRocket;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.rockets.ItemTier4Rocket;
@@ -70,6 +71,8 @@ public class GSItems {
     public static Item JetPack;
 
     public static Item ThermalPaddingTier2;
+    public static Item ThermalPaddingTier3;
+    public static Item ThermalPaddingTier4;
     public static Item ThermalClothTier2 = new ItemThermalClothTier2();
     
     public static Item PlasmaSword;
@@ -262,6 +265,8 @@ public class GSItems {
 		SpacesuitBoots = new ItemSpaceArmors(SPACESUIT, GalaxySpace.proxy.getArmorRenderIndex(), 3, "spacesuit_boots");
 
 		ThermalPaddingTier2 = new ItemThermalPaddingTier2();
+		ThermalPaddingTier3 = new ItemThermalPaddingTier(3);
+		ThermalPaddingTier4 = new ItemThermalPaddingTier(4);
 		
 		registerItem(CobaltHelmet);
 		registerItem(CobaltPlate);
@@ -272,6 +277,8 @@ public class GSItems {
 		registerItem(SpacesuitLeg);
 		registerItem(SpacesuitBoots);
 		registerItem(ThermalPaddingTier2);
+		registerItem(ThermalPaddingTier3);
+		registerItem(ThermalPaddingTier4);
 		registerItem(JetPack);
 			
 	}

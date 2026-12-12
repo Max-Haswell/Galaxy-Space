@@ -419,6 +419,16 @@ item.thermalHelmT2.name=Thermal Padding Helmet
 item.thermalChestplateT2.name=Thermal Padding Chestplate
 item.thermalLeggingsT2.name=Thermal Padding Leggings
 item.thermalBootsT2.name=ThermalPadding Boots
+item.ThermalClothT3.name=Thermal Cloth (Tier 3)
+item.ThermalClothT4.name=Thermal Cloth (Tier 4)
+item.thermal_helm_t3.name=Thermal Padding Helmet (Tier 3)
+item.thermal_chestplate_t3.name=Thermal Padding Chestplate (Tier 3)
+item.thermal_leggings_t3.name=Thermal Padding Leggings (Tier 3)
+item.thermal_boots_t3.name=Thermal Padding Boots (Tier 3)
+item.thermal_helm_t4.name=Thermal Padding Helmet (Tier 4)
+item.thermal_chestplate_t4.name=Thermal Padding Chestplate (Tier 4)
+item.thermal_leggings_t4.name=Thermal Padding Leggings (Tier 4)
+item.thermal_boots_t4.name=Thermal Padding Boots (Tier 4)
 
 item.RocketCone.name=Durable Nose Cone
 item.RocketBody.name=Durable Rocket Body
