@@ -378,3 +378,15 @@ star.Vega=Vega
 planet.Vega1=Vega B
 planet.Vega2=Vega C
 planet.VegaAsteroids=Asteroidengürtel
+
+# Forge-Modlisten-Metadaten
+galaxyspace.modinfo.description=Globales Add-on für Galacticraft 3.
+galaxyspace.modinfo.version=Version: %s
+galaxyspace.modinfo.mod_id_state=Mod-ID: '%s' Mod-Status: %s
+galaxyspace.modinfo.original_credits=Dank an die ursprünglichen Autoren von Galaxy Space.
+galaxyspace.modinfo.continuation_author=Autor der Fortsetzung: Max_Haswell
+galaxyspace.modinfo.credits=Mitwirkende: %s
+galaxyspace.modinfo.authors=Autoren: %s
+galaxyspace.modinfo.url=URL: %s
+galaxyspace.modinfo.no_children=Keine Untermods für diese Mod
+galaxyspace.modinfo.children=Untermods: %s

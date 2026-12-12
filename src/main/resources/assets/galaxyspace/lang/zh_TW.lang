@@ -494,3 +494,15 @@ planet.TCetiE=天倉五e
 planet.TCetiF=天倉五f
 planet.TCetiG=天倉五g
 planet.TCetiAsteroids=天倉五星系小行星帶
+
+# Forge 模組清單資訊
+galaxyspace.modinfo.description=Galacticraft 3 的通用附加模組。
+galaxyspace.modinfo.version=版本：%s
+galaxyspace.modinfo.mod_id_state=模組 ID：'%s' 模組狀態：%s
+galaxyspace.modinfo.original_credits=感謝 Galaxy Space 原作者。
+galaxyspace.modinfo.continuation_author=續作作者：Max_Haswell
+galaxyspace.modinfo.credits=鳴謝：%s
+galaxyspace.modinfo.authors=作者：%s
+galaxyspace.modinfo.url=網址：%s
+galaxyspace.modinfo.no_children=此模組沒有子模組
+galaxyspace.modinfo.children=子模組：%s

@@ -773,3 +773,15 @@ planet.TauCetiH=τ Кита H
 planet.TauCetiE=τ Кита Е
 planet.TauCetiF=τ Кита F
 planet.TauCetiG=τ Кита G
+
+# Forge mod-list metadata
+galaxyspace.modinfo.description=Глобальное дополнение для Galacticraft 3.
+galaxyspace.modinfo.version=Версия: %s
+galaxyspace.modinfo.mod_id_state=ID мода: '%s' Состояние: %s
+galaxyspace.modinfo.original_credits=Благодарность авторам оригинальной Galaxy Space.
+galaxyspace.modinfo.continuation_author=Автор продолжения: Max_Haswell
+galaxyspace.modinfo.credits=Благодарности: %s
+galaxyspace.modinfo.authors=Авторы: %s
+galaxyspace.modinfo.url=Ссылка: %s
+galaxyspace.modinfo.no_children=У мода нет дочерних модов
+galaxyspace.modinfo.children=Дочерние моды: %s

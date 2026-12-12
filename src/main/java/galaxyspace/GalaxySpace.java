@@ -138,6 +138,7 @@ public class GalaxySpace
     public static final String MODID = "GalaxySpace";
     public static final String VERSION = GalaxySpaceBuildVersion.VERSION;
     public static final String ASSET_PREFIX = MODID.toLowerCase();
+    private static final String RELEASES_URL = "https://github.com/Max-Haswell/Galaxy-Space/releases";
 
     public static boolean debug;
     
@@ -375,6 +376,9 @@ public class GalaxySpace
         info.name = MODID;
         info.version = VERSION;
         info.description = "Global addon for Galacticraft 3.";
-        info.authorList = Arrays.asList("ViTold Dev Team");
+        info.authorList = Arrays.asList("Max_Haswell");
+        info.credits = "Thanks to the original Galaxy Space authors.";
+        info.url = RELEASES_URL;
+        info.updateUrl = RELEASES_URL;
     }
 }

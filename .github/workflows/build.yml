@@ -177,7 +177,10 @@ jobs:
             done
             for class in \
               galaxyspace/core/hooks/GalacticraftRocketFuelTransformer.class \
-              galaxyspace/core/integration/GalacticraftRocketFuelCompat.class; do
+              galaxyspace/core/hooks/GuiModListTransformer.class \
+              galaxyspace/core/hooks/GuiModListLocalization.class \
+              galaxyspace/core/integration/GalacticraftRocketFuelCompat.class \
+              galaxyspace/systems/SolarSystem/moons/enceladus/render/EnceladusCrystalColor.class; do
               jar tf "$archive" | grep -Fx "$class" >/dev/null
             done
             if jar tf "$archive" | grep -Eq 'galaxyspace/core/entity/rocket/EntityTier[78]Rocket.class'; then

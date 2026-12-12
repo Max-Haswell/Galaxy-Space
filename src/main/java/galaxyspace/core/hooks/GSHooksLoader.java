@@ -11,6 +11,7 @@ public class GSHooksLoader extends HookLoader{
     public String[] getASMTransformerClass() {
         return new String[]{
                 GalacticraftRocketFuelTransformer.class.getName(),
+                GuiModListTransformer.class.getName(),
                 PrimaryClassTransformer.class.getName()
         };
     }

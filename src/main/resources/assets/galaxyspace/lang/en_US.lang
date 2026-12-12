@@ -769,3 +769,15 @@ planet.TauCetiG=τ Ceti G
 planet.TauCetiH=τ Ceti H
 planet.TauCetiE=τ Ceti E
 planet.TauCetiF=τ Ceti F
+
+# Forge mod-list metadata
+galaxyspace.modinfo.description=Global addon for Galacticraft 3.
+galaxyspace.modinfo.version=Version: %s
+galaxyspace.modinfo.mod_id_state=Mod ID: '%s' Mod State: %s
+galaxyspace.modinfo.original_credits=Credits: Thanks to the original Galaxy Space authors.
+galaxyspace.modinfo.continuation_author=Continuation author: Max_Haswell
+galaxyspace.modinfo.credits=Credits: %s
+galaxyspace.modinfo.authors=Authors: %s
+galaxyspace.modinfo.url=URL: %s
+galaxyspace.modinfo.no_children=No child mods for this mod
+galaxyspace.modinfo.children=Child mods: %s
