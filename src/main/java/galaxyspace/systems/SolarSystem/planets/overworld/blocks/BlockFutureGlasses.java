@@ -94,7 +94,7 @@ public class BlockFutureGlasses extends BlockGlass
     @Override
     public IIcon getIcon(int side, int meta)
     {
-       if (meta < 0 || meta >= this.textures.length + 1)
+       if (meta < 0 || meta >= this.textures.length)
        {
             return this.textures[0];
        }

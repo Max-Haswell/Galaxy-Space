@@ -425,6 +425,10 @@ public class GSEventHandler {
 	@SubscribeEvent
     public void onPlanetDecorated(GCCoreEventPopulate.Post event)
     {
+		if (!GSConfigCore.enableOresGeneration) {
+			return;
+		}
+
 		if(event.worldObj.provider instanceof WorldProviderMoon)
 		{
 			genOre(event.worldObj, event.rand, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.Ores, 4, 2, true, GCBlocks.blockMoon, 4), 3, 4, 18);	//sapphire

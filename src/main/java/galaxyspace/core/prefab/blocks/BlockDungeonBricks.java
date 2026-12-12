@@ -79,7 +79,7 @@ public class BlockDungeonBricks extends Block implements IGlowBlock {
     @Override
     public IIcon getIcon(int side, int meta)
     {
-        if (meta < 0 || meta > this.textures.length)
+        if (meta < 0 || meta >= this.textures.length)
         {
             return this.textures[0][0];
         }
@@ -94,6 +94,10 @@ public class BlockDungeonBricks extends Block implements IGlowBlock {
 
 	@Override
 	public IIcon getOverlayForSide(int side, int meta) {
+		if (meta < 0 || meta >= this.textures.length)
+		{
+			meta = 0;
+		}
 		return this.textures[meta][1];
 	}
 

@@ -52,7 +52,10 @@ public class BiomeDecoratorProximaB extends BiomeDecoratorSpace
 			this.generateOre(5, goldOre, 0, 30);
 			this.generateOre(2, emeraldOre, 0, 20);
 		}
-		this.generateOre(100, subsurfaceGen, 30, 100);
+		if (GSConfigCore.enableOresGeneration)
+		{
+			this.generateOre(100, subsurfaceGen, 30, 100);
+		}
 		
 		if(WE_Biome.getBiomeAt(((WorldProviderProximaB)getCurrentWorld().provider).chunk, chunkX, chunkZ) instanceof Proxima_B_Ice_Plains)
     	{

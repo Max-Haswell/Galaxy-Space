@@ -182,6 +182,11 @@ public class GSOreGenOtherMods
     @SubscribeEvent
     public void onPlanetDecorated(GCCoreEventPopulate.Post event)
     {
+        if (!GSConfigCore.enableOresGeneration)
+        {
+            return;
+        }
+
     	this.worldObj = event.worldObj;
     	this.randomGenerator = event.rand;
     	this.chunkX = event.chunkX;

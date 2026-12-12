@@ -87,7 +87,7 @@ public class BlockDungeonGlowstone extends Block{
     @Override
     public IIcon getIcon(int side, int meta)
     {
-        if (meta < 0 || meta > this.textures.length)
+        if (meta < 0 || meta >= this.textures.length)
         {
             return this.textures[0];
         }
