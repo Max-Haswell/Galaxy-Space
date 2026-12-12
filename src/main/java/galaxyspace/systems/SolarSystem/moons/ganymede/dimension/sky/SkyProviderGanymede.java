@@ -107,6 +107,7 @@ public class SkyProviderGanymede extends SkyProviderBase{
 	    this.renderAtmo(tessellator, 0.0F, 0.0F, f10 - 4, new Vector3(120 / 255.0F * f, 110 / 255.0F * f, 120 / 255.0F * f));
 
 		GL11.glEnable(GL11.GL_BLEND);
+		GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 		GL11.glDisable(GL11.GL_TEXTURE_2D);
 		f10 = 33.0F;
 		long dayLength = ((WorldProviderSpace) this.mc.theWorld.provider).getDayLength();
@@ -130,7 +131,8 @@ public class SkyProviderGanymede extends SkyProviderBase{
 			}
 		}
 
-		//GL11.glDisable(GL11.GL_BLEND);
+		GL11.glEnable(GL11.GL_TEXTURE_2D);
+		GL11.glDisable(GL11.GL_BLEND);
 
 	}
 
