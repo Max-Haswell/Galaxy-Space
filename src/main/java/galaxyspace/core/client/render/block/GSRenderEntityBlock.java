@@ -29,7 +29,7 @@ public class GSRenderEntityBlock extends Render {
 
 	@Override
 	protected ResourceLocation getEntityTexture(Entity entity) {
-		throw new UnsupportedOperationException("Not supported yet.");
+		return TextureMap.locationBlocksTexture;
 	}
 
 	public static class RenderInfo {

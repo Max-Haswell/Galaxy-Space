@@ -387,7 +387,7 @@ public class WorldGenBarnardaCNewTree extends WorldGenAbstractTree
 	
 	private static String getMob(Random rand)
     {
-        switch (rand.nextInt(1))
+        switch (rand.nextInt(2))
         {
         case 0:
             return "GalacticraftCore.EvolvedSkeleton";

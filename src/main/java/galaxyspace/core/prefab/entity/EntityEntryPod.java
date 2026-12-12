@@ -36,7 +36,10 @@ public class EntityEntryPod extends EntityLanderBase implements ICameraZoomEntit
     public EntityEntryPod(EntityPlayerMP player)
     {
         super(player, 0F);
-        this.setSize(1.3F, 2.0F);
+        if (this.dimension == TCConfigDimensions.dimensionIDTauCetiF)
+            this.setSize(1.5F, 1.0F);
+        else
+            this.setSize(1.3F, 2.0F);
     }
 
     @Override
@@ -73,10 +76,8 @@ public class EntityEntryPod extends EntityLanderBase implements ICameraZoomEntit
             if (!this.onGround) {
                 if (this.dimension == TCConfigDimensions.dimensionIDTauCetiF) {
                     // Phase-based water landing logic
-                    System.out.println(motionY);
                     if(this.riddenByEntity == null && this.isInWater())
                     {
-                        System.out.println("Not ridden by entity");
                         this.setPosition(this.posX, 110, this.posZ);
                         landingPhase = 14;
                         this.posY = 110D;
@@ -86,132 +87,102 @@ public class EntityEntryPod extends EntityLanderBase implements ICameraZoomEntit
                             RenderEntryPod.setFlotationAngleParam(0);
                             this.motionY -= 0.03D;
                             this.motionY *= 0.99D;
-                            System.out.println("Case 0");
                             if (this.posY < 300) this.motionY *= 0.98D;
                             if (this.posY < 200) this.motionY *= 0.97D;
                             if (this.posY < 150) this.motionY *= 0.96D;
                             if (this.isInWater()) {
-                                System.out.println("Switching to 1");
                                 landingPhase = 1;
                             }
                             break;
 
                         case 1: // Water deceleration
                             this.motionY *= 0.85D;
-                            System.out.println("Case 1");
                             if (Math.abs(this.motionY) < 0.06D) {
-                                System.out.println("Switching to 2");
                                 landingPhase = 2;
                             }
                             break;
 
                         case 2: // Floating back up
                             this.motionY += 0.01D; // Dampen upward motion
-                            System.out.println("Case 2");
                             if (this.posY >= 115.0D || !this.isInWater()) {
-                                System.out.println("Switching to 3");
                                 landingPhase = 3;
                             }
                             break;
                         case 3:
                             this.motionY -= 0.012D; // Dampen downward motion
-                            System.out.println("Case 3");
                             if(Math.abs(this.motionY) < 0.06D)
                             {
-                                System.out.println("Switching to 4");
                                 landingPhase = 4;
                             }
                             break;
                         case 4: // Falling down
                             this.motionY -= 0.003D; // Dampen downward motion
-                            System.out.println("Case 4");
                             if (this.isInWater()) {
-                                System.out.println("Switching to 5");
                                 landingPhase = 5;
                             }
                             break;
 
                         case 5: // Floating back up
                             this.motionY += 0.01D; // Dampen upward motion
-                            System.out.println("Case 4");
                             if (this.posY >= 110.0D || !this.isInWater()) {
-                                System.out.println("Switching to 6");
                                 landingPhase = 6;
                             }
                             break;
                         case 6:
                             this.motionY -= 0.012D; // Dampen downward motion
-                            System.out.println("Case 6");
                             if(Math.abs(this.motionY) < 0.06D)
                             {
-                                System.out.println("Switching to 7");
                                 landingPhase = 7;
                             }
                             break;
                         case 7: // Falling down
                             this.motionY -= 0.003D; // Dampen downward motion
-                            System.out.println("Case 7");
                             if (this.isInWater()) {
-                                System.out.println("Switching to 8");
                                 landingPhase = 8;
                             }
                             break;
 
                         case 8: // Floating back up
                             this.motionY += 0.01D; // Dampen upward motion
-                            System.out.println("Case 8");
                             if (this.posY >= 110.0D || !this.isInWater()) {
-                                System.out.println("Switching to 9");
                                 landingPhase = 9;
                             }
                             break;
                         case 9:
                             this.motionY -= 0.012D; // Dampen downward motion
-                            System.out.println("Case 9");
                             if(Math.abs(this.motionY) < 0.06D)
                             {
-                                System.out.println("Switching to 10");
                                 landingPhase = 10;
                             }
                             break;
                         case 10: // Falling down
                             this.motionY -= 0.003D; // Dampen downward motion
-                            System.out.println("Case 10");
                             if (this.isInWater()) {
-                                System.out.println("Switching to 11");
                                 landingPhase = 11;
                             }
                             break;
 
                         case 11: // Floating back up
                             this.motionY += 0.01D; // Dampen upward motion
-                            System.out.println("Case 11");
                             if (this.posY >= 110.0D || !this.isInWater()) {
-                                System.out.println("Switching to 12");
                                 landingPhase = 12;
                             }
                             break;
                         case 12:
                             this.motionY -= 0.012D; // Dampen downward motion
-                            System.out.println("Case 12");
                             if(Math.abs(this.motionY) < 0.06D)
                             {
-                                System.out.println("Switching to 13");
                                 landingPhase = 13;
                             }
                             break;
                         case 13: // Falling down
                             this.motionY -= 0.003D; // Dampen downward motion
-                            System.out.println("Case 13");
                             if (this.isInWater()) {
-                                System.out.println("Switching to 14");
                                 landingPhase = 14;
                             }
                             break;
                         case 14: // Stabilizing and landing
                             this.motionY = 0.0D;
-                            System.out.println("Case 14");
-                            System.out.println("Landed");
                             this.floating = true;
                             this.onGround = true;
                             break;
@@ -283,8 +254,10 @@ public class EntityEntryPod extends EntityLanderBase implements ICameraZoomEntit
         if (this.riddenByEntity != null)
         {
 
-            currentXOffset = (RenderEntryPod.getFlotationAngleParam()/90)*offsetXCap;
-            currentYOffset = (RenderEntryPod.getFlotationAngleParam()/90)*offsetYCap;
+            float flotationProgress = this.dimension == TCConfigDimensions.dimensionIDTauCetiF
+                    ? RenderEntryPod.getFlotationAngleParam() / 90.0F : 0.0F;
+            currentXOffset = flotationProgress * offsetXCap;
+            currentYOffset = flotationProgress * offsetYCap;
             this.riddenByEntity.setPosition(this.posX - currentXOffset+(this.dimension == TCConfigDimensions.dimensionIDTauCetiF ? 1.5F : 0), this.posY + this.getMountedYOffset()-currentYOffset + this.riddenByEntity.getYOffset(), this.posZ);
         }
     }

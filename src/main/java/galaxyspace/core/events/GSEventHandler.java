@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map.Entry;
+import java.util.Random;
 
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.eventhandler.Event.Result;
@@ -362,18 +363,18 @@ public class GSEventHandler {
     {
 		if(event.worldObj.provider instanceof WorldProviderMoon)
 		{
-			genOre(event.worldObj, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.Ores, 4, 2, true, GCBlocks.blockMoon, 4), 3, 4, 18);	//sapphire		
+			genOre(event.worldObj, event.rand, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.Ores, 4, 2, true, GCBlocks.blockMoon, 4), 3, 4, 18);	//sapphire
 			
 		}
 		
 		if(GSConfigWorld.enableMarsNewOres && event.worldObj.provider instanceof WorldProviderMars)
 		{
-			genOre(event.worldObj, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 4, 0, true, MarsBlocks.marsBlock, 9), 2, 4, 18);	//diamond		
-			genOre(event.worldObj, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 6, 1, true, MarsBlocks.marsBlock, 9), 10, 6, 30); //gold
-			genOre(event.worldObj, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 16, 2, true, MarsBlocks.marsBlock, 9), 15, 6, 70);	//coal		
-			genOre(event.worldObj, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 10, 3, true, MarsBlocks.marsBlock, 9), 10, 6, 20);	//redstone		
-			genOre(event.worldObj, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 8, 4, true, MarsBlocks.marsBlock, 9), 4, 6, 20);	//silicon		
-			genOre(event.worldObj, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 6, 5, true, MarsBlocks.marsBlock, 9), 16, 6, 45);	//aluminum		
+			genOre(event.worldObj, event.rand, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 4, 0, true, MarsBlocks.marsBlock, 9), 2, 4, 18);	//diamond
+			genOre(event.worldObj, event.rand, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 6, 1, true, MarsBlocks.marsBlock, 9), 10, 6, 30); //gold
+			genOre(event.worldObj, event.rand, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 16, 2, true, MarsBlocks.marsBlock, 9), 15, 6, 70);	//coal
+			genOre(event.worldObj, event.rand, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 10, 3, true, MarsBlocks.marsBlock, 9), 10, 6, 20);	//redstone
+			genOre(event.worldObj, event.rand, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 8, 4, true, MarsBlocks.marsBlock, 9), 4, 6, 20);	//silicon
+			genOre(event.worldObj, event.rand, event.chunkX, event.chunkZ, new WorldGenMinableMeta(GSBlocks.MarsOresBlocks, 6, 5, true, MarsBlocks.marsBlock, 9), 16, 6, 45);	//aluminum
 			
 		}
 
@@ -389,20 +390,23 @@ public class GSEventHandler {
         int dimensionId = world.provider.dimensionId;
         for (GSConfigWorld.OreGenSetting setting : GSConfigWorld.getOreGenSettings()) {
             if (setting.dimensionId == dimensionId && setting.amountPerChunk > 0) {
-                genOre(world, event.chunkX, event.chunkZ, setting.generator, setting.amountPerChunk, setting.minY, setting.maxY);
+                genOre(world, event.rand, event.chunkX, event.chunkZ, setting.generator, setting.amountPerChunk, setting.minY, setting.maxY);
             }
         }
     }
 	
-	void genOre(World world, int chunkX, int chunkZ, WorldGenerator wg, int amountPerChunk, int minY, int maxY)
+	private void genOre(World world, Random random, int chunkX, int chunkZ, WorldGenerator wg, int amountPerChunk, int minY, int maxY)
 	{
-		int posX = chunkX + world.rand.nextInt(16);
-		int posZ = chunkZ + world.rand.nextInt(16);
-		int posY = world.rand.nextInt(maxY - minY) + minY;
-		
-		for(int i = 0; i < amountPerChunk; i++)		
-			wg.generate(world, world.rand, posX, posY, posZ);
-		
+		if (amountPerChunk <= 0 || maxY <= minY) {
+			return;
+		}
+
+		for (int i = 0; i < amountPerChunk; i++) {
+			int posX = chunkX + random.nextInt(16);
+			int posZ = chunkZ + random.nextInt(16);
+			int posY = random.nextInt(maxY - minY) + minY;
+			wg.generate(world, random, posX, posY, posZ);
+		}
 	}
 	
 	@SubscribeEvent
@@ -1178,7 +1182,7 @@ public class GSEventHandler {
             count++;
         }
                 
-        if (!temp.equals(playerStats.savedPlanetList) || (player.ticksExisted % 1 == 0))
+        if (!temp.equals(playerStats.savedPlanetList) || player.ticksExisted % 50 == 0)
 	    {
         	Integer[] ints = new Integer[] {playerStats.spaceshipTier, playerStats.fuelLevel};
         	GalaxySpace.packetPipeline.sendTo(new GSPacketSimple(GSEnumSimplePacket.C_UPDATE_DIMENSION_LIST, new Object[] { player.getGameProfile().getName(), temp, ints }), player);
