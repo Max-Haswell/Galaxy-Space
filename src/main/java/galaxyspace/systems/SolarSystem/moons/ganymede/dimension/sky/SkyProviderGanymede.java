@@ -110,58 +110,63 @@ public class SkyProviderGanymede extends SkyProviderBase{
 		GL11.glDisable(GL11.GL_TEXTURE_2D);
 		f10 = 33.0F;
 		long dayLength = ((WorldProviderSpace) this.mc.theWorld.provider).getDayLength();
-		long time = this.mc.theWorld.getWorldTime();
-		long k = -1L;
 		if (dayLength > 0L)
 		{
-			time %= dayLength;
+			long time = this.mc.theWorld.getWorldTime() % dayLength;
 			if (time < 0L)
 			{
 				time += dayLength;
 			}
-			k = time / 200L;
-		}
-		if (k >= 43L && k < 75L)
-		{
-			k = 43L;
-		}
-		//GL11.glRotatef(180.0F, 0.0F, 1.0F, 0.0F);
-		GL11.glRotatef(180F, 0.0F, 1.0F, 0.0F);
-		GL11.glColor4f(0.0F, 0.0F, 0.0F, 0.8F);
 
-		if (k >= 0L && k <= 43L)
-		{
-			double shadowEdge = 10.0D - k;
-			tessellator.startDrawingQuads();
-			tessellator.addVertex(shadowEdge, -100.0D, f10);
-			tessellator.addVertex(f10, -100.0D, f10);
-			tessellator.addVertex(f10, -100.0D, -f10);
-			tessellator.addVertex(shadowEdge, -100.0D, -f10);
-			tessellator.draw();
-		}
-		else if (k >= 75L && k <= 141L)
-		{
-			double shadowEdge = f10 - k + 75L;
-			tessellator.startDrawingQuads();
-			tessellator.addVertex(-f10, -100.0D, f10);
-			tessellator.addVertex(shadowEdge, -100.0D, f10);
-			tessellator.addVertex(shadowEdge, -100.0D, -f10);
-			tessellator.addVertex(-f10, -100.0D, -f10);
-			tessellator.draw();
-		}
-		if (k >= 230L && k <= 298L)
-		{
-			double shadowEdge = 265.0D - k;
-			tessellator.startDrawingQuads();
-			tessellator.addVertex(shadowEdge, -100.0D, f10);
-			tessellator.addVertex(f10, -100.0D, f10);
-			tessellator.addVertex(f10, -100.0D, -f10);
-			tessellator.addVertex(shadowEdge, -100.0D, -f10);
-			tessellator.draw();
+			double timeOfDay = time + partialTicks;
+			double eclipseStart = dayLength / 2.0D * 0.37D;
+			double eclipseEnd = dayLength / 2.0D * 0.63D;
+			if (timeOfDay > eclipseStart && timeOfDay < eclipseEnd)
+			{
+				double eclipseProgress = (timeOfDay - eclipseStart) / (eclipseEnd - eclipseStart);
+				GL11.glRotatef(180F, 0.0F, 1.0F, 0.0F);
+				GL11.glColor4f(0.0F, 0.0F, 0.0F, 0.8F);
+				this.renderJupiterShadow(tessellator, eclipseProgress, f10);
+			}
 		}
 
 		//GL11.glDisable(GL11.GL_BLEND);
-		
+
+	}
+
+	private void renderJupiterShadow(Tessellator tessellator, double eclipseProgress, double radius)
+	{
+		double shadowStart;
+		if (eclipseProgress <= 0.5D)
+		{
+			shadowStart = radius * (1.0D - 4.0D * eclipseProgress);
+		}
+		else
+		{
+			shadowStart = radius * (-1.0D + 4.0D * (eclipseProgress - 0.5D));
+		}
+
+		double shadowEnd = radius;
+		if (shadowStart >= shadowEnd)
+		{
+			return;
+		}
+
+		int segments = Math.max(1, (int) Math.ceil(shadowEnd - shadowStart));
+		tessellator.startDrawingQuads();
+		for (int i = 0; i < segments; i++)
+		{
+			double x0 = shadowStart + (shadowEnd - shadowStart) * i / segments;
+			double x1 = shadowStart + (shadowEnd - shadowStart) * (i + 1) / segments;
+			double z0 = Math.sqrt(Math.max(0.0D, radius * radius - x0 * x0));
+			double z1 = Math.sqrt(Math.max(0.0D, radius * radius - x1 * x1));
+
+			tessellator.addVertex(x0, -99.9D, z0);
+			tessellator.addVertex(x1, -99.9D, z1);
+			tessellator.addVertex(x1, -99.9D, -z1);
+			tessellator.addVertex(x0, -99.9D, -z0);
+		}
+		tessellator.draw();
 	}
 
 	@Override
