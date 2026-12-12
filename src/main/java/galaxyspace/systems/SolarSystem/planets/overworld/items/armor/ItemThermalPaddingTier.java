@@ -17,7 +17,7 @@ import net.minecraft.util.IIcon;
 
 /**
  * Higher-tier thermal padding. Metadata 0-3 represents the wearable slots;
- * metadata 4 keeps older or externally-created generic padding stacks renderable.
+ * metadata 4+ keeps generic or legacy padding stacks renderable.
  */
 public class ItemThermalPaddingTier extends Item implements IItemThermal
 {
@@ -62,7 +62,7 @@ public class ItemThermalPaddingTier extends Item implements IItemThermal
     @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamage(int damage)
     {
-        if (damage == GENERIC_PADDING_METADATA && this.genericPaddingIcon != null)
+        if (damage >= GENERIC_PADDING_METADATA && this.genericPaddingIcon != null)
         {
             return this.genericPaddingIcon;
         }
