@@ -16,15 +16,17 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 
 /**
- * Higher-tier thermal padding. Metadata 0-3 always represents helmet, chest,
- * leggings and boots respectively, matching Galacticraft's thermal equipment slots.
+ * Higher-tier thermal padding. Metadata 0-3 represents the wearable slots;
+ * metadata 4 keeps older or externally-created generic padding stacks renderable.
  */
 public class ItemThermalPaddingTier extends Item implements IItemThermal
 {
     private static final String[] SLOT_NAMES = {"thermal_helm", "thermal_chestplate", "thermal_leggings", "thermal_boots"};
+    private static final int GENERIC_PADDING_METADATA = SLOT_NAMES.length;
 
     private final int tier;
     private final IIcon[] icons = new IIcon[SLOT_NAMES.length];
+    private IIcon genericPaddingIcon;
 
     public ItemThermalPaddingTier(int tier)
     {
@@ -51,12 +53,20 @@ public class ItemThermalPaddingTier extends Item implements IItemThermal
             this.icons[slot] = iconRegister.registerIcon(
                     GalaxySpace.ASSET_PREFIX + ":thermal_padding/" + SLOT_NAMES[slot] + "_t" + this.tier);
         }
+
+        this.genericPaddingIcon = iconRegister.registerIcon(
+                GalaxySpace.ASSET_PREFIX + ":thermal_padding/thermal_padding_t" + this.tier);
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamage(int damage)
     {
+        if (damage == GENERIC_PADDING_METADATA && this.genericPaddingIcon != null)
+        {
+            return this.genericPaddingIcon;
+        }
+
         if (damage >= 0 && damage < this.icons.length && this.icons[damage] != null)
         {
             return this.icons[damage];

@@ -411,6 +411,8 @@ item.thermal_helm_t4.name=Шлем термозащиты (уровень 4)
 item.thermal_chestplate_t4.name=Нагрудник термозащиты (уровень 4)
 item.thermal_leggings_t4.name=Поножи термозащиты (уровень 4)
 item.thermal_boots_t4.name=Ботинки термозащиты (уровень 4)
+item.thermal_padding_t3.name=Термозащитная подкладка (уровень 3)
+item.thermal_padding_t4.name=Термозащитная подкладка (уровень 4)
 item.animal_cage.name=Клетка для животных
 gui.animal_cage.desc=Позволяет переносить животных. Клетка ломается после трёх выпусков.
 gui.animal_cage_stored.desc=В клетке:
@@ -479,11 +481,17 @@ item.ancient_sword.name=Древний Меч
 |/////////////////////////////////////////|
 #||||||||||||||||||Fluids||||||||||||||||||
 |\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\|
+tile.EthaneMethane.name=Жидкая этано-метановая смесь
+tile.Helium3.name=Гелий-3
+tile.Hydrogen2.name=Тяжёлая вода
+tile.HeliumHydrogen.name=Гелиево-водородная смесь
+tile.SulfurAcid.name=Серная кислота
+
 fluid.helium3=Гелий-3
-fluid.hydrogen2=Тяжелая Вода
-fluid.heliumhydrogen=Обогащенный гелием Водород
-fluid.liquidethanemethane=Этано-Метановая смесь
-fluid.sulfuricacid=Серная Кислота
+fluid.hydrogen2=Тяжёлая вода
+fluid.heliumhydrogen=Обогащённый гелием водород
+fluid.liquidethanemethane=Этано-метановая смесь
+fluid.sulfuricacid=Серная кислота
 fluid.naturegas=Природный газ
 
 tile.GasGenerator.name=Газовый генератор

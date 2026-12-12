@@ -429,6 +429,8 @@ item.thermal_helm_t4.name=Thermal Padding Helmet (Tier 4)
 item.thermal_chestplate_t4.name=Thermal Padding Chestplate (Tier 4)
 item.thermal_leggings_t4.name=Thermal Padding Leggings (Tier 4)
 item.thermal_boots_t4.name=Thermal Padding Boots (Tier 4)
+item.thermal_padding_t3.name=Thermal Padding (Tier 3)
+item.thermal_padding_t4.name=Thermal Padding (Tier 4)
 item.animal_cage.name=Animal Cage
 gui.animal_cage.desc=Allows you to transport animals. It is destroyed after three releases.
 gui.animal_cage_stored.desc=Stored animal:
@@ -473,11 +475,17 @@ item.onyx.name=Onyx
 |/////////////////////////////////////////|
 #||||||||||||||||||Fluids||||||||||||||||||
 |\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\|
+tile.EthaneMethane.name=Liquid Ethane-Methane Mixture
+tile.Helium3.name=Helium-3
+tile.Hydrogen2.name=Heavy Water
+tile.HeliumHydrogen.name=Helium-Hydrogen Mixture
+tile.SulfurAcid.name=Sulfuric Acid
+
 fluid.helium3=Helium-3
 fluid.hydrogen2=Heavy Water
 fluid.heliumhydrogen=Helium-Hydrogen Fluid
 fluid.liquidethanemethane=Ethane-Methane Fluid
-fluid.sulfuricacid=Sulfur Acid
+fluid.sulfuricacid=Sulfuric Acid
 fluid.naturegas=Natural Gas
 
 tile.GasGenerator.name=Gas Generator
