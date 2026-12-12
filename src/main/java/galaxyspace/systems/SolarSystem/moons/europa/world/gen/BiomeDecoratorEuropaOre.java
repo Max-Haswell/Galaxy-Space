@@ -1,5 +1,6 @@
 package galaxyspace.systems.SolarSystem.moons.europa.world.gen;
 
+import galaxyspace.core.configs.GSConfigCore;
 import galaxyspace.core.registers.blocks.GSBlocks;
 import micdoodle8.mods.galacticraft.api.prefab.world.gen.BiomeDecoratorSpace;
 import micdoodle8.mods.galacticraft.core.world.gen.WorldGenMinableMeta;
@@ -34,9 +35,12 @@ public class BiomeDecoratorEuropaOre extends BiomeDecoratorSpace
 		this.generateOre(2, this.OreGenIce, 10, 60);
 		this.generateOre(16, this.OreGenBrownIce, 40, 75);
 		
-		this.generateOre(2, this.OreGenEmerald, 0, 30);
-		this.generateOre(4, this.OreGenSilicon, 0, 30);
-		this.generateOre(8, this.OreGenAluminum, 0, 30);
+		if (GSConfigCore.enableOresGeneration)
+		{
+			this.generateOre(2, this.OreGenEmerald, 0, 30);
+			this.generateOre(4, this.OreGenSilicon, 0, 30);
+			this.generateOre(8, this.OreGenAluminum, 0, 30);
+		}
 		/*
 		for (int i = 0; i < 1200; i++) {
 

@@ -1,5 +1,6 @@
 package galaxyspace.systems.ACentauriSystem.planets.proximaB.world;
 
+import galaxyspace.core.configs.GSConfigCore;
 import galaxyspace.core.world.gen.WorldGenPool;
 import galaxyspace.core.world.worldengine.WE_Biome;
 import galaxyspace.systems.ACentauriSystem.core.registers.blocks.ACBlocks;
@@ -42,12 +43,15 @@ public class BiomeDecoratorProximaB extends BiomeDecoratorSpace
 	protected void decorate()
 	{
 		
-		this.generateOre(15, coalOre, 20, 90);
-		this.generateOre(8, tinOre, 10, 80);
-		this.generateOre(10, copperOre, 20, 90);
-		this.generateOre(5, siliconOre, 0, 30);
-		this.generateOre(5, goldOre, 0, 30);
-		this.generateOre(2, emeraldOre, 0, 20);
+		if (GSConfigCore.enableOresGeneration)
+		{
+			this.generateOre(15, coalOre, 20, 90);
+			this.generateOre(8, tinOre, 10, 80);
+			this.generateOre(10, copperOre, 20, 90);
+			this.generateOre(5, siliconOre, 0, 30);
+			this.generateOre(5, goldOre, 0, 30);
+			this.generateOre(2, emeraldOre, 0, 20);
+		}
 		this.generateOre(100, subsurfaceGen, 30, 100);
 		
 		if(WE_Biome.getBiomeAt(((WorldProviderProximaB)getCurrentWorld().provider).chunk, chunkX, chunkZ) instanceof Proxima_B_Ice_Plains)

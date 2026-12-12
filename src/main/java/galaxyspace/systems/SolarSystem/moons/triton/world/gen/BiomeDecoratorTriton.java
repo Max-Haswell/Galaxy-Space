@@ -1,6 +1,7 @@
 package galaxyspace.systems.SolarSystem.moons.triton.world.gen;
 
 import galaxyspace.GalaxySpace;
+import galaxyspace.core.configs.GSConfigCore;
 import galaxyspace.core.registers.blocks.GSBlocks;
 import micdoodle8.mods.galacticraft.api.prefab.world.gen.BiomeDecoratorSpace;
 import micdoodle8.mods.galacticraft.core.world.gen.WorldGenMinableMeta;
@@ -21,7 +22,10 @@ public class BiomeDecoratorTriton extends BiomeDecoratorSpace
 	@Override
 	protected void decorate()
 	{
-		this.generateOre(6, OreGenUranium, 0, 40);
+		if (GSConfigCore.enableOresGeneration)
+		{
+			this.generateOre(6, OreGenUranium, 0, 40);
+		}
 		if(this.getCurrentWorld().rand.nextInt(100) == 0) {
 			
 			

@@ -1,6 +1,7 @@
 package galaxyspace.systems.BarnardsSystem.planets.barnardaC.world.gen;
 
 import galaxyspace.GalaxySpace;
+import galaxyspace.core.configs.GSConfigCore;
 import galaxyspace.core.world.gen.features.trees.WorldGenTree_Forest;
 import galaxyspace.core.world.gen.features.trees.WorldGenTree_Forest2;
 import galaxyspace.core.world.gen.features.trees.WorldGenTree_Small;
@@ -61,18 +62,21 @@ public class BiomeDecoratorBarnardaC extends BiomeDecoratorSpace{
 		this.generateOre(30, dirtGen, 5, 180);
 		this.generateOre(15, gravelGen, 5, 180);
 		
-		this.generateOre(15, ironGen, 5, 100);
-		this.generateOre(10, goldGen, 5, 45);
-		this.generateOre(20, redstoneGen, 5, 25);
-		this.generateOre(4, lapisGen, 5, 40);
-		this.generateOre(8, diamondGen, 5, 15);
-		this.generateOre(8, siliconGen, 5, 40);
-		this.generateOre(20, copperGen, 5, 120);
-		this.generateOre(15, tinGen, 5, 120);
-		this.generateOre(10, aluminumGen, 5, 50);
-		this.generateOre(8, quartzGen, 5, 15);
-		this.generateOre(8, cobaltumGen, 5, 40);
-		this.generateOre(8, nickelGen, 5, 15);
+		if (GSConfigCore.enableOresGeneration)
+		{
+			this.generateOre(15, ironGen, 5, 100);
+			this.generateOre(10, goldGen, 5, 45);
+			this.generateOre(20, redstoneGen, 5, 25);
+			this.generateOre(4, lapisGen, 5, 40);
+			this.generateOre(8, diamondGen, 5, 15);
+			this.generateOre(8, siliconGen, 5, 40);
+			this.generateOre(20, copperGen, 5, 120);
+			this.generateOre(15, tinGen, 5, 120);
+			this.generateOre(10, aluminumGen, 5, 50);
+			this.generateOre(8, quartzGen, 5, 15);
+			this.generateOre(8, cobaltumGen, 5, 40);
+			this.generateOre(8, nickelGen, 5, 15);
+		}
 				
 		for(int i = 0; i < 60; i++){
 			randPosX = this.chunkX + this.rand.nextInt(16) + 8;
@@ -401,7 +405,10 @@ public class BiomeDecoratorBarnardaC extends BiomeDecoratorSpace{
 			}
 		}
 		
-		this.generateOre(20, coalGen, 5, 180);		
+		if (GSConfigCore.enableOresGeneration)
+		{
+			this.generateOre(20, coalGen, 5, 180);
+		}
 	}
 
 	@Override

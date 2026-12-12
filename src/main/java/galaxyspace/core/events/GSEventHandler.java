@@ -546,6 +546,10 @@ public class GSEventHandler {
 	{
 		World world = event.world;
 		MovingObjectPosition pos = event.target;
+		if (pos == null || pos.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK)
+		{
+			return;
+		}
 		Block block = world.getBlock(pos.blockX, pos.blockY, pos.blockZ);
 		int meta = world.getBlockMetadata(pos.blockX, pos.blockY, pos.blockZ);
 
