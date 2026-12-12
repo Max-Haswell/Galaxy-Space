@@ -253,16 +253,54 @@ public class GalaxySpace
     	if(Loader.isModLoaded("MineTweaker3")) GSMinetweakerConfig.loadConfig();
     	
     	//GSBookComponent.load();
-    	for(String string : GSConfigCore.protect_armor)
+	for (String string : GSConfigCore.protect_armor)
 		{
-    		String[] itemInfo = string.split(":");
-			String prefix = itemInfo.length == 1 ? "minecraft" : itemInfo[0];
-			Item item = GameRegistry.findItem(prefix, itemInfo[1]);
-			
-			if(item == null) 
+			if (string == null || string.trim().length() == 0)
+			{
+				continue;
+			}
+
+			String[] itemInfo = string.trim().split(":", -1);
+			String prefix;
+			String itemName;
+			if (itemInfo.length == 1)
+			{
+				prefix = "minecraft";
+				itemName = itemInfo[0].trim();
+			}
+			else if (itemInfo.length == 2 || itemInfo.length == 3)
+			{
+				prefix = itemInfo[0].trim();
+				itemName = itemInfo[1].trim();
+			}
+			else
+			{
+				GalaxySpace.debug("Warning! Invalid protective armor entry: \"" + string + "\"");
+				continue;
+			}
+
+			if (prefix.length() == 0 || itemName.length() == 0)
+			{
+				GalaxySpace.debug("Warning! Invalid protective armor entry: \"" + string + "\"");
+				continue;
+			}
+			if (itemInfo.length == 3)
+			{
+				try
+				{
+					Integer.parseInt(itemInfo[2].trim());
+				}
+				catch (NumberFormatException e)
+				{
+					GalaxySpace.debug("Warning! Invalid protective armor metadata in entry: \"" + string + "\"");
+					continue;
+				}
+			}
+
+			Item item = GameRegistry.findItem(prefix, itemName);
+			if (item == null)
 			{
 				GalaxySpace.debug("Warning! Item: \"" + string + "\" not found!");
-				//break;
 			}
 		}
     	

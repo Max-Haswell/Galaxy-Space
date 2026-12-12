@@ -330,7 +330,7 @@ public class GSConfigCore
             			"IC2:itemArmorQuantumBoots"   				
             		
             		});
-            prop.comment = "List armor with protect radiation and pressure. Format: 'modid:item' ";
+            prop.comment = "List armor that protects against radiation and pressure. Format: 'modid:item' with optional ':metadata'; a bare item name defaults to minecraft.";
             prop.setLanguageKey("gc.configgui.tradeIDs").setRequiresMcRestart(true);
             protect_armor = prop.getStringList();
             propOrder.add(prop.getName());

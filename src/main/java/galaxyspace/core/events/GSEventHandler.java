@@ -1350,45 +1350,68 @@ public class GSEventHandler {
 	
 	public static boolean getProtectArmor(EntityPlayer player)
 	{
-			
-		boolean[] check = new boolean[4];
-		
-		for(String string : GSConfigCore.protect_armor)
+		boolean[] protectedSlots = new boolean[4];
+
+		for (String entry : GSConfigCore.protect_armor)
 		{
-			String[] meta = string.split(":");
-			if(meta.length > 2)
+			if (entry == null || entry.trim().length() == 0)
 			{
-				for(int i = 0; i < 4; i++)
+				continue;
+			}
+
+			String[] itemInfo = entry.trim().split(":", -1);
+			String modId;
+			String itemName;
+			Integer requiredMetadata = null;
+			if (itemInfo.length == 1)
+			{
+				modId = "minecraft";
+				itemName = itemInfo[0].trim();
+			}
+			else if (itemInfo.length == 2 || itemInfo.length == 3)
+			{
+				modId = itemInfo[0].trim();
+				itemName = itemInfo[1].trim();
+				if (itemInfo.length == 3)
 				{
-					String prefix = meta[0];
-					Item item = GameRegistry.findItem(prefix, meta[1]);
-					int metadata = Integer.parseInt(meta[2]);
-					
-					check[i] = item != null && player.inventory.armorInventory[i] != null && player.inventory.armorInventory[i].getItem() == item && player.inventory.armorInventory[i].getItemDamage() == metadata;			
-					
-					if(check[i]) 
-						break;
+					try
+					{
+						requiredMetadata = Integer.valueOf(itemInfo[2].trim());
+					}
+					catch (NumberFormatException e)
+					{
+						continue;
+					}
 				}
 			}
 			else
 			{
-				for(int i = 0; i < 4; i++)
+				continue;
+			}
+
+			if (modId.length() == 0 || itemName.length() == 0)
+			{
+				continue;
+			}
+
+			Item item = GameRegistry.findItem(modId, itemName);
+			if (item == null)
+			{
+				continue;
+			}
+
+			for (int slot = 0; slot < protectedSlots.length; slot++)
+			{
+				ItemStack armorStack = player.inventory.armorInventory[slot];
+				if (armorStack != null && armorStack.getItem() == item
+						&& (requiredMetadata == null || armorStack.getItemDamage() == requiredMetadata.intValue()))
 				{
-					//String[] itemInfo = string.split(":");
-					String prefix = meta.length == 1 ? "minecraft" : meta[0];
-					Item item = GameRegistry.findItem(prefix, meta[1]);
-					
-					check[i] = item != null && player.inventory.armorInventory[i] != null && player.inventory.armorInventory[i].getItem() == item;			
-					
-					if(check[i]) 
-						break;
+					protectedSlots[slot] = true;
 				}
 			}
-			if(check[0] && check[1] && check[2] && check[3]) 
-				break;
-		}		
+		}
 
-		return check[0] && check[1] && check[2] && check[3];
+		return protectedSlots[0] && protectedSlots[1] && protectedSlots[2] && protectedSlots[3];
 	}
-	
+
 }
