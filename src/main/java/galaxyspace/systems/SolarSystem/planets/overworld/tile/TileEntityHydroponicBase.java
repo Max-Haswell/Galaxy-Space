@@ -255,7 +255,7 @@ public class TileEntityHydroponicBase extends TileEntitySafeElectricBlockWithInv
 							int scale = processTicks > 0 ? (int) ((double) this.processTicks / (double) this.processTimeRequired * (int) data.getStages()) : (int) data.getStages();
 						
 							farm.setPlant(data.getBlock());
-							farm.setMetaPlant(data.getStages() - scale);
+							farm.setMetaPlant(scale);
 							farm.markDirty();
 						}
 						else
