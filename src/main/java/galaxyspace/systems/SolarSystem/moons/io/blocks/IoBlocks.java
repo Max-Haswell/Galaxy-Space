@@ -81,10 +81,14 @@ public class IoBlocks extends Block implements ITerraformableBlock, IDetectableR
     @Override
     public void updateTick(World world, int x, int y, int z, Random rand) {
     	
-    	if(world == null) 
-    		return;
-    	
-    	int meta = world.getBlockMetadata(x, y, z);
+		if (world == null)
+			return;
+
+		// Avoid block and neighbor lookups that would pull unloaded chunks into memory.
+		if (!world.checkChunksExist(x - 16, y - 16, z - 16, x + 16, y + 16, z + 16))
+			return;
+
+		int meta = world.getBlockMetadata(x, y, z);
     	
 	    if(world.getBlock(x, y, z) == this)
 	    {
@@ -98,7 +102,7 @@ public class IoBlocks extends Block implements ITerraformableBlock, IDetectableR
 	    	}
 			else if(meta == 8 && world.getBlock(x, y - 1, z).getMaterial() == Material.lava)
 			{
-				if(!world.isBlockNormalCubeDefault(x, y + 1, z, true) && world.rand.nextInt(4) == 0) {		    		
+				if (!world.isBlockNormalCubeDefault(x, y + 1, z, false) && world.rand.nextInt(2) == 0) {
 		    		GalaxySpace.proxy.spawnParticle("waterbubbles", new Vector3(x + rand.nextDouble(), y + 1.0D + rand.nextDouble(), z + rand.nextDouble()), new Vector3(0.0D + ((rand.nextFloat() / 10) * (rand.nextBoolean() ? -1 : 1)), 0.01D, 0.0D + ((rand.nextFloat() / 10) * (rand.nextBoolean() ? -1 : 1))), new Object [] { 200 + rand.nextInt(40), 4, false, new Vector3(0.1F, 0.1F, 0.1F), 1.0D} );
 		    		GalaxySpace.proxy.spawnParticle("waterbubbles", new Vector3(x + rand.nextDouble(), y + 1.0D + rand.nextDouble(), z + rand.nextDouble()), new Vector3(0.0D + ((rand.nextFloat() / 10) * (rand.nextBoolean() ? -1 : 1)), 0.01D, 0.0D + ((rand.nextFloat() / 10) * (rand.nextBoolean() ? -1 : 1))), new Object [] { 200 + rand.nextInt(40), 4, false, new Vector3(0.1F, 0.1F, 0.1F), 1.0D} );
 		    		GalaxySpace.proxy.spawnParticle("waterbubbles", new Vector3(x + rand.nextDouble(), y + 1.0D + rand.nextDouble(), z + rand.nextDouble()), new Vector3(0.0D + ((rand.nextFloat() / 10) * (rand.nextBoolean() ? -1 : 1)), 0.01D, 0.0D + ((rand.nextFloat() / 10) * (rand.nextBoolean() ? -1 : 1))), new Object [] { 200 + rand.nextInt(40), 6, false, new Vector3(0.1F, 0.1F, 0.1F), 1.0D} );
@@ -111,7 +115,8 @@ public class IoBlocks extends Block implements ITerraformableBlock, IDetectableR
 				} 	 	
 			}
 		    	
-		    world.scheduleBlockUpdate(x, y, z, this, this.tickRate(world) + rand.nextInt(10));
+		    if (meta == 7 || meta == 8)
+				world.scheduleBlockUpdate(x, y, z, this, this.tickRate(world) + world.rand.nextInt(10) + 10);
 	    }   
     }
     
