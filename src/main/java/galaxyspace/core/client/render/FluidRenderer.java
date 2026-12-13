@@ -97,34 +97,34 @@ public class FluidRenderer {
 			liquidBlock.texture = getFluidTexture(fluidStack, flowing);
 		}
 
-		cache.put(fluid, diplayLists);
+		// Compiling these lists touches global fixed-function state; restore the caller's state afterward.
+		GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_CURRENT_BIT);
+		try {
+			GL11.glDisable(GL11.GL_LIGHTING);
+			GL11.glDisable(GL11.GL_BLEND);
+			GL11.glDisable(GL11.GL_CULL_FACE);
 
-		GL11.glDisable(GL11.GL_LIGHTING);
-		GL11.glDisable(GL11.GL_BLEND);
-		GL11.glDisable(GL11.GL_CULL_FACE);
+			for (int s = 0; s < DISPLAY_STAGES; ++s) {
+				diplayLists[s] = GLAllocation.generateDisplayLists(1);
+				GL11.glNewList(diplayLists[s], 4864 /*GL_COMPILE*/);
 
-		for (int s = 0; s < DISPLAY_STAGES; ++s) {
-			diplayLists[s] = GLAllocation.generateDisplayLists(1);
-			GL11.glNewList(diplayLists[s], 4864 /*GL_COMPILE*/);
+				liquidBlock.minX = 0.01f;
+				liquidBlock.minY = 0;
+				liquidBlock.minZ = 0.01f;
 
-			liquidBlock.minX = 0.01f;
-			liquidBlock.minY = 0;
-			liquidBlock.minZ = 0.01f;
+				liquidBlock.maxX = 0.99f;
+				liquidBlock.maxY = Math.max(s, 1) / (float) DISPLAY_STAGES;
+				liquidBlock.maxZ = 0.99f;
 
-			liquidBlock.maxX = 0.99f;
-			liquidBlock.maxY = Math.max(s, 1) / (float) DISPLAY_STAGES;
-			liquidBlock.maxZ = 0.99f;
+				GSRenderEntityBlock.INSTANCE.renderBlock(liquidBlock);
 
-			GSRenderEntityBlock.INSTANCE.renderBlock(liquidBlock);
-
-			GL11.glEndList();
+				GL11.glEndList();
+			}
+		} finally {
+			GL11.glPopAttrib();
 		}
 
-		GL11.glColor4f(1, 1, 1, 1);
-		GL11.glEnable(GL11.GL_CULL_FACE);
-		GL11.glEnable(GL11.GL_BLEND);
-		GL11.glEnable(GL11.GL_LIGHTING);
-
+		cache.put(fluid, diplayLists);
 		return diplayLists;
 	}
 	

@@ -104,7 +104,6 @@ public class GuiAdvFuelLoader extends GuiContainerGC
         final int var6 = (this.height - this.ySize) / 2;
         this.drawTexturedModalRect(var5, var6 + 5, 0, 0, this.xSize, 181);
 
-        final int fuelLevel = this.fuelLoader.getScaledFuelLevel(38);
         FluidStack fluid = this.fuelLoader.fuelTank.getFluid();        
         if(fluid != null)
         {
@@ -114,10 +113,6 @@ public class GuiAdvFuelLoader extends GuiContainerGC
         }
         this.mc.getTextureManager().bindTexture(GuiAdvFuelLoader.fuelLoaderTexture);
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-        if (fuelLevel > 0)
-        {
-            this.drawTexturedModalRect(var5 + 7, var6 + 17 + 54 - fuelLevel, 176, 38 - fuelLevel, 16, fuelLevel);
-        }
 
         List<String> electricityDesc = new ArrayList<String>();
         electricityDesc.add(GCCoreUtil.translate("gui.energyStorage.desc.0"));

@@ -183,7 +183,14 @@ public class GSUtils {
 		//int x = this.width / 2 - 8;
 	    //int y = this.height / 2 - 62;
 	        
-		if (fluid == null || fluid.getFluid() == null) {
+		if (fluid == null || fluid.getFluid() == null || fluid.amount <= 0 || width <= 0 || height <= 0 || maxCapacity <= 0) {
+			return;
+		}
+
+		// Use wide arithmetic and clamp malformed/over-capacity stacks to the visible gauge.
+		long scaledLevel = (long) fluid.amount * height / maxCapacity;
+		int level = (int) Math.min((long) height, scaledLevel);
+		if (level <= 0) {
 			return;
 		}
 		
@@ -203,7 +210,6 @@ public class GSUtils {
 	    int fullY = height / 16;
 	    int lastX = width - fullX * 16;
 	    int lastY = height - fullY * 16;
-		int level = fluid.amount * height / maxCapacity;
 
 		int fullLvl = (height - level) / 16;
 		int lastLvl = (height - level) - fullLvl * 16;

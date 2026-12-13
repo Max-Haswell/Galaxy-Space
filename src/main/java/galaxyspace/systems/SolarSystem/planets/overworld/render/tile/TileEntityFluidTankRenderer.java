@@ -32,12 +32,18 @@ extends TileEntitySpecialRenderer {
 
     public void renderTileEntityAt(TileEntity tileEntity, double x, double y, double z, float tick) {
         GL11.glPushMatrix();
-        GL11.glDisable((int)2884);
-        GL11.glTranslated((double)(x + 0.5), (double)(tileEntity.getBlockMetadata() == 1 ? y + 1.0 : y), (double)(z + 0.5));
-        GL11.glRotatef((float)(tileEntity.getBlockMetadata() == 1 ? 180.0f : 0.0f), (float)1.0f, (float)0.0f, (float)0.0f);
-        this.bindTexture(texture);
-        model.renderAll();
-        GL11.glPopMatrix();
+        // The model needs two-sided faces, but culling must be restored for later tile renderers.
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT);
+        try {
+            GL11.glDisable(GL11.GL_CULL_FACE);
+            GL11.glTranslated((double)(x + 0.5), (double)(tileEntity.getBlockMetadata() == 1 ? y + 1.0 : y), (double)(z + 0.5));
+            GL11.glRotatef((float)(tileEntity.getBlockMetadata() == 1 ? 180.0f : 0.0f), (float)1.0f, (float)0.0f, (float)0.0f);
+            this.bindTexture(texture);
+            model.renderAll();
+        } finally {
+            GL11.glPopAttrib();
+            GL11.glPopMatrix();
+        }
         this.renderAModelAt((TileEntityFluidTank)tileEntity, x, y, z, tick);
     }
 
@@ -53,7 +59,7 @@ extends TileEntitySpecialRenderer {
         }
         for (int i = 0; i < 2; ++i) {
             GL11.glPushMatrix();
-            GL11.glPushAttrib((int)8192);
+            GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_CURRENT_BIT);
             GL11.glEnable((int)2884);
             GL11.glDisable((int)2896);
             GL11.glEnable((int)3042);
