@@ -199,43 +199,74 @@ public class TileEntityLiquidExtractor extends TileEntitySafeElectricBlockWithIn
      */
     public void smeltItem()
     {
-        if (this.canProcess())
-        {	    	
-        	Block block = this.worldObj.getBlock(this.xCoord + x, this.yCoord - 1, this.zCoord + z);
-        	int meta = this.worldObj.getBlockMetadata(this.xCoord + x, this.yCoord - 1, this.zCoord + z);
-        	      	
-        	if(meta == 0) {       		
-	        	
-	        	if(block == Blocks.water || block == Blocks.ice)
-	        	{ 
-	        		this.waterTank.fill(new FluidStack(this.containingItems[2] != null && this.containingItems[2] == new ItemStack(GSItems.BasicItems, 1, 3) ? GSFluids.Hydrogen2 : FluidRegistry.WATER, block == Blocks.ice ? 20 : this.containingItems[2] != null ? 100 : 1000), true);
-	        		if(block != Blocks.ice && this.waterTank.getFluid().isFluidEqual(new FluidStack(FluidRegistry.lookupFluidForBlock(block), 0))) this.worldObj.setBlockToAir(this.xCoord + x, this.yCoord - 1, this.zCoord + z);
-	        	}
-	        	
-	        	if(block == Blocks.lava)
-	        	{ 
-	        		this.waterTank.fill(new FluidStack(FluidRegistry.LAVA, 1000), true);
-	        		this.worldObj.setBlockToAir(this.xCoord + x, this.yCoord - 1, this.zCoord + z);
-	        	}
-	        	
-	
-			    if(block instanceof IFluidBlock)
-			    {       
-			    	IFluidBlock fluid = (IFluidBlock)block;
-			
-			    	this.waterTank.fill(new FluidStack(fluid.getFluid(), 1000), true);
-			    	this.worldObj.setBlockToAir(this.xCoord + x, this.yCoord - 1, this.zCoord + z);	    	
-			    } 
-        	}
-        	
-        	if(x < 2) x++;
-        	else {
-        		x = -2;
-        		z++;
-        	}
-        	
-        	if(z > 2) z = -2;   
+        if (!this.canProcess())
+        {
+            return;
+        }
 
+        int blockX = this.xCoord + this.x;
+        int blockY = this.yCoord - 1;
+        int blockZ = this.zCoord + this.z;
+        Block block = this.worldObj.getBlock(blockX, blockY, blockZ);
+        int meta = this.worldObj.getBlockMetadata(blockX, blockY, blockZ);
+
+        if (meta == 0)
+        {
+            ItemStack electrolysisModule = this.containingItems[2];
+            boolean useElectrolysisModule = electrolysisModule != null
+                    && electrolysisModule.getItem() == GSItems.BasicItems
+                    && electrolysisModule.getItemDamage() == 3;
+            FluidStack fluidToExtract = null;
+            boolean consumeBlock = false;
+
+            if (block == Blocks.water || block == Blocks.ice || block == Blocks.packed_ice)
+            {
+                Fluid outputFluid = useElectrolysisModule ? GSFluids.Hydrogen2 : FluidRegistry.WATER;
+                int amount = block == Blocks.ice ? 20
+                        : block == Blocks.packed_ice ? 30
+                        : useElectrolysisModule ? 100 : 1000;
+                fluidToExtract = new FluidStack(outputFluid, amount);
+                consumeBlock = block == Blocks.water;
+            }
+            else if (block == Blocks.lava)
+            {
+                fluidToExtract = new FluidStack(FluidRegistry.LAVA, 1000);
+                consumeBlock = true;
+            }
+            else if (block instanceof IFluidBlock)
+            {
+                Fluid fluid = ((IFluidBlock) block).getFluid();
+                if (fluid != null)
+                {
+                    fluidToExtract = new FluidStack(fluid, 1000);
+                    consumeBlock = true;
+                }
+            }
+
+            if (fluidToExtract != null
+                    && (!consumeBlock || this.waterTank.fill(fluidToExtract, false) == fluidToExtract.amount))
+            {
+                int filled = this.waterTank.fill(fluidToExtract, true);
+                if (consumeBlock && filled == fluidToExtract.amount)
+                {
+                    this.worldObj.setBlockToAir(blockX, blockY, blockZ);
+                }
+            }
+        }
+
+        if (this.x < 2)
+        {
+            this.x++;
+        }
+        else
+        {
+            this.x = -2;
+            this.z++;
+        }
+
+        if (this.z > 2)
+        {
+            this.z = -2;
         }
     }
 

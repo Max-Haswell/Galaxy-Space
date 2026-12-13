@@ -94,7 +94,14 @@ public class Barnarda_C1_Blocks extends Block {
 
     @Override
     public int quantityDropped(int meta, int fortune, Random random) {
-        return 1;
+        if (fortune > 0 && Item.getItemFromBlock(this) != this.getItemDropped(meta, random, fortune)) {
+            int bonus = random.nextInt(fortune + 2) - 1;
+            if (bonus < 0) {
+                bonus = 0;
+            }
+            return this.quantityDropped(random) * (bonus + 1);
+        }
+        return this.quantityDropped(random);
     }
 
     @Override

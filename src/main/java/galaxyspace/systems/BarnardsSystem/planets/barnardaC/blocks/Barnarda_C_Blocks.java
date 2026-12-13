@@ -38,6 +38,11 @@ public class Barnarda_C_Blocks extends Block{
         this.setBlockName("BarnardaCBlocks");
         this.setStepSound(soundTypeStone);
         this.setBlockTextureName("dirt");
+        this.setHarvestLevel("shovel", 0, 0);
+        this.setHarvestLevel("pickaxe", 0, 1);
+        this.setHarvestLevel("pickaxe", 0, 2);
+        this.setHarvestLevel("pickaxe", 0, 3);
+        this.setHarvestLevel("axe", 0, 4);
     }
 
 	@Override
@@ -90,6 +95,24 @@ public class Barnarda_C_Blocks extends Block{
     {
         return 1;
     }
+
+    @Override
+    public float getBlockHardness(World world, int x, int y, int z)
+    {
+        switch (world.getBlockMetadata(x, y, z))
+        {
+            case 0:
+                return 0.5F;
+            case 1:
+            case 2:
+            case 3:
+                return 1.0F;
+            case 4:
+                return 1.5F;
+            default:
+                return this.blockHardness;
+        }
+    }
     
     @Override
 	public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase entity, ItemStack is) {
@@ -106,8 +129,13 @@ public class Barnarda_C_Blocks extends Block{
 	}
     
     @Override
-   	public boolean canSustainPlant(IBlockAccess world, int x, int y, int z, ForgeDirection side, IPlantable plant)
-   	{
-   		return false;
-   	}
+    public boolean canSustainPlant(IBlockAccess world, int x, int y, int z, ForgeDirection side, IPlantable plant)
+    {
+        if (world.getBlockMetadata(x, y, z) != 0)
+        {
+            return false;
+        }
+
+        return super.canSustainPlant(world, x, y, z, side, plant);
+    }
 }

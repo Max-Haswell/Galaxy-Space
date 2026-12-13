@@ -32,6 +32,7 @@ import net.minecraftforge.oredict.OreDictionary;
 
 public class CraftingRecipesOverworld {
 
+	private static String plateCopper = GSConfigCore.enablePlateOreDict ? "plateCopper" : "compressedCopper";
 	private static String plateIron = GSConfigCore.enablePlateOreDict ? "plateIron" : "compressedIron";
 	private static String plateSteel = GSConfigCore.enablePlateOreDict ? "plateSteel" : "compressedSteel";
 	private static String plateBronze = GSConfigCore.enablePlateOreDict ? "plateBronze" : "compressedBronze";
@@ -84,7 +85,7 @@ public class CraftingRecipesOverworld {
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.DecoMetalsBlock, 4, 0), new Object[] { "   ", " X ", " Y ", 'X', "plateCobalt", 'Y', Blocks.stone});
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.DecoMetalsBlock, 4, 1), new Object[] { "   ", " X ", " Y ", 'X', "plateMagnesium", 'Y', Blocks.stone});
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.DecoMetalsBlock, 4, 2), new Object[] { "   ", " X ", " Y ", 'X', "plateNickel", 'Y', Blocks.stone});
-		RecipeUtil.addRecipe(new ItemStack(GSBlocks.DecoMetalsBlock, 4, 3), new Object[] { "   ", " X ", " Y ", 'X', "plateCopper", 'Y', Blocks.stone});
+		RecipeUtil.addRecipe(new ItemStack(GSBlocks.DecoMetalsBlock, 4, 3), new Object[] { "   ", " X ", " Y ", 'X', plateCopper, 'Y', Blocks.stone});
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.DecoMetalsBlock, 4, 4), new Object[] { "YY ", "YYX", "   ", 'X', plateAluminum, 'Y', Blocks.stone});
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.DecoMetalsBlock, 4, 5), new Object[] { "YY ", "YY ", " X ", 'X', plateAluminum, 'Y', Blocks.stone});
 	   
@@ -103,7 +104,7 @@ public class CraftingRecipesOverworld {
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.GasBurner, 1, 0), new Object[] { "XYX", "ZCZ", "VBV", 'X', new ItemStack(GSBlocks.FluidTank, 1, 0), 'Y', new ItemStack(GCItems.oxygenVent, 1, 0), 'Z', new ItemStack(Items.flint_and_steel, 1, 0), 'C', new ItemStack(GSBlocks.MachineFrames, 1, 0), 'V', new ItemStack(GCBlocks.aluminumWire, 1, 1), 'B', new ItemStack(GCItems.basicItem, 1, 14)});
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.EnergyPad, 1, 0), new Object[] { "XYX", "ZCZ", "VBV", 'X', new ItemStack(GSBlocks.FutureGlass, 1, 0), 'Y', new ItemStack(GCItems.oxygenConcentrator, 1, 0), 'Z', new ItemStack(GCBlocks.aluminumWire, 1, 1), 'C', new ItemStack(GCItems.basicItem, 1, 14), 'V', new ItemStack(Items.redstone, 1, 0), 'B', new ItemStack(GSBlocks.MachineFrames, 1, 0)});
 		RecipeUtil.addRecipe(new ItemStack(GSItems.GasExtractor, 1, GSItems.GasExtractor.getMaxDamage()), new Object[] { "XY ", "YZC", " CV", 'X', new ItemStack(GCBlocks.oxygenPipe, 1, 0), 'Y', new ItemStack(Items.dye, 1, 6), 'Z', new ItemStack(GCItems.oxygenVent, 1, 0), 'C', plateSteel, 'V', new ItemStack(GCItems.basicItem, 1, 14)});
-		RecipeUtil.addRecipe(new ItemStack(GSBlocks.AssemblyMachine, 1, 0), new Object[] { "VWV", "XYX", "ZWC", 'V', new ItemStack(GCItems.basicItem, 1, 9), 'W', new ItemStack(GCBlocks.aluminumWire, 1, 0), 'X', new ItemStack(GCItems.basicItem, 1, 13), 'Y', new ItemStack(Blocks.crafting_table, 1, 0), 'Z', new ItemStack(GCBlocks.machineBase, 1, 12), 'C', new ItemStack(GCBlocks.machineBase2, 1, 4)});
+		RecipeUtil.addRecipe(new ItemStack(GSBlocks.AssemblyMachine, 1, 0), new Object[] { "VWV", "XYX", "ZWC", 'V', plateSteel, 'W', new ItemStack(GCBlocks.aluminumWire, 1, 0), 'X', new ItemStack(GCItems.basicItem, 1, 13), 'Y', new ItemStack(Blocks.crafting_table, 1, 0), 'Z', new ItemStack(GCBlocks.machineBase, 1, 12), 'C', new ItemStack(GCBlocks.machineBase2, 1, 4)});
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.ConverterSurface, 1, 0), new Object[] { "XVX", "XCX", "WZW", 'X', "ingotDesh", 'V', new ItemStack(AsteroidsItems.basicItem, 1, 8), 'C', new ItemStack(MarsBlocks.machine, 1, 0), 'W', plateSteel, 'Z', new ItemStack(MarsItems.marsItemBasic, 1, 6)});
 		
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.RocketAssembly, 1, 0), new Object[] { "VWV", "XYZ", "BNB", 'V', new ItemStack(GCItems.basicItem, 1, 14), 'W', new ItemStack(GCBlocks.nasaWorkbench, 1, 0), 'X', new ItemStack(GCBlocks.machineBase2, 1, 0), 'Y', new ItemStack(GSBlocks.MachineFrames, 1, 0), 'Z', new ItemStack(GCBlocks.machineBase2, 1, 4), 'B', new ItemStack(GCBlocks.aluminumWire, 1, 1), 'N', GSBlocks.AssemblyMachine});
@@ -214,9 +215,9 @@ public class CraftingRecipesOverworld {
 		   RecipeUtil.addRecipe(new ItemStack(GSItems.RocketModules, 1, 1), new Object[] { "ZXZ", "YVY", "ZYZ", 'Z', new ItemStack(Items.string, 1, 0), 'X', new ItemStack(GCItems.parachute, 1, var3), 'Y', GCItems.canvas, 'V', new ItemStack(GSItems.RocketModules, 1, 0)});
        }
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.RocketModules, 1, 2), new Object[] { "ZXZ", "YWY", "ZZZ", 'Z', plateSteel, 'X', new ItemStack(Blocks.chest, 1, 0), 'Y', new ItemStack(GCItems.flagPole, 1, 0), 'W', new ItemStack(GSItems.RocketModules, 1, 1)});
-	   RecipeUtil.addRecipe(new ItemStack(GSItems.OxygenTankTier4, 1, GSItems.OxygenTankTier4.getMaxDamage()), new Object[] { "XYX", "ZCZ", "ZZZ", 'X', new ItemStack(Blocks.wool, 1, 11), 'Y', GCBlocks.oxygenPipe, 'C', new ItemStack(GCItems.oxTankHeavy, 1, GCItems.oxTankHeavy.getMaxDamage()), 'Z', new ItemStack(AsteroidsItems.basicItem , 1, 6) });
-	   RecipeUtil.addRecipe(new ItemStack(GSItems.OxygenTankTier5, 1, GSItems.OxygenTankTier5.getMaxDamage()), new Object[] { "XYX", "ZCZ", "ZZZ", 'X', new ItemStack(GCItems.oxygenConcentrator, 1, 0), 'Y', GCBlocks.oxygenPipe, 'C', new ItemStack(GSItems.OxygenTankTier4, 1, GSItems.OxygenTankTier4.getMaxDamage()), 'Z', new ItemStack(AsteroidsItems.basicItem , 1, 6) });
-	   RecipeUtil.addRecipe(new ItemStack(GSItems.OxygenTankTier6, 1, GSItems.OxygenTankTier6.getMaxDamage()), new Object[] { "XYA", "ZCZ", "ZZZ", 'X', new ItemStack(GCItems.oxygenVent, 1, 0), 'Y', GCBlocks.oxygenPipe, 'C', new ItemStack(GSItems.OxygenTankTier5, 1, GSItems.OxygenTankTier5.getMaxDamage()), 'Z', new ItemStack(AsteroidsItems.basicItem , 1, 6), 'A', GCItems.oxygenConcentrator });
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.OxygenTankTier4, 1, GSItems.OxygenTankTier4.getMaxDamage()), new Object[] { "XYX", "ZCZ", "ZZZ", 'X', new ItemStack(Blocks.wool, 1, 11), 'Y', GCBlocks.oxygenPipe, 'C', new ItemStack(GCItems.oxTankHeavy, 1, OreDictionary.WILDCARD_VALUE), 'Z', new ItemStack(AsteroidsItems.basicItem , 1, 6) });
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.OxygenTankTier5, 1, GSItems.OxygenTankTier5.getMaxDamage()), new Object[] { "XYX", "ZCZ", "ZZZ", 'X', new ItemStack(GCItems.oxygenConcentrator, 1, 0), 'Y', GCBlocks.oxygenPipe, 'C', new ItemStack(GSItems.OxygenTankTier4, 1, OreDictionary.WILDCARD_VALUE), 'Z', new ItemStack(AsteroidsItems.basicItem , 1, 6) });
+	   RecipeUtil.addRecipe(new ItemStack(GSItems.OxygenTankTier6, 1, GSItems.OxygenTankTier6.getMaxDamage()), new Object[] { "XYA", "ZCZ", "ZZZ", 'X', new ItemStack(GCItems.oxygenVent, 1, 0), 'Y', GCBlocks.oxygenPipe, 'C', new ItemStack(GSItems.OxygenTankTier5, 1, OreDictionary.WILDCARD_VALUE), 'Z', new ItemStack(AsteroidsItems.basicItem , 1, 6), 'A', GCItems.oxygenConcentrator });
 	   
 	   RecipeUtil.addRecipe(new ItemStack(GSItems.OxygenCanister, 1, GSItems.OxygenCanister.getMaxDamage()), new Object[] { "ZAZ", "ZBZ", "ZCZ", 'Z', plateTin, 'A', new ItemStack(GCItems.oxygenConcentrator, 1, 0), 'B', new ItemStack(GCItems.canister , 1, 0), 'C', new ItemStack(Blocks.wool, 1, 5) });
 	   
@@ -266,7 +267,7 @@ public class CraftingRecipesOverworld {
 
    private static void addAssembly() {
 	   
-	   AssemberRecipes.instance.addShapelessRecipe(new ItemStack(GSItems.CompressedPlates, 1, 4), "plateBronze", "plateCoal", "plateAluminum");
+	   AssemberRecipes.instance.addShapelessRecipe(new ItemStack(GSItems.CompressedPlates, 1, 4), plateBronze, "plateCoal", plateAluminum);
 	   AssemberRecipes.instance.addShapelessRecipe(new ItemStack(GSItems.BasicItems, 1, 0), plateSteel, plateSteel, plateSteel, plateSteel, Blocks.glass_pane, plateSteel, plateSteel, plateSteel, plateSteel);
 	   AssemberRecipes.instance.addShapelessRecipe(new ItemStack(GSItems.RocketModules, 1, 3), new ItemStack(GSItems.CompressedPlates, 1, 4), new ItemStack(GSItems.BasicItems, 1, 0), new ItemStack(GSItems.CompressedPlates, 1, 4));
 	   AssemberRecipes.instance.addShapelessRecipe(new ItemStack(GSItems.RocketModules, 1, 4), new ItemStack(GSItems.CompressedPlates, 1, 2), new ItemStack(GSItems.RocketModules, 1, 3), new ItemStack(GSItems.CompressedPlates, 1, 2), new ItemStack(GCItems.basicItem, 1, 13), new ItemStack(GCItems.oxygenFan), new ItemStack(GCItems.basicItem, 1, 13), new ItemStack(GCItems.basicItem, 1, 8), new ItemStack(GCItems.basicItem, 1, 6), new ItemStack(GCItems.basicItem, 1, 8));

@@ -3,6 +3,7 @@ package galaxyspace.systems.BarnardsSystem.planets.barnardaC.world.gen.we;
 import galaxyspace.core.world.worldengine.WE_Biome;
 import galaxyspace.core.world.worldengine.standardcustomgen.WE_BiomeLayer;
 import galaxyspace.systems.BarnardsSystem.core.registers.blocks.BRBlocks;
+import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.init.Blocks;
 
 public class Barnarda_C_DeepOcean extends WE_Biome {
@@ -24,6 +25,8 @@ public class Barnarda_C_DeepOcean extends WE_Biome {
 		//-//
 		decorateChunkGen_List.clear();		
 		createChunkGen_InXZ_List.clear();
+
+		this.spawnableWaterCreatureList.add(new SpawnListEntry(EntitySquid.class, 10, 1, 4));
 		
 		WE_BiomeLayer standardBiomeLayers = new WE_BiomeLayer();
 		standardBiomeLayers.add(BRBlocks.BarnardaCBlocks, (byte)0, BRBlocks.BarnardaCBlocks, (byte)1, -256, 0,   -4, -1,  true);
