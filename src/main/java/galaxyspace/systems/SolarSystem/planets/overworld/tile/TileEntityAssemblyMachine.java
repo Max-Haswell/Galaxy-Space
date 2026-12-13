@@ -192,6 +192,10 @@ public class TileEntityAssemblyMachine extends TileBaseElectricBlock implements 
    @Override
    public ItemStack getStackInSlot(int par1)
    {
+       if (par1 < 0 || par1 >= this.getSizeInventory())
+       {
+           return null;
+       }
       if (par1 >= this.containingItems.length)
       {
          return this.testCraftMatrix.getStackInSlot(par1 - this.containingItems.length);
@@ -203,6 +207,10 @@ public class TileEntityAssemblyMachine extends TileBaseElectricBlock implements 
    @Override
    public ItemStack decrStackSize(int par1, int par2)
    {
+       if (par1 < 0 || par1 >= this.getSizeInventory() || par2 <= 0)
+       {
+           return null;
+       }
       if (par1 >= this.containingItems.length)
       {
          ItemStack result = this.testCraftMatrix.decrStackSize(par1 - this.containingItems.length, par2);
@@ -244,6 +252,10 @@ public class TileEntityAssemblyMachine extends TileBaseElectricBlock implements 
    @Override
    public ItemStack getStackInSlotOnClosing(int par1)
    {
+       if (par1 < 0 || par1 >= this.getSizeInventory())
+       {
+           return null;
+       }
       if (par1 >= this.containingItems.length)
       {
          return this.testCraftMatrix.getStackInSlotOnClosing(par1 - this.containingItems.length);
@@ -264,6 +276,10 @@ public class TileEntityAssemblyMachine extends TileBaseElectricBlock implements 
    @Override
    public void setInventorySlotContents(int par1, ItemStack par2ItemStack)
    {
+       if (par1 < 0 || par1 >= this.getSizeInventory())
+       {
+           return;
+       }
       if (par1 >= this.containingItems.length)
       {
          this.testCraftMatrix.setInventorySlotContents(par1 - this.containingItems.length, par2ItemStack);
@@ -305,6 +321,10 @@ public class TileEntityAssemblyMachine extends TileBaseElectricBlock implements 
 
    @Override
    public boolean isItemValidForSlot(int slotID, ItemStack itemStack) {
+       if (slotID < 0 || slotID >= this.getSizeInventory() || itemStack == null)
+       {
+           return false;
+       }
       if (slotID == 0) {
          return itemStack != null && ItemElectricBase.isElectricItem(itemStack.getItem());
       } else if (slotID >= 2) {
@@ -370,12 +390,20 @@ public class TileEntityAssemblyMachine extends TileBaseElectricBlock implements 
    @Override
    public boolean canInsertItem(int slotID, ItemStack par2ItemStack, int par3)
    {
+       if (slotID < 0 || slotID >= this.getSizeInventory() || par2ItemStack == null)
+       {
+           return false;
+       }
       return this.isItemValidForSlot(slotID, par2ItemStack);
    }
 
    @Override
    public boolean canExtractItem(int slotID, ItemStack par2ItemStack, int par3)
    {
+       if (slotID < 0 || slotID >= this.getSizeInventory() || par2ItemStack == null)
+       {
+           return false;
+       }
       return slotID == 1;
    }
 

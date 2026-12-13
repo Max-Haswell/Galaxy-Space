@@ -31,10 +31,18 @@ implements IInventory {
     }
 
     public ItemStack getStackInSlot(int p_70301_1_) {
+        if (p_70301_1_ < 0 || p_70301_1_ >= this.getSizeInventory())
+        {
+            return null;
+        }
         return this.theInventory[p_70301_1_];
     }
 
     public ItemStack decrStackSize(int slot, int stackSize) {
+        if (slot < 0 || slot >= this.getSizeInventory() || stackSize <= 0)
+        {
+            return null;
+        }
         if (this.theInventory[slot] != null) {
             if (slot == 2) {
                 ItemStack itemstack = this.theInventory[slot];
@@ -62,6 +70,10 @@ implements IInventory {
     }
 
     public ItemStack getStackInSlotOnClosing(int slot) {
+        if (slot < 0 || slot >= this.getSizeInventory())
+        {
+            return null;
+        }
         if (this.theInventory[slot] != null) {
             ItemStack itemstack = this.theInventory[slot];
             this.theInventory[slot] = null;
@@ -71,6 +83,10 @@ implements IInventory {
     }
 
     public void setInventorySlotContents(int par1, ItemStack par2ItemStack) {
+        if (par1 < 0 || par1 >= this.getSizeInventory())
+        {
+            return;
+        }
         this.theInventory[par1] = par2ItemStack;
         if (par2ItemStack != null && par2ItemStack.stackSize > this.getInventoryStackLimit()) {
             par2ItemStack.stackSize = this.getInventoryStackLimit();
@@ -111,6 +127,10 @@ implements IInventory {
     }
 
     public boolean isItemValidForSlot(int p_94041_1_, ItemStack p_94041_2_) {
+        if (p_94041_1_ < 0 || p_94041_1_ >= this.getSizeInventory() || p_94041_2_ == null)
+        {
+            return false;
+        }
         return true;
     }
 

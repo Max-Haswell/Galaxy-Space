@@ -100,7 +100,7 @@ public class TileEntityAdvLandingPad extends TileEntityMulti implements IMultiBl
          for(int z = -2; z < 3; ++z) {
             if (this.worldObj.isRemote && this.worldObj.rand.nextDouble() < 0.1D) {
 
-               FMLClientHandler.instance().getClient().effectRenderer.addBlockDestroyEffects(thisBlock.x + x, thisBlock.y, thisBlock.z + z, GSBlocks.AdvLandingPad, Block.getIdFromBlock(GSBlocks.AdvLandingPad) >> 12 & 255);
+               FMLClientHandler.instance().getClient().effectRenderer.addBlockDestroyEffects(thisBlock.x + x, thisBlock.y, thisBlock.z + z, GSBlocks.AdvLandingPad, this.worldObj.getBlockMetadata(thisBlock.x, thisBlock.y, thisBlock.z));
             }
 
             this.worldObj.func_147480_a(thisBlock.x + x, thisBlock.y, thisBlock.z + z, false);

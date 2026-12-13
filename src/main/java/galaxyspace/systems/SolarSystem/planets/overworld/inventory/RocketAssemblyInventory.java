@@ -48,6 +48,10 @@ public class RocketAssemblyInventory implements IInventory
     @Override
     public ItemStack getStackInSlot(int par1)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory())
+        {
+            return null;
+        }
         return par1 >= this.getSizeInventory() ? null : this.stackList[par1];
     }
 
@@ -98,6 +102,10 @@ public class RocketAssemblyInventory implements IInventory
     @Override
     public ItemStack getStackInSlotOnClosing(int par1)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory())
+        {
+            return null;
+        }
         if (this.stackList[par1] != null)
         {
             ItemStack itemstack = this.stackList[par1];
@@ -117,6 +125,10 @@ public class RocketAssemblyInventory implements IInventory
     @Override
     public ItemStack decrStackSize(int par1, int par2)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory() || par2 <= 0)
+        {
+            return null;
+        }
         if (this.stackList[par1] != null)
         {
             ItemStack itemstack;
@@ -163,6 +175,10 @@ public class RocketAssemblyInventory implements IInventory
     @Override
     public void setInventorySlotContents(int par1, ItemStack par2ItemStack)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory())
+        {
+            return;
+        }
         this.stackList[par1] = par2ItemStack;
 
         if (this.eventHandler != null)
@@ -225,6 +241,10 @@ public class RocketAssemblyInventory implements IInventory
     @Override
     public boolean isItemValidForSlot(int par1, ItemStack par2ItemStack)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory() || par2ItemStack == null)
+        {
+            return false;
+        }
         return true;
     }
 }

@@ -7,6 +7,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import galaxyspace.api.dimension.IAdvancedSpace;
 import galaxyspace.core.configs.GSConfigEnergy;
+import galaxyspace.core.registers.blocks.GSBlocks;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockSolarWindPanel;
 import micdoodle8.mods.galacticraft.api.tile.IDisableableMachine;
 import micdoodle8.mods.galacticraft.api.transmission.NetworkType;
@@ -262,11 +263,10 @@ public class TileEntitySolarWind extends TileBaseUniversalElectricalSource imple
     {
         int buildHeight = this.worldObj.getHeight() - 1;
         
-    	if (placedPosition.y + 1 > buildHeight) return;
+        if (placedPosition.y + 2 > buildHeight) return;
     	final BlockVec3 vecStrut = new BlockVec3(placedPosition.x, placedPosition.y + 1, placedPosition.z);
         ((BlockMulti) GCBlocks.fakeBlock).makeFakeBlock(this.worldObj, vecStrut, placedPosition, 0);
 
-        if (placedPosition.y + 2 > buildHeight) return;
         for (int x = -1; x < 2; x++)
         {
             for (int z = -1; z < 2; z++)
@@ -291,7 +291,7 @@ public class TileEntitySolarWind extends TileBaseUniversalElectricalSource imple
                 {
                     if (this.worldObj.isRemote && this.worldObj.rand.nextDouble() < 0.1D)
                     {
-                        FMLClientHandler.instance().getClient().effectRenderer.addBlockDestroyEffects(thisBlock.x + (y == 2 ? x : 0), thisBlock.y + y, thisBlock.z + (y == 2 ? z : 0), GCBlocks.solarPanel, Block.getIdFromBlock(GCBlocks.solarPanel) >> 12 & 255);
+                        FMLClientHandler.instance().getClient().effectRenderer.addBlockDestroyEffects(thisBlock.x + (y == 2 ? x : 0), thisBlock.y + y, thisBlock.z + (y == 2 ? z : 0), GSBlocks.SolarWindPanel, this.worldObj.getBlockMetadata(thisBlock.x, thisBlock.y, thisBlock.z));
                     }
 
                     this.worldObj.setBlockToAir(thisBlock.x + (y == 2 ? x : 0), thisBlock.y + y, thisBlock.z + (y == 2 ? z : 0));
@@ -433,12 +433,20 @@ public class TileEntitySolarWind extends TileBaseUniversalElectricalSource imple
     @Override
     public ItemStack getStackInSlot(int par1)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory())
+        {
+            return null;
+        }
         return this.containingItems[par1];
     }
 
     @Override
     public ItemStack decrStackSize(int par1, int par2)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory() || par2 <= 0)
+        {
+            return null;
+        }
         if (this.containingItems[par1] != null)
         {
             ItemStack var3;
@@ -470,6 +478,10 @@ public class TileEntitySolarWind extends TileBaseUniversalElectricalSource imple
     @Override
     public ItemStack getStackInSlotOnClosing(int par1)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory())
+        {
+            return null;
+        }
         if (this.containingItems[par1] != null)
         {
             final ItemStack var2 = this.containingItems[par1];
@@ -485,6 +497,10 @@ public class TileEntitySolarWind extends TileBaseUniversalElectricalSource imple
     @Override
     public void setInventorySlotContents(int par1, ItemStack par2ItemStack)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory())
+        {
+            return;
+        }
         this.containingItems[par1] = par2ItemStack;
 
         if (par2ItemStack != null && par2ItemStack.stackSize > this.getInventoryStackLimit())
@@ -524,18 +540,30 @@ public class TileEntitySolarWind extends TileBaseUniversalElectricalSource imple
     @Override
     public boolean canInsertItem(int slotID, ItemStack itemstack, int side)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemstack == null)
+        {
+            return false;
+        }
         return this.isItemValidForSlot(slotID, itemstack);
     }
 
     @Override
     public boolean canExtractItem(int slotID, ItemStack itemstack, int side)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemstack == null)
+        {
+            return false;
+        }
         return slotID == 0;
     }
 
     @Override
     public boolean isItemValidForSlot(int slotID, ItemStack itemstack)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemstack == null)
+        {
+            return false;
+        }
         return slotID == 0 && ItemElectricBase.isElectricItem(itemstack.getItem());
     }
 

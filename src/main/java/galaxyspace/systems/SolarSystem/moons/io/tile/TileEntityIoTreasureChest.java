@@ -88,6 +88,10 @@ public class TileEntityIoTreasureChest extends TileEntityAdvanced implements IIn
     @Override
     public ItemStack getStackInSlot(int par1)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory())
+        {
+            return null;
+        }
         return this.chestContents[par1];
     }
 
@@ -98,6 +102,10 @@ public class TileEntityIoTreasureChest extends TileEntityAdvanced implements IIn
     @Override
     public ItemStack decrStackSize(int par1, int par2)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory() || par2 <= 0)
+        {
+            return null;
+        }
         if (this.chestContents[par1] != null)
         {
             ItemStack itemstack;
@@ -136,6 +144,10 @@ public class TileEntityIoTreasureChest extends TileEntityAdvanced implements IIn
     @Override
     public ItemStack getStackInSlotOnClosing(int par1)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory())
+        {
+            return null;
+        }
         if (this.chestContents[par1] != null)
         {
             final ItemStack itemstack = this.chestContents[par1];
@@ -155,6 +167,10 @@ public class TileEntityIoTreasureChest extends TileEntityAdvanced implements IIn
     @Override
     public void setInventorySlotContents(int par1, ItemStack par2ItemStack)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory())
+        {
+            return;
+        }
         this.chestContents[par1] = par2ItemStack;
 
         if (par2ItemStack != null && par2ItemStack.stackSize > this.getInventoryStackLimit())
@@ -521,6 +537,10 @@ public class TileEntityIoTreasureChest extends TileEntityAdvanced implements IIn
     @Override
     public boolean isItemValidForSlot(int par1, ItemStack par2ItemStack)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory() || par2ItemStack == null)
+        {
+            return false;
+        }
         return true;
     }
 

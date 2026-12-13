@@ -287,12 +287,20 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
     @Override
     public ItemStack getStackInSlot(int par1)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory())
+        {
+            return null;
+        }
         return this.containingItems[par1];
     }
 
     @Override
     public ItemStack decrStackSize(int par1, int par2)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory() || par2 <= 0)
+        {
+            return null;
+        }
         if (this.containingItems[par1] != null)
         {
             ItemStack var3;
@@ -324,6 +332,10 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
     @Override
     public ItemStack getStackInSlotOnClosing(int par1)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory())
+        {
+            return null;
+        }
         if (this.containingItems[par1] != null)
         {
             ItemStack var2 = this.containingItems[par1];
@@ -339,6 +351,10 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
     @Override
     public void setInventorySlotContents(int par1, ItemStack par2ItemStack)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory())
+        {
+            return;
+        }
         this.containingItems[par1] = par2ItemStack;
 
         if (par2ItemStack != null && par2ItemStack.stackSize > this.getInventoryStackLimit())
@@ -375,6 +391,10 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
     @Override
     public boolean isItemValidForSlot(int slotID, ItemStack itemstack)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemstack == null)
+        {
+            return false;
+        }
         return itemstack.getItem() == GCItems.bucketFuel || itemstack.getItem() == GCItems.fuelCanister || itemstack.getItem() == Items.lava_bucket;
     }
 
@@ -387,12 +407,20 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
     @Override
     public boolean canInsertItem(int slotID, ItemStack itemstack, int j)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemstack == null)
+        {
+            return false;
+        }
         return this.isItemValidForSlot(slotID, itemstack);
     }
 
     @Override
     public boolean canExtractItem(int slotID, ItemStack itemstack, int j)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemstack == null)
+        {
+            return false;
+        }
         return slotID == 0;
     }
 

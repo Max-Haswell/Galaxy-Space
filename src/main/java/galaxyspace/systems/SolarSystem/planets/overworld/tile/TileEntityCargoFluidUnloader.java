@@ -158,12 +158,20 @@ public class TileEntityCargoFluidUnloader extends TileBaseElectricBlockWithInven
     @Override
     public boolean canInsertItem(int slotID, ItemStack itemstack, int side)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemstack == null)
+        {
+            return false;
+        }
         return false;
     }
 
     @Override
     public boolean canExtractItem(int slotID, ItemStack itemstack, int side)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemstack == null)
+        {
+            return false;
+        }
         if (side != this.getBlockMetadata() - 2)
         {
             if (slotID == 0)
@@ -182,6 +190,10 @@ public class TileEntityCargoFluidUnloader extends TileBaseElectricBlockWithInven
     @Override
     public boolean isItemValidForSlot(int slotID, ItemStack itemstack)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemstack == null)
+        {
+            return false;
+        }
         if (slotID == 0)
         {
             return ItemElectricBase.isElectricItem(itemstack.getItem());

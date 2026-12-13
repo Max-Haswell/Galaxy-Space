@@ -150,6 +150,10 @@ public class TileEntityGasBurner extends TileBaseElectricBlockWithInventory impl
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack)
     {
+        if (slot < 0 || slot >= this.getSizeInventory() || stack == null)
+        {
+            return false;
+        }
         return slot == 0 && stack != null && stack.stackSize == 1
                 && ItemElectricBase.isElectricItem(stack.getItem());
     }
@@ -163,12 +167,20 @@ public class TileEntityGasBurner extends TileBaseElectricBlockWithInventory impl
     @Override
     public boolean canInsertItem(int slot, ItemStack stack, int side)
     {
+        if (slot < 0 || slot >= this.getSizeInventory() || stack == null)
+        {
+            return false;
+        }
         return this.isItemValidForSlot(slot, stack);
     }
 
     @Override
     public boolean canExtractItem(int slot, ItemStack stack, int side)
     {
+        if (slot < 0 || slot >= this.getSizeInventory() || stack == null)
+        {
+            return false;
+        }
         return slot == 0 && stack != null && ItemElectricBase.isElectricItemEmpty(stack);
     }
 

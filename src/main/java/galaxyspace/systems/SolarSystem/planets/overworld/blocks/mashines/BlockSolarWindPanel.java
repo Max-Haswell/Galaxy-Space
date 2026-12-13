@@ -107,17 +107,23 @@ public class BlockSolarWindPanel extends BlockTileGC implements IBlockShiftDesc,
     @Override
     public boolean canPlaceBlockOnSide(World world, int x1, int y1, int z1, int side)
     {
+        if (y1 < 0 || y1 + 2 >= world.getHeight())
+        {
+            return false;
+        }
+
         for (int y = 1; y <= 2; y++)
         {
             for (int x = -1; x <= 1; x++)
             {
                 for (int z = -1; z <= 1; z++)
                 {
-                	if(y1 >= 250) return false;
-                	
-                    Block block = world.getBlock(x1 + (y == 2 ? x : 0), y1 + y, z1 + (y == 2 ? z : 0));
+                    int checkX = x1 + (y == 2 ? x : 0);
+                    int checkY = y1 + y;
+                    int checkZ = z1 + (y == 2 ? z : 0);
+                    Block block = world.getBlock(checkX, checkY, checkZ);
 
-                    if (block.getMaterial() != Material.air && !block.isReplaceable(world, x1 + x, y1 + y, z1 + z))
+                    if (block.getMaterial() != Material.air && !block.isReplaceable(world, checkX, checkY, checkZ))
                     {
                         return false;
                     }

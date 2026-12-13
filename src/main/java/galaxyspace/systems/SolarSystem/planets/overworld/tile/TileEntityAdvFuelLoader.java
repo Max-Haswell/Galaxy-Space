@@ -193,6 +193,10 @@ public class TileEntityAdvFuelLoader extends TileBaseElectricBlockWithInventory 
    @Override
    public boolean canInsertItem(int slotID, ItemStack itemstack, int side)
    {
+       if (slotID < 0 || slotID >= this.getSizeInventory() || itemstack == null)
+       {
+           return false;
+       }
       return this.isItemValidForSlot(slotID, itemstack);
    }
 
@@ -200,6 +204,10 @@ public class TileEntityAdvFuelLoader extends TileBaseElectricBlockWithInventory 
    @Override
    public boolean canExtractItem(int slotID, ItemStack itemstack, int side)
    {
+       if (slotID < 0 || slotID >= this.getSizeInventory() || itemstack == null)
+       {
+           return false;
+       }
       if (slotID == 1 && itemstack != null)
       {
          return FluidUtil.isEmptyContainer(itemstack);
@@ -214,6 +222,10 @@ public class TileEntityAdvFuelLoader extends TileBaseElectricBlockWithInventory 
    @Override
    public boolean isItemValidForSlot(int slotID, ItemStack itemstack)
    {
+       if (slotID < 0 || slotID >= this.getSizeInventory() || itemstack == null)
+       {
+           return false;
+       }
       return (slotID == 1 && itemstack != null && itemstack.getItem() == GCItems.fuelCanister) || (slotID == 0 ? ItemElectricBase.isElectricItem(itemstack.getItem()) : false);
    }
 

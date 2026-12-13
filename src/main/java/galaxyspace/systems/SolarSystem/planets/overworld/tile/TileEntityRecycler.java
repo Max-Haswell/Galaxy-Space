@@ -445,11 +445,10 @@ public class TileEntityRecycler extends TileBaseElectricBlockWithInventory imple
     @Override
     public boolean isItemValidForSlot(int slotID, ItemStack itemStack)
     {
-        if (itemStack == null)
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemStack == null)
         {
             return false;
         }
-
         switch (slotID)
         {
         case SLOT_BATTERY:
@@ -481,6 +480,10 @@ public class TileEntityRecycler extends TileBaseElectricBlockWithInventory imple
     @Override
     public boolean canInsertItem(int slotID, ItemStack itemStack, int side)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemStack == null)
+        {
+            return false;
+        }
         if (slotID == SLOT_FLUID_CONTAINER)
         {
             return itemStack != null && itemStack.stackSize == 1 && this.isItemValidForSlot(slotID, itemStack);
@@ -496,6 +499,10 @@ public class TileEntityRecycler extends TileBaseElectricBlockWithInventory imple
     @Override
     public boolean canExtractItem(int slotID, ItemStack itemStack, int side)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemStack == null)
+        {
+            return false;
+        }
         return slotID == SLOT_OUTPUT || slotID == SLOT_OUTPUT_2;
     }
 

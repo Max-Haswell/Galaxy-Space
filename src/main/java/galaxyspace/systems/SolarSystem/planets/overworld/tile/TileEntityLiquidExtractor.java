@@ -309,6 +309,10 @@ public class TileEntityLiquidExtractor extends TileBaseElectricBlockWithInventor
     @Override
     public boolean isItemValidForSlot(int slotID, ItemStack itemStack)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemStack == null)
+        {
+            return false;
+        }
     	switch (slotID)
         {
         case 0:
@@ -329,12 +333,20 @@ public class TileEntityLiquidExtractor extends TileBaseElectricBlockWithInventor
     @Override
     public boolean canInsertItem(int slotID, ItemStack par2ItemStack, int par3)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || par2ItemStack == null)
+        {
+            return false;
+        }
         return this.isItemValidForSlot(slotID, par2ItemStack);
     }
 
     @Override
     public boolean canExtractItem(int slotID, ItemStack par2ItemStack, int par3)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || par2ItemStack == null)
+        {
+            return false;
+        }
         return slotID == 1;
     }
 

@@ -250,14 +250,16 @@ public class GSEventHandler {
 			if(GCPlayer.spaceshipTier >= 5 && event.action == Action.RIGHT_CLICK_BLOCK)
 			{
 				TileEntity tile = event.world.getTileEntity(event.x, event.y, event.z);
-				if(tile != null && tile instanceof TileEntityParaChest)
+				if (tile instanceof TileEntityParaChest)
 				{
-					TileEntityParaChest chest = (TileEntityParaChest)tile;
-					if(chest.fuelTank.getFluid().getFluid() == GalacticraftCore.fluidFuel) {
-						chest.fuelTank.setFluid(new FluidStack(GSFluids.HeliumHydrogen, chest.fuelTank.getFluidAmount()));
+					TileEntityParaChest chest = (TileEntityParaChest) tile;
+					FluidStack storedFuel = chest.fuelTank == null ? null : chest.fuelTank.getFluid();
+					// A parachest can be opened before its fuel tank has ever been filled.
+					if (storedFuel != null && storedFuel.amount > 0 && storedFuel.getFluid() == GalacticraftCore.fluidFuel)
+					{
+						chest.fuelTank.setFluid(new FluidStack(GSFluids.HeliumHydrogen, storedFuel.amount));
 						GCPlayer.spaceshipTier = 0;
 					}
-					
 				}
 			}
 		}

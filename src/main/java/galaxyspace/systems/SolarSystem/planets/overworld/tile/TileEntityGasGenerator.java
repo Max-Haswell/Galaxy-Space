@@ -315,12 +315,20 @@ public class TileEntityGasGenerator extends TileBaseUniversalElectricalSource im
     @Override
     public ItemStack getStackInSlot(int slot)
     {
+        if (slot < 0 || slot >= this.getSizeInventory())
+        {
+            return null;
+        }
         return this.containingItems[slot];
     }
 
     @Override
     public ItemStack decrStackSize(int slot, int amount)
     {
+        if (slot < 0 || slot >= this.getSizeInventory() || amount <= 0)
+        {
+            return null;
+        }
         if (this.containingItems[slot] == null)
         {
             return null;
@@ -348,6 +356,10 @@ public class TileEntityGasGenerator extends TileBaseUniversalElectricalSource im
     @Override
     public ItemStack getStackInSlotOnClosing(int slot)
     {
+        if (slot < 0 || slot >= this.getSizeInventory())
+        {
+            return null;
+        }
         ItemStack stack = this.containingItems[slot];
         this.containingItems[slot] = null;
         if (stack != null)
@@ -360,6 +372,10 @@ public class TileEntityGasGenerator extends TileBaseUniversalElectricalSource im
     @Override
     public void setInventorySlotContents(int slot, ItemStack stack)
     {
+        if (slot < 0 || slot >= this.getSizeInventory())
+        {
+            return;
+        }
         this.containingItems[slot] = stack;
         if (stack != null && stack.stackSize > this.getInventoryStackLimit())
         {
@@ -414,12 +430,20 @@ public class TileEntityGasGenerator extends TileBaseUniversalElectricalSource im
     @Override
     public boolean canInsertItem(int slot, ItemStack stack, int side)
     {
+        if (slot < 0 || slot >= this.getSizeInventory() || stack == null)
+        {
+            return false;
+        }
         return this.isItemValidForSlot(slot, stack);
     }
 
     @Override
     public boolean canExtractItem(int slot, ItemStack stack, int side)
     {
+        if (slot < 0 || slot >= this.getSizeInventory() || stack == null)
+        {
+            return false;
+        }
         return slot == 0;
     }
 

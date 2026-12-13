@@ -360,7 +360,10 @@ public class TileEntityConverterSurface extends TileBaseElectricBlockWithInvento
     @Override
     public boolean isItemValidForSlot(int slotID, ItemStack itemStack)
     {
-        if (itemStack == null) return false;
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemStack == null)
+        {
+            return false;
+        }
         if(slotID == 0) return ItemElectricBase.isElectricItem(itemStack.getItem());
         if(slotID == 1) return itemStack.getItem() == new ItemStack(Items.water_bucket).getItem();
         if(slotID == 2) return itemStack.getItem() == new ItemStack(Items.dye, 1, 15).getItem();
@@ -385,12 +388,20 @@ public class TileEntityConverterSurface extends TileBaseElectricBlockWithInvento
     @Override
     public boolean canInsertItem(int slotID, ItemStack par2ItemStack, int par3)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || par2ItemStack == null)
+        {
+            return false;
+        }
         return this.isItemValidForSlot(slotID, par2ItemStack);
     }
 
     @Override
     public boolean canExtractItem(int slotID, ItemStack par2ItemStack, int par3)
     {
+        if (slotID < 0 || slotID >= this.getSizeInventory() || par2ItemStack == null)
+        {
+            return false;
+        }
         return slotID == 5;
     }
 

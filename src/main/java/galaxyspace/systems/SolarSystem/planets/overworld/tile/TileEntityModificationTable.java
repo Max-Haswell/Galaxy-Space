@@ -99,12 +99,20 @@ public class TileEntityModificationTable extends TileEntityAdvanced implements I
 
 	@Override
 	public ItemStack getStackInSlot(int slot) {
+		if (slot < 0 || slot >= this.getSizeInventory())
+		{
+		    return null;
+		}
 		return this.containingItems[slot];
 	}
 
 
 	@Override
 	public ItemStack decrStackSize(int slot, int count)  {
+		if (slot < 0 || slot >= this.getSizeInventory() || count <= 0)
+		{
+		    return null;
+		}
         if (this.containingItems[slot] != null)
         {
             ItemStack var3;
@@ -136,6 +144,10 @@ public class TileEntityModificationTable extends TileEntityAdvanced implements I
 
 	@Override
 	public ItemStack getStackInSlotOnClosing(int slot) {
+		if (slot < 0 || slot >= this.getSizeInventory())
+		{
+		    return null;
+		}
 		if (this.containingItems[slot] != null) 
 		{
 			ItemStack var2 = this.containingItems[slot];
@@ -150,6 +162,10 @@ public class TileEntityModificationTable extends TileEntityAdvanced implements I
 
 	@Override
 	public void setInventorySlotContents(int slot, ItemStack stack) {
+		if (slot < 0 || slot >= this.getSizeInventory())
+		{
+		    return;
+		}
 		this.containingItems[slot] = stack;
 
 		if (stack != null && stack.stackSize > this.getInventoryStackLimit()) {
@@ -185,6 +201,10 @@ public class TileEntityModificationTable extends TileEntityAdvanced implements I
 
 	@Override
 	public boolean isItemValidForSlot(int slot, ItemStack stack) {
+		if (slot < 0 || slot >= this.getSizeInventory() || stack == null)
+		{
+		    return false;
+		}
 		return true;
 	}
 
