@@ -216,6 +216,20 @@ public class Barnarda_C_Dandelions extends BlockBush implements ITerraformableBl
 
 
 	@Override
+	public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
+		if (world.isRemote || world.getBlock(x, y, z) != this) {
+			return;
+		}
+
+		int metadata = world.getBlockMetadata(x, y, z);
+		ForgeDirection supportDirection = metadata == 1 ? ForgeDirection.DOWN : ForgeDirection.UP;
+		if (!isValidPosition(world, x, y, z, supportDirection, metadata)) {
+			this.dropBlockAsItem(world, x, y, z, metadata, 0);
+			world.setBlockToAir(x, y, z);
+		}
+	}
+
+	@Override
 	public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
 		int meta = world.getBlockMetadata(x, y, z);
 		if(meta == 1) {

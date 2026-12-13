@@ -130,12 +130,6 @@ public class GSConfigDimensions
             dimensionIDKuiperBelt = prop.getInt();
             propOrder.add(prop.getName());
             
-            prop = config.get(Constants.CONFIG_CATEGORY_DIMENSIONS, "dimensionIDKuiperBelt", -10010);
-            prop.comment = "Dimension ID for Kuiper Belt";
-            prop.setLanguageKey("gc.configgui.dimensionIDKuiperBelt").setRequiresMcRestart(true);
-            dimensionIDKuiperBelt = prop.getInt();
-            propOrder.add(prop.getName());
-            
             prop = config.get(Constants.CONFIG_CATEGORY_DIMENSIONS, "dimensionIDMakemake", -1011);
             prop.comment = "Dimension ID for Makemake";
             prop.setLanguageKey("gc.configgui.dimensionIDMakemake").setRequiresMcRestart(true);
