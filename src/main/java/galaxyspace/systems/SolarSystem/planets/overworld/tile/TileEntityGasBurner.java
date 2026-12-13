@@ -220,7 +220,8 @@ public class TileEntityGasBurner extends TileBaseElectricBlockWithInventory impl
     @Override
     public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
     {
-        if (resource == null || resource.getFluid() == null || !this.canFill(from, resource.getFluid()))
+        if (resource == null || resource.amount <= 0 || resource.getFluid() == null
+                || !this.canFill(from, resource.getFluid()))
         {
             return 0;
         }
@@ -243,6 +244,7 @@ public class TileEntityGasBurner extends TileBaseElectricBlockWithInventory impl
     public boolean canFill(ForgeDirection from, Fluid fluid)
     {
         return from == this.getFluidInputDirection() && fluid != null && fluid.isGaseous()
+                && this.gasTank.getFluidAmount() < this.gasTank.getCapacity()
                 && (this.gasTank.getFluid() == null || this.gasTank.getFluid().getFluid() == fluid);
     }
 

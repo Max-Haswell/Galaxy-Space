@@ -466,17 +466,17 @@ public class TileEntityPortableNuclearReactor extends TileBaseUniversalElectrica
     @Override
     public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
     {
-        int used = 0;
-
-        //if (from.equals(ForgeDirection.getOrientation((this.getBlockMetadata() & 3) + 2)))
-        if (from.equals(ForgeDirection.UP))
+        if (from != ForgeDirection.UP || resource == null || resource.amount <= 0 || resource.getFluid() == null)
         {
-            final String liquidName = FluidRegistry.getFluidName(resource);
-
-            if (liquidName != null && (liquidName.startsWith("water") || liquidName.startsWith("nitrogen")) && this.waterTank.getFluidAmount() < this.waterTank.getCapacity()) used = this.waterTank.fill(resource, doFill);
+            return 0;
         }
 
-        return used;
+        String liquidName = FluidRegistry.getFluidName(resource);
+        if (liquidName == null || !(liquidName.startsWith("water") || liquidName.startsWith("nitrogen")))
+        {
+            return 0;
+        }
+        return this.waterTank.fill(resource, doFill);
     }
 
 	@Override
@@ -494,13 +494,20 @@ public class TileEntityPortableNuclearReactor extends TileBaseUniversalElectrica
 	@Override
     public boolean canFill(ForgeDirection from, Fluid fluid)
     {
-		/*if(this.fuelTank.getFluid() == null || this.fuelTank.getFluidAmount() < this.fuelTank.getCapacity())
-			return true;
-		*/
-		if(this.waterTank.getFluid() == null || this.waterTank.getFluidAmount() < this.waterTank.getCapacity())
-			return true;
-		
-        return false;
+        if (from != ForgeDirection.UP || fluid == null
+                || this.waterTank.getFluidAmount() >= this.waterTank.getCapacity())
+        {
+            return false;
+        }
+
+        String liquidName = FluidRegistry.getFluidName(fluid);
+        if (liquidName == null || !(liquidName.startsWith("water") || liquidName.startsWith("nitrogen")))
+        {
+            return false;
+        }
+
+        FluidStack stored = this.waterTank.getFluid();
+        return stored == null || stored.getFluid() == fluid;
     }
 
 	@Override

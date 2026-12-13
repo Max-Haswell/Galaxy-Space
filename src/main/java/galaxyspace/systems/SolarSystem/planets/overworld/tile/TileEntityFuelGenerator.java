@@ -448,18 +448,19 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
     @Override
     public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
     {
-        int used = 0;
-
-        if (from.equals(ForgeDirection.getOrientation(this.getBlockMetadata() + 2).getOpposite()))
+        if (from == null || resource == null || resource.amount <= 0 || resource.getFluid() == null
+                || from != ForgeDirection.getOrientation(this.getBlockMetadata() + 2).getOpposite())
         {
-            final String liquidName = FluidRegistry.getFluidName(resource);
-
-            if (liquidName != null && liquidName.startsWith("fuel")) used = this.fuelTank.fill(resource, doFill);
-            if (liquidName != null && liquidName.startsWith("biofuel")) used = this.fuelTank.fill(resource, doFill);
-            if (liquidName != null && liquidName.startsWith("lava")) used = this.fuelTank.fill(resource, doFill);
+            return 0;
         }
 
-        return used;
+        String liquidName = FluidRegistry.getFluidName(resource);
+        if (liquidName == null || !(liquidName.startsWith("fuel")
+                || liquidName.startsWith("biofuel") || liquidName.startsWith("lava")))
+        {
+            return 0;
+        }
+        return this.fuelTank.fill(resource, doFill);
     }
 
 	@Override
@@ -474,10 +475,25 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
 		return null;
 	}
 
-	@Override
+    @Override
     public boolean canFill(ForgeDirection from, Fluid fluid)
     {
-        return this.fuelTank.getFluid() == null || this.fuelTank.getFluidAmount() < this.fuelTank.getCapacity();
+        if (from == null || fluid == null
+                || from != ForgeDirection.getOrientation(this.getBlockMetadata() + 2).getOpposite()
+                || this.fuelTank.getFluidAmount() >= this.fuelTank.getCapacity())
+        {
+            return false;
+        }
+
+        String liquidName = FluidRegistry.getFluidName(fluid);
+        if (liquidName == null || !(liquidName.startsWith("fuel")
+                || liquidName.startsWith("biofuel") || liquidName.startsWith("lava")))
+        {
+            return false;
+        }
+
+        FluidStack stored = this.fuelTank.getFluid();
+        return stored == null || stored.getFluid() == fluid;
     }
 
 	@Override

@@ -508,16 +508,12 @@ public class TileEntityRecycler extends TileBaseElectricBlockWithInventory imple
     @Override
     public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
     {
-    	int used = 0;
-
-    	//if (from.equals(ForgeDirection.getOrientation(this.getBlockMetadata() + 2).getOpposite()))
-    	if (from.equals(ForgeDirection.UP))
-    	{
-            final String liquidName = FluidRegistry.getFluidName(resource);
-
-            if (liquidName != null) used = this.waterTank1.fill(resource, doFill);
+        if (from != ForgeDirection.UP || resource == null || resource.amount <= 0 || resource.getFluid() == null
+                || FluidRegistry.getFluidName(resource) == null)
+        {
+            return 0;
         }
-        return used;
+        return this.waterTank1.fill(resource, doFill);
     }
 
     @Override
@@ -555,12 +551,13 @@ public class TileEntityRecycler extends TileBaseElectricBlockWithInventory imple
     @Override
     public boolean canDrain(ForgeDirection from, Fluid fluid)
     {
-    	int metaside = this.getBlockMetadata() + 2;
-        int side = from.ordinal();
-        if (side == (metaside ^ 1))
-            return this.waterTank.getFluid() != null && this.waterTank.getFluidAmount() > 0;
-            
-        return false;
+        if (from == null || from.ordinal() != ((this.getBlockMetadata() + 2) ^ 1))
+        {
+            return false;
+        }
+
+        FluidStack stored = this.waterTank.getFluid();
+        return stored != null && stored.amount > 0 && (fluid == null || stored.getFluid() == fluid);
     }
 
 	@Override

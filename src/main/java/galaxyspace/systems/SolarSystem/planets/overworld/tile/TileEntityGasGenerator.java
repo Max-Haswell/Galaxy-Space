@@ -478,8 +478,8 @@ public class TileEntityGasGenerator extends TileBaseUniversalElectricalSource im
     @Override
     public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
     {
-        if (from != this.getFluidInputDirection() || resource == null || resource.getFluid() == null
-                || !resource.getFluid().isGaseous() || !isFuel(resource.getFluid()))
+        if (from != this.getFluidInputDirection() || resource == null || resource.amount <= 0
+                || resource.getFluid() == null || !resource.getFluid().isGaseous() || !isFuel(resource.getFluid()))
         {
             return 0;
         }
@@ -507,7 +507,8 @@ public class TileEntityGasGenerator extends TileBaseUniversalElectricalSource im
             return false;
         }
 
-        return this.fuelTank.getFluid() == null || this.fuelTank.getFluid().getFluid() == fluid;
+        return this.fuelTank.getFluidAmount() < this.fuelTank.getCapacity()
+                && (this.fuelTank.getFluid() == null || this.fuelTank.getFluid().getFluid() == fluid);
     }
 
     @Override

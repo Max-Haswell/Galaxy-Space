@@ -386,12 +386,13 @@ public class TileEntityLiquidExtractor extends TileBaseElectricBlockWithInventor
     @Override
     public boolean canDrain(ForgeDirection from, Fluid fluid)
     {
-    	int metaside = this.getBlockMetadata() + 2;
-        int side = from.ordinal();
-        if (side == (metaside ^ 1))
-            return this.waterTank.getFluid() != null && this.waterTank.getFluidAmount() > 0;
-            
-        return false;
+        if (from == null || from.ordinal() != ((this.getBlockMetadata() + 2) ^ 1))
+        {
+            return false;
+        }
+
+        FluidStack stored = this.waterTank.getFluid();
+        return stored != null && stored.amount > 0 && (fluid == null || stored.getFluid() == fluid);
     }
 
     @Override

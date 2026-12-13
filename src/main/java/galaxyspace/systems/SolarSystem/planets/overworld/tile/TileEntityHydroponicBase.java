@@ -467,17 +467,21 @@ public class TileEntityHydroponicBase extends TileBaseElectricBlockWithInventory
 
 	@Override
 	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
-		 int used = 0;
-		 
-		 int metaside = this.getBlockMetadata() + 2;
-		 int side = from.ordinal();
-		 
-		 if (7 - (metaside ^ (metaside > 3 ? 0 : 1)) == (side ^ 1))
-		 {
-			 final String liquidName = FluidRegistry.getFluidName(resource);
-			 if (liquidName != null && liquidName.startsWith("water")) used = this.waterTank.fill(resource, doFill);
-	     }
-		 return used;
+        if (from == null || resource == null || resource.amount <= 0 || resource.getFluid() == null)
+        {
+            return 0;
+        }
+
+        int metaside = this.getBlockMetadata() + 2;
+        int side = from.ordinal();
+        if (7 - (metaside ^ (metaside > 3 ? 0 : 1)) != (side ^ 1))
+        {
+            return 0;
+        }
+
+        String liquidName = FluidRegistry.getFluidName(resource);
+        return liquidName != null && liquidName.startsWith("water")
+                ? this.waterTank.fill(resource, doFill) : 0;
 	}
 
 	@Override
@@ -507,7 +511,26 @@ public class TileEntityHydroponicBase extends TileBaseElectricBlockWithInventory
 
 	@Override
 	public boolean canFill(ForgeDirection from, Fluid fluid) {
-		return this.waterTank.getFluid() == null || this.waterTank.getFluidAmount() < this.waterTank.getCapacity();
+        if (from == null || fluid == null
+                || this.waterTank.getFluidAmount() >= this.waterTank.getCapacity())
+        {
+            return false;
+        }
+
+        int metaside = this.getBlockMetadata() + 2;
+        if (7 - (metaside ^ (metaside > 3 ? 0 : 1)) != (from.ordinal() ^ 1))
+        {
+            return false;
+        }
+
+        String liquidName = FluidRegistry.getFluidName(fluid);
+        if (liquidName == null || !liquidName.startsWith("water"))
+        {
+            return false;
+        }
+
+        FluidStack stored = this.waterTank.getFluid();
+        return stored == null || stored.getFluid() == fluid;
 	}
 
 	@Override

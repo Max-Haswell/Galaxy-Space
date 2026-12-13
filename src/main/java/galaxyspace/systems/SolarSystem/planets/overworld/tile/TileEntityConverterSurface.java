@@ -403,16 +403,15 @@ public class TileEntityConverterSurface extends TileBaseElectricBlockWithInvento
     @Override
     public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
     {
-        int used = 0;
-
-        if (from.equals(ForgeDirection.getOrientation(this.getBlockMetadata() + 2).getOpposite()))
+        if (from == null || resource == null || resource.amount <= 0 || resource.getFluid() == null
+                || from != ForgeDirection.getOrientation(this.getBlockMetadata() + 2).getOpposite())
         {
-            final String liquidName = FluidRegistry.getFluidName(resource);
-
-            if (liquidName != null && liquidName.startsWith("water")) used = this.waterTank.fill(resource, doFill);
+            return 0;
         }
 
-        return used;
+        String liquidName = FluidRegistry.getFluidName(resource);
+        return liquidName != null && liquidName.startsWith("water")
+                ? this.waterTank.fill(resource, doFill) : 0;
     }
 
     @Override
@@ -427,10 +426,24 @@ public class TileEntityConverterSurface extends TileBaseElectricBlockWithInvento
 		return null;
 	}
 
-	@Override
+    @Override
     public boolean canFill(ForgeDirection from, Fluid fluid)
     {
-        return this.waterTank.getFluid() == null || this.waterTank.getFluidAmount() < this.waterTank.getCapacity();
+        if (from == null || fluid == null
+                || from != ForgeDirection.getOrientation(this.getBlockMetadata() + 2).getOpposite()
+                || this.waterTank.getFluidAmount() >= this.waterTank.getCapacity())
+        {
+            return false;
+        }
+
+        String fluidName = FluidRegistry.getFluidName(fluid);
+        if (fluidName == null || !fluidName.startsWith("water"))
+        {
+            return false;
+        }
+
+        FluidStack stored = this.waterTank.getFluid();
+        return stored == null || stored.getFluid() == fluid;
     }
 
     @Override

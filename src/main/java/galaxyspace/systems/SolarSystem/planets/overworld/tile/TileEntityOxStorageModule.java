@@ -374,26 +374,28 @@ public class TileEntityOxStorageModule extends TileEntityOxygen implements IPack
     @Override
     public boolean canFill(ForgeDirection from, Fluid fluid)
     {
-        if (from.ordinal() == this.getBlockMetadata() - BlockOxStorageModuleT2.OxSTORAGE_MODULE_T2 + 2 && GalacticraftCore.isPlanetsLoaded)
+        if (from == null || from.ordinal() != this.getBlockMetadata() - BlockOxStorageModuleT2.OxSTORAGE_MODULE_T2 + 2
+                || !GalacticraftCore.isPlanetsLoaded || fluid == null || AsteroidsModule.fluidLiquidOxygen == null
+                || this.getOxygenStored() >= OXYGEN_CAPACITY)
         {
-            //Can fill with LOX only
-            return fluid != null && fluid.getName().equals(AsteroidsModule.fluidLiquidOxygen.getName());
+            return false;
         }
 
-        return false;
+        // Can fill with LOX only.
+        return fluid.getName().equals(AsteroidsModule.fluidLiquidOxygen.getName());
     }
 
     @Override
     public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
     {
-        int used = 0;
-
-        if (resource != null && this.canFill(from, resource.getFluid()))
+        if (resource == null || resource.amount <= 0 || resource.getFluid() == null
+                || !this.canFill(from, resource.getFluid()))
         {
-            used = (int) (this.receiveOxygen(resource.amount * Constants.LOX_GAS_RATIO, doFill) / Constants.LOX_GAS_RATIO);
+            return 0;
         }
 
-        return used;
+        return (int) (this.receiveOxygen(resource.amount * Constants.LOX_GAS_RATIO, doFill)
+                / Constants.LOX_GAS_RATIO);
     }
 
     @Override

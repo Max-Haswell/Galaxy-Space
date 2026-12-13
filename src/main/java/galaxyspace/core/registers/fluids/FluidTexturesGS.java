@@ -4,6 +4,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import galaxyspace.GalaxySpace;
+import galaxyspace.core.client.render.FluidRenderer;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -21,6 +22,7 @@ public class FluidTexturesGS
     {
         if (event.map.getTextureType() == 0)
         {
+            FluidRenderer.onTextureReload();
         	GSFluids.LiquidEthaneMethane.setIcons(event.map.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "solarsystem/titan/methanestill"));
             //AsteroidsModule.fluidLiquidMethane.setIcons(event.map.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "solarsystem/titan/methanestill"));
             

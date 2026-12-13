@@ -238,23 +238,33 @@ public class TileEntityAdvFuelLoader extends TileBaseElectricBlockWithInventory 
    @Override
    public boolean canFill(ForgeDirection from, Fluid fluid)
    {
-      return this.fuelTank.getFluid() == null || this.fuelTank.getFluidAmount() < this.fuelTank.getCapacity();
+      if (from != ForgeDirection.getOrientation(this.getBlockMetadata() + 2).getOpposite()
+              || fluid == null || this.fuelTank.getFluidAmount() >= this.fuelTank.getCapacity())
+      {
+         return false;
+      }
+
+      String fluidName = FluidRegistry.getFluidName(fluid);
+      FluidStack stored = this.fuelTank.getFluid();
+      return fluidName != null && FluidUtil.testFuel(fluidName)
+              && (stored == null || stored.getFluid() == fluid);
    }
 
    @Override
    public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
    {
-      int used = 0;
-
-      if (from.equals(ForgeDirection.getOrientation(this.getBlockMetadata() + 2).getOpposite()))
+      if (from == null || resource == null || resource.amount <= 0 || resource.getFluid() == null
+              || from != ForgeDirection.getOrientation(this.getBlockMetadata() + 2).getOpposite())
       {
-         if (FluidUtil.testFuel(FluidRegistry.getFluidName(resource)))
-         {
-            used = this.fuelTank.fill(resource, doFill);
-         }
+         return 0;
       }
 
-      return used;
+      String fluidName = FluidRegistry.getFluidName(resource);
+      if (fluidName == null || !FluidUtil.testFuel(fluidName))
+      {
+         return 0;
+      }
+      return this.fuelTank.fill(resource, doFill);
    }
 
    @Override

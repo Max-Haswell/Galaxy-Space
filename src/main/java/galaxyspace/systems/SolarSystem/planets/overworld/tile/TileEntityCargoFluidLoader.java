@@ -331,19 +331,13 @@ public class TileEntityCargoFluidLoader extends TileBaseElectricBlockWithInvento
 
 	@Override
 	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
-		int used = 0;
-
-		int metaside = this.getBlockMetadata() + 2;
-        int side = from.ordinal();
-        
-        
-        if (side == (metaside))
-        {        
-            final String liquidName = FluidRegistry.getFluidName(resource);
-
-            if (liquidName != null) used = this.waterTank.fill(resource, doFill);
+        if (from == null || resource == null || resource.amount <= 0 || resource.getFluid() == null
+                || from.ordinal() != this.getBlockMetadata() + 2
+                || FluidRegistry.getFluidName(resource) == null)
+        {
+            return 0;
         }
-        return used;
+        return this.waterTank.fill(resource, doFill);
 	}
 
 	@Override
@@ -358,7 +352,15 @@ public class TileEntityCargoFluidLoader extends TileBaseElectricBlockWithInvento
 
 	@Override
 	public boolean canFill(ForgeDirection from, Fluid fluid) {
-		return this.waterTank.getFluid() == null || this.waterTank.getFluidAmount() < this.waterTank.getCapacity();
+        if (from == null || from.ordinal() != this.getBlockMetadata() + 2 || fluid == null
+                || FluidRegistry.getFluidName(fluid) == null
+                || this.waterTank.getFluidAmount() >= this.waterTank.getCapacity())
+        {
+            return false;
+        }
+
+        FluidStack stored = this.waterTank.getFluid();
+        return stored == null || stored.getFluid() == fluid;
 	}
 
 	@Override
