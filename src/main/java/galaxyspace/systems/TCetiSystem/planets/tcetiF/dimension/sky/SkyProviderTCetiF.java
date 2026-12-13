@@ -15,7 +15,8 @@ public class SkyProviderTCetiF extends SkyProviderBase{
 
 	@Override
 	protected float sunSize() {
-		return 4.5F;
+		// Tau Ceti F orbits at 1.5 AU; keep the star's apparent disk legible.
+		return sunSizeForDistance(1.5D);
 	}
 
 	@Override

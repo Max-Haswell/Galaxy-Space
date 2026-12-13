@@ -259,7 +259,8 @@ public class SolarSystemBodies implements IBodiesHandler{
 		marsSpaceStation.setTierRequired(2);
 		marsSpaceStation.setBodyIcon(new ResourceLocation(GalacticraftCore.ASSET_PREFIX, "textures/gui/celestialbodies/spaceStation.png"));
 		// --------------------------------------------
-		AsteroidsModule.planetAsteroids.setRelativeDistanceFromCenter(new CelestialBody.ScalableDistance(1.75F, 1.75F));
+		// Keep the asteroid belt visually separated from Ceres on the scaled galaxy map.
+		AsteroidsModule.planetAsteroids.setRelativeDistanceFromCenter(new CelestialBody.ScalableDistance(1.85F, 1.85F));
     	registrycelestial();
     	registryteleport();
     	registryDungeonLoot();
