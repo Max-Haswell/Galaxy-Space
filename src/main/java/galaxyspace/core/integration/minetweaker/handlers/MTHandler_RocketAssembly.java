@@ -7,6 +7,7 @@ import minetweaker.api.item.IIngredient;
 import minetweaker.api.item.IItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.oredict.OreDictionary;
 import stanhebben.zenscript.annotations.ZenClass;
 import stanhebben.zenscript.annotations.ZenMethod;
 
@@ -38,26 +39,55 @@ public class MTHandler_RocketAssembly {
 			material.add(new ArrayList<>());
 		}
 	}
-	public static boolean itemIsMaterial(ItemStack s) {
-		for(List<ItemStack> list : material )
-		{
-			for(ItemStack stack : list)
-			{
-				if(stack.isItemEqual(s)) {
-						return true;
-				}
+	public static boolean itemIsMaterial(ItemStack stack) {
+		for (int i = 0; i < material.size(); i++) {
+			if (itemIsMaterialForSlot(i, stack)) {
+				return true;
 			}
 		}
 		return false;
 	}
+
+	public static boolean itemIsMaterialForSlot(int materialSlot, ItemStack stack) {
+		if (stack == null || materialSlot < 0 || materialSlot >= material.size()) {
+			return false;
+		}
+
+		for (ItemStack candidate : material.get(materialSlot)) {
+			if (candidate != null && OreDictionary.itemMatches(candidate, stack, false)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	@ZenMethod
     public static void addRecipe(IItemStack output, IIngredient[] ingredients) {
-			if(ingredients.length != 0) {
-				for (int i = 0; i < ingredients.length; i++) {
-					material.get(i).add((ItemStack)getObjects(ingredients)[i]);
-				}
+		if (ingredients == null || ingredients.length == 0 || ingredients.length > material.size()) {
+			throw new IllegalArgumentException("Rocket assembly recipes require between 1 and " + material.size() + " ingredients.");
 		}
-        MineTweakerAPI.apply(new Add(getStack(output), getObjects(ingredients)));
+
+		Object[] objects = getObjects(ingredients);
+		for (Object ingredient : objects) {
+			if (!(ingredient instanceof ItemStack) && (!(ingredient instanceof String) || ((String) ingredient).isEmpty())) {
+				throw new IllegalArgumentException("Rocket assembly ingredients must be item stacks or ore dictionary entries.");
+			}
+		}
+
+		for (int i = 0; i < objects.length; i++) {
+			Object ingredient = objects[i];
+			if (ingredient instanceof ItemStack) {
+				material.get(i).add(((ItemStack) ingredient).copy());
+			} else {
+				for (ItemStack oreStack : OreDictionary.getOres((String) ingredient)) {
+					if (oreStack != null) {
+						material.get(i).add(oreStack.copy());
+					}
+				}
+			}
+		}
+
+        MineTweakerAPI.apply(new Add(getStack(output), objects));
     }
     
     @ZenMethod
@@ -120,7 +150,7 @@ public class MTHandler_RocketAssembly {
 
 		@Override
 		public void apply() {
-			RocketAssemblyRecipes.instance.removeRecipe(output);
+			RocketAssemblyRecipes.instance.removeRecipes(output);
 		}
 
 		@Override

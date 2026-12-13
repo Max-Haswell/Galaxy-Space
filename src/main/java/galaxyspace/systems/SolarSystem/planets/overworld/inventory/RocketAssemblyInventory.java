@@ -193,6 +193,10 @@ public class RocketAssemblyInventory implements IInventory
      */
     public void setInventorySlotContentsNoUpdate(int par1, ItemStack par2ItemStack)
     {
+        if (par1 < 0 || par1 >= this.getSizeInventory())
+        {
+            return;
+        }
         this.stackList[par1] = par2ItemStack;
     }
 

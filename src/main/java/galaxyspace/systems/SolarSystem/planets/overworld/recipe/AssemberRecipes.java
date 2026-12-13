@@ -318,17 +318,33 @@ public class AssemberRecipes
     }
 
     public void removeRecipe(ItemStack stack)
-    {    	
-    	int index = 0;
-    	
-    	for(IRecipe recipes : getRecipeList())
-    	{
-    		if(recipes.getRecipeOutput().isItemEqual(stack))
-    		{
-    			index = getRecipeList().indexOf(recipes);    						
-    		}
-    	}
-    	
-    	getRecipeList().remove(index);    
+    {
+        this.removeMatchingRecipes(stack, false);
+    }
+
+    public void removeRecipes(ItemStack stack)
+    {
+        this.removeMatchingRecipes(stack, true);
+    }
+
+    private void removeMatchingRecipes(ItemStack stack, boolean removeAll)
+    {
+        if (stack == null)
+        {
+            return;
+        }
+
+        for (int i = this.recipes.size() - 1; i >= 0; --i)
+        {
+            ItemStack output = this.recipes.get(i).getRecipeOutput();
+            if (output != null && output.isItemEqual(stack))
+            {
+                this.recipes.remove(i);
+                if (!removeAll)
+                {
+                    return;
+                }
+            }
+        }
     }
 }

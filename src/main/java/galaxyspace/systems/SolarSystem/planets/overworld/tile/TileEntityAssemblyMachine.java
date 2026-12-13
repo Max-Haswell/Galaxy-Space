@@ -375,10 +375,10 @@ public class TileEntityAssemblyMachine extends TileBaseElectricBlock implements 
             int[] returnSlots = new int[slots.length - removeSlots.size()];
 
 
-            for(int j = 0; j < slots.length; ++j) {
-               if (j <= 0 || !removeSlots.contains(slots[j])) {
-                  returnSlots[j] = slots[j];
-                  ++j;
+            int returnIndex = 0;
+            for (int slot : slots) {
+               if (!removeSlots.contains(slot)) {
+                  returnSlots[returnIndex++] = slot;
                }
             }
 

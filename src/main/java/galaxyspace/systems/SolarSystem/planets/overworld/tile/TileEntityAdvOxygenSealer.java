@@ -312,7 +312,7 @@ public class TileEntityAdvOxygenSealer extends TileEntityOxygenSealer implements
    @Override
    public int[] getAccessibleSlotsFromSide(int side)
    {
-      return new int[] { 0, 1 };
+      return new int[] { 0, 1, 2 };
    }
 
    @Override

@@ -213,17 +213,33 @@ public class RocketAssemblyRecipes {
     }
     public void removeRecipe(ItemStack stack)
     {
-        int index = 0;
+        removeMatchingRecipes(stack, false);
+    }
 
-        for(IRecipe recipes : getRecipeList())
+    public void removeRecipes(ItemStack stack)
+    {
+        removeMatchingRecipes(stack, true);
+    }
+
+    private static void removeMatchingRecipes(ItemStack stack, boolean removeAll)
+    {
+        if (stack == null)
         {
-            if(recipes.getRecipeOutput().isItemEqual(stack))
-            {
-                index = getRecipeList().indexOf(recipes);
-            }
+            return;
         }
 
-        getRecipeList().remove(index);
+        for (int i = recipes.size() - 1; i >= 0; --i)
+        {
+            ItemStack output = recipes.get(i).getRecipeOutput();
+            if (output != null && output.isItemEqual(stack))
+            {
+                recipes.remove(i);
+                if (!removeAll)
+                {
+                    return;
+                }
+            }
+        }
     }
 }
 

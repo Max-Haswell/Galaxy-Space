@@ -81,7 +81,7 @@ public class MTHandler_Assembler {
 
 		@Override
 		public void apply() {
-			AssemberRecipes.instance.removeRecipe(output);
+			AssemberRecipes.instance.removeRecipes(output);
 		}
 
 		@Override
