@@ -9,7 +9,6 @@ import micdoodle8.mods.galacticraft.api.entity.IAntiGrav;
 import micdoodle8.mods.galacticraft.api.item.IArmorGravity;
 import micdoodle8.mods.galacticraft.api.vector.BlockVec3Dim;
 import micdoodle8.mods.galacticraft.api.world.IGalacticraftWorldProvider;
-import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseElectricBlockWithInventory;
 import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.entity.Entity;
@@ -23,7 +22,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class TileEntityGravitationModule extends TileBaseElectricBlockWithInventory implements ITileEffects /*ISidedInventory, IPacketReceiver*/
+public class TileEntityGravitationModule extends TileEntitySafeElectricBlockWithInventory implements ITileEffects /*ISidedInventory, IPacketReceiver*/
 {
     private ItemStack[] containingItems = new ItemStack[2];
 

@@ -61,67 +61,85 @@ public class ContainerConverterSurface extends Container
      * clicking.
      */
     @Override
-    public ItemStack transferStackInSlot(EntityPlayer par1EntityPlayer, int par1)
+    public ItemStack transferStackInSlot(EntityPlayer player, int index)
     {
-        ItemStack var2 = null;
-       /* Slot var3 = (Slot) this.inventorySlots.get(par1);
+        final int machineSlotCount = 6;
+        final int playerInventoryStart = machineSlotCount;
+        final int playerMainInventoryEnd = playerInventoryStart + 27;
 
-        if (var3 != null && var3.getHasStack())
+        if (index < 0 || index >= this.inventorySlots.size())
         {
-            ItemStack var4 = var3.getStack();
-            var2 = var4.copy();
+            return null;
+        }
 
-            if (par1 != 0)
+        Slot slot = (Slot) this.inventorySlots.get(index);
+        if (slot == null || !slot.getHasStack())
+        {
+            return null;
+        }
+
+        ItemStack stack = slot.getStack();
+        ItemStack original = stack.copy();
+        boolean moved;
+
+        if (index < machineSlotCount)
+        {
+            moved = this.mergeItemStack(stack, playerInventoryStart, this.inventorySlots.size(), true);
+            if (moved && index == 5)
             {
-                if (var4.getItem() == GCItems.bucketFuel)
+                slot.onSlotChange(stack, original);
+            }
+        }
+        else if (index < playerMainInventoryEnd)
+        {
+            moved = false;
+            for (int machineSlot = 0; machineSlot < 5; machineSlot++)
+            {
+                if (this.mergeItemStack(stack, machineSlot, machineSlot + 1, false))
                 {
-                    if (!this.mergeItemStack(var4, 0, 1, false))
-                    {
-                        return null;
-                    }
+                    moved = true;
+                    break;
                 }
-                if (var4.getItem() == GCItems.fuelCanister && var4.getItemDamage() != 1001)
+            }
+
+            if (!moved)
+            {
+                moved = this.mergeItemStack(stack, playerMainInventoryEnd, this.inventorySlots.size(), false);
+            }
+        }
+        else
+        {
+            moved = false;
+            for (int machineSlot = 0; machineSlot < 5; machineSlot++)
+            {
+                if (this.mergeItemStack(stack, machineSlot, machineSlot + 1, false))
                 {
-                    if (!this.mergeItemStack(var4, 0, 1, false))
-                    {
-                        return null;
-                    }
+                    moved = true;
+                    break;
                 }
-                else if (par1 >= 28)
-                {
-                    if (!this.mergeItemStack(var4, 1, 28, false))
-                    {
-                        return null;
-                    }
-                }
-                else if (!this.mergeItemStack(var4, 28, 37, false))
-                {
-                    return null;
-                }
-
             }
-            else if (!this.mergeItemStack(var4, 1, 37, false))
+
+            if (!moved)
             {
-                return null;
+                moved = this.mergeItemStack(stack, playerInventoryStart, playerMainInventoryEnd, false);
             }
+        }
 
-            if (var4.stackSize == 0)
-            {
-                var3.putStack((ItemStack) null);
-            }
-            else
-            {
-                var3.onSlotChanged();
-            }
+        if (!moved || stack.stackSize == original.stackSize)
+        {
+            return null;
+        }
 
-            if (var4.stackSize == var2.stackSize)
-            {
-                return null;
-            }
+        if (stack.stackSize == 0)
+        {
+            slot.putStack((ItemStack) null);
+        }
+        else
+        {
+            slot.onSlotChanged();
+        }
 
-            var3.onPickupFromSlot(par1EntityPlayer, var4);
-        }*/
-
-        return var2;
+        slot.onPickupFromSlot(player, stack);
+        return original;
     }
 }

@@ -9,7 +9,6 @@ import io.netty.buffer.ByteBuf;
 import micdoodle8.mods.galacticraft.api.tile.IDisableableMachine;
 import micdoodle8.mods.galacticraft.api.vector.BlockVec3Dim;
 import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
-import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseElectricBlockWithInventory;
 import micdoodle8.mods.galacticraft.core.entities.IBubbleProvider;
 import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
@@ -24,7 +23,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 
-public class TileEntityRadiationStabiliser extends TileBaseElectricBlockWithInventory implements ISidedInventory, IDisableableMachine, IBubbleProvider {
+public class TileEntityRadiationStabiliser extends TileEntitySafeElectricBlockWithInventory implements ISidedInventory, IDisableableMachine, IBubbleProvider {
 
 	public float bubbleSize;
 	public static HashSet<BlockVec3Dim> loadedTiles = new HashSet();

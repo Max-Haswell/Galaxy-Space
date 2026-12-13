@@ -8,7 +8,6 @@ import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemRecyclerUpgra
 import galaxyspace.systems.SolarSystem.planets.overworld.recipe.RecyclerRecipes;
 import galaxyspace.systems.SolarSystem.planets.overworld.recipe.RecyclerRecipes.RecycleRecipe;
 import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
-import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseElectricBlockWithInventory;
 import micdoodle8.mods.galacticraft.core.items.ItemCanisterGeneric;
 import micdoodle8.mods.galacticraft.core.network.IPacketReceiver;
 import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
@@ -30,7 +29,7 @@ import net.minecraftforge.fluids.FluidTank;
 import net.minecraftforge.fluids.FluidTankInfo;
 import net.minecraftforge.fluids.IFluidHandler;
 
-public class TileEntityRecycler extends TileBaseElectricBlockWithInventory implements IFluidHandler, ISidedInventory, IPacketReceiver
+public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory implements IFluidHandler, ISidedInventory, IPacketReceiver
 {
     public static final int SLOT_BATTERY = 0;
     public static final int SLOT_INPUT = 1;

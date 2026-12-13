@@ -8,7 +8,6 @@ import mekanism.api.gas.GasStack;
 import mekanism.api.gas.IGasHandler;
 import micdoodle8.mods.galacticraft.api.transmission.NetworkType;
 import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
-import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseElectricBlockWithInventory;
 import micdoodle8.mods.galacticraft.core.network.IPacketReceiver;
 import micdoodle8.mods.galacticraft.core.util.Annotations.NetworkedField;
 import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
@@ -28,7 +27,7 @@ import net.minecraftforge.fluids.IFluidHandler;
 
 /** Burns gaseous fluid supplied through the side pipe. */
 @Optional.Interface(modid = "Mekanism", iface = "mekanism.api.gas.IGasHandler")
-public class TileEntityGasBurner extends TileBaseElectricBlockWithInventory implements IFluidHandler, ISidedInventory, IPacketReceiver, IGasHandler
+public class TileEntityGasBurner extends TileEntitySafeElectricBlockWithInventory implements IFluidHandler, ISidedInventory, IPacketReceiver, IGasHandler
 {
     private static final int PROCESS_TIME_REQUIRED = 20;
     private static final int TANK_CAPACITY = 3000;

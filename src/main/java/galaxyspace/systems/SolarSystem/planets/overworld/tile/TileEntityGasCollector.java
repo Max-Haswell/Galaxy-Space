@@ -5,7 +5,6 @@ import galaxyspace.core.registers.fluids.GSFluids;
 import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockGasGenerator;
 import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
-import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseElectricBlockWithInventory;
 import micdoodle8.mods.galacticraft.core.items.GCItems;
 import micdoodle8.mods.galacticraft.core.items.ItemCanisterGeneric;
 import micdoodle8.mods.galacticraft.core.network.IPacketReceiver;
@@ -33,7 +32,7 @@ import net.minecraftforge.fluids.IFluidHandler;
  * The scan volume is fixed in this legacy port; output is available through
  * the side pipe or the canister slot.
  */
-public class TileEntityGasCollector extends TileBaseElectricBlockWithInventory implements IFluidHandler, ISidedInventory, IPacketReceiver
+public class TileEntityGasCollector extends TileEntitySafeElectricBlockWithInventory implements IFluidHandler, ISidedInventory, IPacketReceiver
 {
     private static final int PROCESS_TIME_REQUIRED = 30;
     private static final int TANK_CAPACITY = 5000;

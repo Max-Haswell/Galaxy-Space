@@ -8,7 +8,6 @@ import micdoodle8.mods.galacticraft.api.block.ITerraformableBlock;
 import micdoodle8.mods.galacticraft.core.blocks.GCBlocks;
 import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
 import micdoodle8.mods.galacticraft.core.energy.tile.EnergyStorageTile;
-import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseElectricBlockWithInventory;
 import micdoodle8.mods.galacticraft.core.network.IPacketReceiver;
 import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
@@ -31,7 +30,7 @@ import net.minecraftforge.fluids.FluidTank;
 import net.minecraftforge.fluids.FluidTankInfo;
 import net.minecraftforge.fluids.IFluidHandler;
 
-public class TileEntityConverterSurface extends TileBaseElectricBlockWithInventory implements IFluidHandler, ISidedInventory, IPacketReceiver
+public class TileEntityConverterSurface extends TileEntitySafeElectricBlockWithInventory implements IFluidHandler, ISidedInventory, IPacketReceiver
 {
     //The electric furnace is 50% faster than a vanilla Furnace
     //but at a cost of some inefficiency:
@@ -364,25 +363,22 @@ public class TileEntityConverterSurface extends TileBaseElectricBlockWithInvento
         {
             return false;
         }
-        if(slotID == 0) return ItemElectricBase.isElectricItem(itemStack.getItem());
-        if(slotID == 1) return itemStack.getItem() == new ItemStack(Items.water_bucket).getItem();
-        if(slotID == 2) return itemStack.getItem() == new ItemStack(Items.dye, 1, 15).getItem();
-        if(slotID == 3) return itemStack.getItem() == new ItemStack(Items.wheat_seeds).getItem();
-        if(slotID == 4) 
+        if (slotID == 0) return ItemElectricBase.isElectricItem(itemStack.getItem());
+        if (slotID == 1) return itemStack.getItem() == Items.water_bucket;
+        if (slotID == 2) return itemStack.getItem() == Items.dye && itemStack.getItemDamage() == 15;
+        if (slotID == 3) return itemStack.getItem() == Items.wheat_seeds;
+        if (slotID == 4)
         {
-        		return true;
+            Block block = Block.getBlockFromItem(itemStack.getItem());
+            return block != null && block instanceof ITerraformableBlock;
         }
-       /* for (ItemStack i : blocks)
-		{
-        	if(slotID == 4) return itemStack == i;
-		}*/
-    	return false;
+        return false;
     }
 
     @Override
     public int[] getAccessibleSlotsFromSide(int side)
     {
-        return new int[] {0, 2, 3, 4, 5 };
+        return new int[] {0, 1, 2, 3, 4, 5};
     }
 
     @Override
@@ -396,13 +392,14 @@ public class TileEntityConverterSurface extends TileBaseElectricBlockWithInvento
     }
 
     @Override
-    public boolean canExtractItem(int slotID, ItemStack par2ItemStack, int par3)
+    public boolean canExtractItem(int slotID, ItemStack itemStack, int side)
     {
-        if (slotID < 0 || slotID >= this.getSizeInventory() || par2ItemStack == null)
+        if (slotID < 0 || slotID >= this.getSizeInventory() || itemStack == null)
         {
             return false;
         }
-        return slotID == 5;
+        // Water buckets are consumed in slot 1 and leave an empty bucket behind.
+        return slotID == 5 || (slotID == 1 && itemStack.getItem() != Items.water_bucket);
     }
 
     @Override

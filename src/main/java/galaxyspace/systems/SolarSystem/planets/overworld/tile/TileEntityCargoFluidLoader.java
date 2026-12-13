@@ -7,7 +7,6 @@ import micdoodle8.mods.galacticraft.api.entity.ICargoEntity.RemovalResult;
 import micdoodle8.mods.galacticraft.api.tile.ILandingPadAttachable;
 import micdoodle8.mods.galacticraft.api.vector.BlockVec3;
 import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
-import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseElectricBlockWithInventory;
 import micdoodle8.mods.galacticraft.core.tile.TileEntityMulti;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import micdoodle8.mods.galacticraft.core.util.Annotations.NetworkedField;
@@ -24,7 +23,7 @@ import net.minecraftforge.fluids.FluidTank;
 import net.minecraftforge.fluids.FluidTankInfo;
 import net.minecraftforge.fluids.IFluidHandler;
 
-public class TileEntityCargoFluidLoader extends TileBaseElectricBlockWithInventory implements IFluidHandler, ISidedInventory, ILandingPadAttachable
+public class TileEntityCargoFluidLoader extends TileEntitySafeElectricBlockWithInventory implements IFluidHandler, ISidedInventory, ILandingPadAttachable
 {
 	public final static int tankCapacity = 10000;
     

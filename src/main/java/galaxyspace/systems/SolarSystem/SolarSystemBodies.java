@@ -485,7 +485,14 @@ public class SolarSystemBodies implements IBodiesHandler{
 		GalacticraftRegistry.registerTeleportType(WorldProviderCallisto.class, new WorldProviderCallisto());
 		
 		GalacticraftRegistry.registerTeleportType(WorldProviderEnceladus.class, new WorldProviderEnceladus());
-		GalacticraftRegistry.registerTeleportType(GSConfigCore.enableWorldEngine ? WorldProviderTitan_WE.class : WorldProviderTitan.class, new WorldProviderTitan_WE());
+		if (GSConfigCore.enableWorldEngine)
+		{
+			GalacticraftRegistry.registerTeleportType(WorldProviderTitan_WE.class, new WorldProviderTitan_WE());
+		}
+		else
+		{
+			GalacticraftRegistry.registerTeleportType(WorldProviderTitan.class, new WorldProviderTitan());
+		}
 		
 		GalacticraftRegistry.registerTeleportType(WorldProviderMiranda.class, new WorldProviderMiranda());
 		/*GalacticraftRegistry.registerTeleportType(WorldProviderOberon.class, new WorldProviderOberon());
