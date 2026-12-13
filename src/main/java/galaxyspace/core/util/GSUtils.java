@@ -3,6 +3,8 @@ package galaxyspace.core.util;
 import java.util.HashSet;
 import java.util.Set;
 
+import org.lwjgl.opengl.GL11;
+
 import galaxyspace.GalaxySpace;
 import galaxyspace.core.client.render.FluidRenderer;
 import galaxyspace.core.prefab.items.modules.ItemModule;
@@ -221,6 +223,8 @@ public class GSUtils {
 			}
 		}
 		drawCutIcon(icon, x + fullX * 16, y + fullY * 16, lastX, lastY, fullLvl == fullY ? lastLvl : 0);
+		// Fluid tint is global OpenGL state; restore the default GUI color for overlays.
+		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 	}
 	
 	private static void drawCutIcon(IIcon icon, int x, int y, int width, int height, int cut) 
