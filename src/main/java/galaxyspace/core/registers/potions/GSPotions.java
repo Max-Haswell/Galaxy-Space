@@ -26,7 +26,7 @@ public class GSPotions {
 	private static void initPotions()
 	{
 		radiation = new Radiation(GSConfigCore.idSolarRadiation, true, -4502242).setPotionName("potion.radiation");
-		antiradiation = new AntiRadiation(GSConfigCore.idAntiRadiation, true, GSUtils.getColor(10, 100, 10)).setPotionName("potion.antiradiation");
+		antiradiation = new AntiRadiation(GSConfigCore.idAntiRadiation, false, GSUtils.getColor(10, 100, 10)).setPotionName("potion.antiradiation");
 	}
 	
 	private static void initPotionHook()

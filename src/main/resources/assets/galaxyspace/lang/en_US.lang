@@ -648,6 +648,8 @@ gui.module.jump=High Jump
 gui.module.jump.desc=Installing the pistons was one of the good ideas. Now your jump is 2 times higher than usual!
 gui.module.energy=Advanced Battery
 gui.module.energy.desc=Increases the maximum energy.
+gui.module.autofeeding=Autofeeding
+gui.module.autofeeding.desc=Automatically consumes food from the inventory while the helmet module is enabled.
 gui.module.thaumvision=Thaumic Glasses
 gui.module.thaumvision.desc=It allows you to see the Vis energy.
 

@@ -9,6 +9,7 @@ import galaxyspace.GalaxySpace;
 import galaxyspace.core.client.render.FluidRenderer;
 import galaxyspace.core.prefab.items.modules.ItemModule;
 import galaxyspace.core.registers.fluids.GSFluids;
+import galaxyspace.systems.SolarSystem.planets.overworld.items.modules.Autofeeding;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.modules.Energy;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.modules.Gravity;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.modules.Jetpack;
@@ -58,6 +59,7 @@ public class GSUtils {
 		modules.add(new Jetpack());
 		modules.add(new Jump());
 		modules.add(new Nightvision());
+		modules.add(new Autofeeding());
 		modules.add(new SensorLens());
 		modules.add(new Speed());
 		modules.add(new Stepassist());

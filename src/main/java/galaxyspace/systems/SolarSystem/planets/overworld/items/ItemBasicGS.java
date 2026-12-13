@@ -69,6 +69,7 @@ extends Item {
     public static final int THERMAL_CLOTH_T3_META = 31;
     public static final int THERMAL_CLOTH_T4_META = 32;
     public static final int[] FANS_DURABILITY = new int[]{600 * 3, 1800 * 3, 7200 * 3, 21600 * 3};
+    public static final int GUIDE_BOOK_META = 18;
     protected IIcon[] icons = new IIcon[names.length];
 
     public static int getFanType(ItemStack stack)
@@ -80,6 +81,17 @@ extends Item {
 
         int fanType = stack.getItemDamage() - FIRST_FAN_META;
         return fanType >= 0 && fanType < FANS_DURABILITY.length ? fanType : -1;
+    }
+
+    @Override
+    public int getItemStackLimit(ItemStack stack)
+    {
+        if (stack != null && (getFanType(stack) >= 0 || stack.getItemDamage() == GUIDE_BOOK_META))
+        {
+            return 1;
+        }
+
+        return super.getItemStackLimit(stack);
     }
 
     public ItemBasicGS() {

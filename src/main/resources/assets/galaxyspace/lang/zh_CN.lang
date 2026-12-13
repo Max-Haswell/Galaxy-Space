@@ -501,6 +501,8 @@ gui.message.install.stepassist=[高步]已安装!
 gui.module.jump=跳高
 gui.message.jump=[跳高] 你需要背包里有两个活塞!
 gui.message.install.jump=[跳高]已安装!
+gui.module.autofeeding=自动进食
+gui.module.autofeeding.desc=头盔模块启用时，自动消耗背包中的食物。
 
 gui.message.effectVisible.name=效果可见
 gui.tank.passiveOxygenRegen.desc1=被动地产生氧气

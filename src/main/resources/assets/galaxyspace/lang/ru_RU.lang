@@ -651,6 +651,8 @@ gui.module.jump=Высокий прыжок
 gui.module.jump.desc=Установка поршней была одной из удачных идей. Теперь ваш прыжок в 2 раза выше обычного!
 gui.module.energy=Улучшенные Энергоносители
 gui.module.energy.desc=Увеличивает максимальный запас энергии в предмете.
+gui.module.autofeeding=Автокормление
+gui.module.autofeeding.desc=Автоматически съедает еду из инвентаря, когда модуль шлема включён.
 gui.module.thaumvision=Таумоматический Взор
 gui.module.thaumvision.desc=Позволяет видеть потоки Вис.
 
