@@ -4,9 +4,9 @@ import galaxyspace.core.world.worldengine.WE_Biome;
 import galaxyspace.core.world.worldengine.WE_ChunkProvider;
 import galaxyspace.core.world.worldengine.standardcustomgen.WE_BiomeLayer;
 import galaxyspace.systems.ACentauriSystem.core.registers.blocks.ACBlocks;
-import micdoodle8.mods.galacticraft.core.entities.EntityEvolvedCreeper;
 import micdoodle8.mods.galacticraft.core.entities.EntityEvolvedSkeleton;
 import micdoodle8.mods.galacticraft.core.entities.EntityEvolvedSpider;
+import micdoodle8.mods.galacticraft.core.entities.EntityEvolvedZombie;
 import net.minecraft.init.Blocks;
 
 public class Proxima_B_Plains extends WE_Biome {
@@ -40,10 +40,10 @@ public class Proxima_B_Plains extends WE_Biome {
 	}
 	
 	protected SpawnListEntry[] getMonsters() {	
-	    SpawnListEntry skele = new SpawnListEntry(EntityEvolvedSkeleton.class, 100, 4, 4);
-	    SpawnListEntry creeper = new SpawnListEntry(EntityEvolvedCreeper.class, 100, 4, 4);
-	    SpawnListEntry spider = new SpawnListEntry(EntityEvolvedSpider.class, 100, 4, 4);
+	    SpawnListEntry spider = new SpawnListEntry(EntityEvolvedSpider.class, 10, 1, 2);
+	    SpawnListEntry skele = new SpawnListEntry(EntityEvolvedSkeleton.class, 10, 1, 2);
+	    SpawnListEntry zombie = new SpawnListEntry(EntityEvolvedZombie.class, 10, 1, 4);
 	    
-	    return new SpawnListEntry[]{skele, creeper, spider};
+	    return new SpawnListEntry[]{spider, skele, zombie};
 	}
 }

@@ -164,8 +164,8 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
                 }
             }
 
-            this.produce();
             this.smeltItem();
+            this.produce();
 
             this.heatGJperTick = Math.min(Math.max(this.heatGJperTick, 0.0F), this.getMaxEnergyStoredGC());
            

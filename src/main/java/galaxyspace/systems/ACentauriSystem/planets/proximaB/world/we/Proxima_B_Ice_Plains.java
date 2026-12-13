@@ -5,6 +5,7 @@ import galaxyspace.core.world.worldengine.WE_ChunkProvider;
 import galaxyspace.core.world.worldengine.standardcustomgen.WE_BiomeLayer;
 import galaxyspace.systems.ACentauriSystem.core.registers.blocks.ACBlocks;
 import galaxyspace.systems.SolarSystem.moons.europa.entities.EntityEvolvedColdBlaze;
+import micdoodle8.mods.galacticraft.core.entities.EntityEvolvedSkeleton;
 import net.minecraft.init.Blocks;
 
 public class Proxima_B_Ice_Plains extends WE_Biome {
@@ -37,8 +38,9 @@ public class Proxima_B_Ice_Plains extends WE_Biome {
 	}
 	
 	protected SpawnListEntry[] getMonsters() {	
-	    SpawnListEntry blaze = new SpawnListEntry(EntityEvolvedColdBlaze.class, 100, 4, 4);
+	    SpawnListEntry skele = new SpawnListEntry(EntityEvolvedSkeleton.class, 10, 1, 2);
+	    SpawnListEntry blaze = new SpawnListEntry(EntityEvolvedColdBlaze.class, 10, 1, 4);
 	    
-	    return new SpawnListEntry[]{blaze};
+	    return new SpawnListEntry[]{skele, blaze};
 	}
 }

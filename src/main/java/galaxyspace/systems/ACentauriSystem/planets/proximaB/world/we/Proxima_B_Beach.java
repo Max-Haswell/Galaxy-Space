@@ -3,6 +3,8 @@ package galaxyspace.systems.ACentauriSystem.planets.proximaB.world.we;
 import galaxyspace.core.world.worldengine.WE_Biome;
 import galaxyspace.core.world.worldengine.standardcustomgen.WE_BiomeLayer;
 import galaxyspace.systems.ACentauriSystem.core.registers.blocks.ACBlocks;
+import micdoodle8.mods.galacticraft.core.entities.EntityEvolvedSkeleton;
+import micdoodle8.mods.galacticraft.core.entities.EntityEvolvedZombie;
 import net.minecraft.init.Blocks;
 
 public class Proxima_B_Beach extends WE_Biome {
@@ -24,6 +26,9 @@ public class Proxima_B_Beach extends WE_Biome {
 		//-//
 		decorateChunkGen_List.clear();		
 		createChunkGen_InXZ_List.clear();
+
+		spawnableMonsterList.add(new SpawnListEntry(EntityEvolvedSkeleton.class, 10, 1, 2));
+		spawnableMonsterList.add(new SpawnListEntry(EntityEvolvedZombie.class, 10, 1, 4));
 		
 		WE_BiomeLayer standardBiomeLayers = new WE_BiomeLayer();
 		standardBiomeLayers.add(ACBlocks.ProximaBBlocks, (byte)1, ACBlocks.ProximaBBlocks, (byte)2, -256, 0,   -4, -1,  true);
