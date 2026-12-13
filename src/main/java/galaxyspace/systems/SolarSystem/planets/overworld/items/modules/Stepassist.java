@@ -16,19 +16,24 @@ public class Stepassist extends ItemModule {
 	private int energy_cost = 0;
 
 	/**
-	 * Restore the player's previous step height after the module stops being worn.
-	 * Armor tick callbacks stop as soon as the boots are removed, so this cleanup
-	 * is called from the common player-tick handler as well.
+	 * Restore the player's previous step height when the module is removed or
+	 * disabled. Armor tick callbacks stop as soon as the boots are removed, so
+	 * this cleanup is also called from the common player-tick handler.
 	 */
 	public static void restoreIfModuleRemoved(EntityPlayer player) {
+		if (player == null) {
+			return;
+		}
+
 		ItemStack boots = player.getCurrentArmor(0);
-		boolean hasStepAssist = boots != null
+		boolean stepAssistEnabled = boots != null
 				&& boots.getItem() instanceof ItemSpaceArmors
 				&& ((ItemSpaceArmors) boots.getItem()).getArmorType(boots) == 0
 				&& boots.hasTagCompound()
-				&& boots.getTagCompound().getBoolean("stepassist");
+				&& boots.getTagCompound().getBoolean("stepassist")
+				&& boots.getTagCompound().getBoolean(ItemSpaceArmors.suit_buttons[3]);
 
-		if (!hasStepAssist) {
+		if (!stepAssistEnabled) {
 			restoreStepHeight(player);
 		}
 	}
@@ -79,24 +84,26 @@ public class Stepassist extends ItemModule {
 	public int getDischargeCount() { return energy_cost; }
 	
 	@Override
-	public void onUpdate(World world, EntityPlayer player, ItemStack itemStack, boolean enable) 
+	public void onUpdate(World world, EntityPlayer player, ItemStack itemStack, boolean enable)
 	{
-		float step = 0F;		
-		
-		if(ItemSpaceArmors.pressedKey[1]) {
-			step = 1.5F;
-			energy_cost = 4;
-		}
-		else {
-			step = 1.0F;
+		if (player == null) {
 			energy_cost = 0;
+			return;
 		}
-		
-						
+
+		if (!enable) {
+			energy_cost = 0;
+			restoreStepHeight(player);
+			return;
+		}
+
+		boolean movingForward = ItemSpaceArmors.pressedKey[1];
+		energy_cost = movingForward ? 4 : 0;
+
 		if (!STEP_HEIGHT_BEFORE_ASSIST.containsKey(player)) {
 			STEP_HEIGHT_BEFORE_ASSIST.put(player, player.stepHeight);
 		}
-		player.stepHeight = step;
+		player.stepHeight = movingForward ? 1.5F : 1.0F;
 	}
 
 }
