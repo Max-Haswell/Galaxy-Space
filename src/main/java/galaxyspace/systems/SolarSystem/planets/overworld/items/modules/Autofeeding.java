@@ -86,11 +86,14 @@ public class Autofeeding extends ItemModule
                 continue;
             }
 
-            player.getFoodStats().addStats((ItemFood) food.getItem(), food);
-            food.stackSize--;
-            if (food.stackSize <= 0)
+            ItemStack remainingFood = food.getItem().onEaten(food, world, player);
+            if (remainingFood == null || remainingFood.stackSize <= 0)
             {
                 player.inventory.mainInventory[slot] = null;
+            }
+            else
+            {
+                player.inventory.mainInventory[slot] = remainingFood;
             }
             player.inventory.markDirty();
             return;
