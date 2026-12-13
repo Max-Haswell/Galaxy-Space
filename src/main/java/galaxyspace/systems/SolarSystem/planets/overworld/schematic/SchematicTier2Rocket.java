@@ -50,13 +50,6 @@ public class SchematicTier2Rocket implements ISchematicPage
     @Override
     public int compareTo(ISchematicPage o)
     {
-        if (this.getPageID() > o.getPageID())
-        {
-            return 1;
-        }
-        else
-        {
-            return -1;
-        }
+        return Integer.compare(this.getPageID(), o.getPageID());
     }
 }

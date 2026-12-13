@@ -262,13 +262,15 @@ Comparable<AsmHook> {
 
     @Override
     public int compareTo(AsmHook o) {
-        if (this.injectorFactory.isPriorityInverted && o.injectorFactory.isPriorityInverted) {
-            return this.priority.ordinal() > o.priority.ordinal() ? -1 : 1;
+        boolean thisPriorityInverted = this.injectorFactory.isPriorityInverted;
+        boolean otherPriorityInverted = o.injectorFactory.isPriorityInverted;
+
+        if (thisPriorityInverted != otherPriorityInverted) {
+            return thisPriorityInverted ? 1 : -1;
         }
-        if (!this.injectorFactory.isPriorityInverted && !o.injectorFactory.isPriorityInverted) {
-            return this.priority.ordinal() > o.priority.ordinal() ? 1 : -1;
-        }
-        return this.injectorFactory.isPriorityInverted ? 1 : -1;
+
+        int priorityComparison = Integer.compare(this.priority.ordinal(), o.priority.ordinal());
+        return thisPriorityInverted ? -priorityComparison : priorityComparison;
     }
 
     public static Builder newBuilder() {
