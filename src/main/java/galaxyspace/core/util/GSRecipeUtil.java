@@ -5,10 +5,33 @@ import java.util.List;
 
 import galaxyspace.systems.SolarSystem.planets.overworld.inventory.schematics.*;
 import micdoodle8.mods.galacticraft.api.recipe.INasaWorkbenchRecipe;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 
 public class GSRecipeUtil
 {
+	/**
+	 * An empty crafting grid cannot match a recipe. Skip invoking recipe
+	 * matchers until the player inserts the first input.
+	 */
+	private static boolean hasAnyInput(IInventory inventory)
+	{
+		if (inventory == null)
+		{
+			return false;
+		}
+
+		for (int slot = 0; slot < inventory.getSizeInventory(); slot++)
+		{
+			if (inventory.getStackInSlot(slot) != null)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private static List<INasaWorkbenchRecipe> rocketBenchConeRecipes = new ArrayList<INasaWorkbenchRecipe>();
 	private static List<INasaWorkbenchRecipe> rocketBenchBodyRecipes = new ArrayList<INasaWorkbenchRecipe>();
 	private static List<INasaWorkbenchRecipe> rocketBenchEngineRecipes = new ArrayList<INasaWorkbenchRecipe>();
@@ -21,6 +44,11 @@ public class GSRecipeUtil
 	
 	public static ItemStack findMatchingConeRecipe(InventorySchematicCone craftMatrix)
     {
+		if (!hasAnyInput(craftMatrix))
+		{
+			return null;
+		}
+
         for (INasaWorkbenchRecipe recipe : GSRecipeUtil.getConeRecipes())
         {
             if (recipe.matches(craftMatrix))
@@ -34,6 +62,11 @@ public class GSRecipeUtil
 	
 	public static ItemStack findMatchingBodyRecipe(InventorySchematicBody craftMatrix)
     {
+		if (!hasAnyInput(craftMatrix))
+		{
+			return null;
+		}
+
         for (INasaWorkbenchRecipe recipe : GSRecipeUtil.getBodyRecipes())
         {
             if (recipe.matches(craftMatrix))
@@ -47,6 +80,11 @@ public class GSRecipeUtil
 	
 	public static ItemStack findMatchingEngineRecipe(InventorySchematicEngine craftMatrix)
     {
+		if (!hasAnyInput(craftMatrix))
+		{
+			return null;
+		}
+
         for (INasaWorkbenchRecipe recipe : GSRecipeUtil.getEngineRecipes())
         {
             if (recipe.matches(craftMatrix))
@@ -60,6 +98,11 @@ public class GSRecipeUtil
 	
 	public static ItemStack findMatchingBoosterRecipe(InventorySchematicBooster craftMatrix)
     {
+		if (!hasAnyInput(craftMatrix))
+		{
+			return null;
+		}
+
         for (INasaWorkbenchRecipe recipe : GSRecipeUtil.getBoosterRecipes())
         {
             if (recipe.matches(craftMatrix))
@@ -73,6 +116,11 @@ public class GSRecipeUtil
 	
 	public static ItemStack findMatchingFinsRecipe(InventorySchematicFins craftMatrix)
     {
+		if (!hasAnyInput(craftMatrix))
+		{
+			return null;
+		}
+
         for (INasaWorkbenchRecipe recipe : GSRecipeUtil.getFinsRecipes())
         {
             if (recipe.matches(craftMatrix))
@@ -86,6 +134,11 @@ public class GSRecipeUtil
 
 	public static ItemStack findMatchingOxTankRecipe(InventorySchematicOxTank craftMatrix)
     {
+		if (!hasAnyInput(craftMatrix))
+		{
+			return null;
+		}
+
         for (INasaWorkbenchRecipe recipe : GSRecipeUtil.getOxTankRecipes())
         {
             if (recipe.matches(craftMatrix))
@@ -99,6 +152,11 @@ public class GSRecipeUtil
 	
 	public static ItemStack findMatchingPNRRecipe(InventorySchematicPortNuclearReactor craftMatrix)
     {
+		if (!hasAnyInput(craftMatrix))
+		{
+			return null;
+		}
+
         for (INasaWorkbenchRecipe recipe : GSRecipeUtil.getPNRRecipes())
         {
             if (recipe.matches(craftMatrix))
@@ -111,6 +169,11 @@ public class GSRecipeUtil
     }
     public static ItemStack findMatchingSpaceshipT1Recipe(InventorySchematicTier1Rocket inventoryRocketBench)
     {
+		if (!hasAnyInput(inventoryRocketBench))
+		{
+			return null;
+		}
+
         for (INasaWorkbenchRecipe recipe : GSRecipeUtil.getRocketT1Recipes())
         {
             if (recipe.matches(inventoryRocketBench))
@@ -124,6 +187,11 @@ public class GSRecipeUtil
     
 	public static ItemStack findMatchingSpaceshipT2Recipe(InventorySchematicTier2Rocket inventoryRocketBench)
     {
+		if (!hasAnyInput(inventoryRocketBench))
+		{
+			return null;
+		}
+
         for (INasaWorkbenchRecipe recipe : GSRecipeUtil.getRocketT2Recipes())
         {
             if (recipe.matches(inventoryRocketBench))

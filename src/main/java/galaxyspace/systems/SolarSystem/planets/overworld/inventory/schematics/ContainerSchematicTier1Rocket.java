@@ -4,12 +4,10 @@ import galaxyspace.core.util.GSRecipeUtil;
 import micdoodle8.mods.galacticraft.core.inventory.SlotRocketBenchResult;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.InventoryCraftResult;
 import net.minecraft.inventory.Slot;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
@@ -121,74 +119,88 @@ public class ContainerSchematicTier1Rocket extends Container {
     @Override
     public ItemStack transferStackInSlot(EntityPlayer player, int index)
     {
-        ItemStack itemStack = null;
+        if (index < 0 || index >= this.inventorySlots.size())
+        {
+            return null;
+        }
+
         final Slot slot = (Slot) this.inventorySlots.get(index);
+        if (slot == null || !slot.getHasStack())
+        {
+            return null;
+        }
 
-        if (slot != null && slot.getHasStack()) {
-            ItemStack stackInSlot = slot.getStack();
-            itemStack = stackInSlot.copy();
+        final ItemStack stack = slot.getStack();
+        final ItemStack originalStack = stack.copy();
+        final int playerInventoryStart = this.craftMatrix.getSizeInventory();
+        final int playerMainInventoryEnd = playerInventoryStart + 27;
+        final int playerInventoryEnd = this.inventorySlots.size();
 
-            boolean done = false;
-            int matrixSlots = this.craftMatrix.getSizeInventory();
-            if (index < matrixSlots)
-            {
-                if (!this.mergeItemStack(stackInSlot, matrixSlots, this.inventorySlots.size(), true))
-                {
-                    return null;
-                }
-                if (index == 0)
-                {
-                    slot.onSlotChange(stackInSlot, itemStack);
-                }
-            }
-            else {
-                for (int i = 1; i < matrixSlots; i++) {
-                    Slot testSlot = (Slot) this.inventorySlots.get(i);
-                    if (!testSlot.getHasStack() && testSlot.isItemValid(itemStack)) {
-                        if (i < 15 || i > 17) {
-                            if (!this.mergeOneItem(stackInSlot, i, i + 1, false)) {
-                                return null;
-                            }
-                            done = true;
-                            break;
-                        }
-                    }
-                }
-                if (!done) {
-                    if (itemStack.getItem() == Item.getItemFromBlock(Blocks.chest) && !((Slot) this.inventorySlots.get(15)).getHasStack()) {
-                        if (!this.mergeOneItem(stackInSlot, 15, 16, false)) {
-                            return null;
-                        }
-                    } else if (itemStack.getItem() == Item.getItemFromBlock(Blocks.chest) && !((Slot) this.inventorySlots.get(16)).getHasStack()) {
-                        if (!this.mergeOneItem(stackInSlot, 16, 17, false)) {
-                            return null;
-                        }
-                    } else if (itemStack.getItem() == Item.getItemFromBlock(Blocks.chest) && !((Slot) this.inventorySlots.get(17)).getHasStack()) {
-                        if (!this.mergeOneItem(stackInSlot, 17, 18, false)) {
-                            return null;
-                        }
-                    }
-                }
-            }
-            if (stackInSlot.stackSize == 0)
-            {
-                slot.putStack(null);
-            }
-            else
-            {
-                slot.onSlotChanged();
-            }
-
-            if (stackInSlot.stackSize == itemStack.stackSize)
+        if (index < playerInventoryStart)
+        {
+            if (!this.mergeItemStack(stack, playerInventoryStart, playerInventoryEnd, false))
             {
                 return null;
             }
 
-            slot.onPickupFromSlot(player, stackInSlot);
+            if (index == 0)
+            {
+                slot.onSlotChange(stack, originalStack);
+            }
+        }
+        else
+        {
+            boolean movedToCraftingGrid = false;
+            for (int craftingSlotIndex = 1; craftingSlotIndex < playerInventoryStart; craftingSlotIndex++)
+            {
+                final Slot craftingSlot = (Slot) this.inventorySlots.get(craftingSlotIndex);
+                if (!craftingSlot.getHasStack() && craftingSlot.isItemValid(stack)
+                        && this.mergeOneItem(stack, craftingSlotIndex, craftingSlotIndex + 1, false))
+                {
+                    movedToCraftingGrid = true;
+                    break;
+                }
+            }
+
+            if (!movedToCraftingGrid)
+            {
+                if (index < playerMainInventoryEnd)
+                {
+                    if (!this.mergeItemStack(stack, playerMainInventoryEnd, playerInventoryEnd, false))
+                    {
+                        return null;
+                    }
+                }
+                else if (index < playerInventoryEnd)
+                {
+                    if (!this.mergeItemStack(stack, playerInventoryStart, playerMainInventoryEnd, false))
+                    {
+                        return null;
+                    }
+                }
+                else
+                {
+                    return null;
+                }
+            }
         }
 
-        return itemStack;
+        if (stack.stackSize == 0)
+        {
+            slot.putStack(null);
+        }
+        else
+        {
+            slot.onSlotChanged();
+        }
 
+        if (stack.stackSize == originalStack.stackSize)
+        {
+            return null;
+        }
+
+        slot.onPickupFromSlot(player, stack);
+        return originalStack;
     }
 
     protected boolean mergeOneItem(ItemStack parItemStack, int start, int end, boolean par4)
