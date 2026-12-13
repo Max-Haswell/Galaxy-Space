@@ -37,37 +37,51 @@ public class TileEntityFluidTank extends TileEntityAdvanced implements IFluidHan
     @Override
     public void updateEntity()
     {
-    	super.updateEntity();
-    	
-    	if(!this.worldObj.isRemote)
-    	{
-	    	if(this.worldObj.getBlock(xCoord, yCoord + 1, zCoord) == GSBlocks.FluidTank && this.worldObj.getBlockMetadata(xCoord, yCoord + 1, zCoord) == 1 && this.getBlockMetadata() == 1)
-	    	{
-		    	TileEntityFluidTank fluidUp = (TileEntityFluidTank) this.worldObj.getTileEntity(xCoord, yCoord + 1, zCoord);
-		    	if(fluidUp != null && this.waterTank.getFluidAmount() >= this.waterTank.getCapacity())
-		    	{
-		    		//if(fluidDown.waterTank.getFluid() != null) this.waterTank.fill(new FluidStack(fluidDown.waterTank.getFluid().getFluid(), 1000), true);
-		    		//if(this.waterTank.getFluidAmount() < this.waterTank.getCapacity()) fluidDown.drain(ForgeDirection.UP, 1000, true);
-		    		if(this.waterTank.getFluid() != null) fluidUp.fill(ForgeDirection.DOWN, new FluidStack(this.waterTank.getFluid().getFluid(), 1000), true);
-		    		this.waterTank.drain(1000, true);
-		    	
-		    	}
-	    	}
-	    	
-	    	if(this.worldObj.getBlock(xCoord, yCoord - 1, zCoord) == GSBlocks.FluidTank && this.worldObj.getBlockMetadata(xCoord, yCoord - 1, zCoord) == 0 && this.getBlockMetadata() == 0)
-	    	{
-		    	TileEntityFluidTank fluidDown = (TileEntityFluidTank) this.worldObj.getTileEntity(xCoord, yCoord - 1, zCoord);
-		    	if(fluidDown != null && fluidDown.waterTank.getFluidAmount() < fluidDown.waterTank.getCapacity())
-		    	{
-		    		if(this.waterTank.getFluid() != null) fluidDown.fill(ForgeDirection.UP, new FluidStack(this.waterTank.getFluid().getFluid(), 1000), true);
-		    		this.waterTank.drain(1000, true);
-		    	}
-	    	}
-    	}
+        super.updateEntity();
+
+        if (!this.worldObj.isRemote)
+        {
+            if (this.worldObj.getBlock(xCoord, yCoord + 1, zCoord) == GSBlocks.FluidTank
+                    && this.worldObj.getBlockMetadata(xCoord, yCoord + 1, zCoord) == 1
+                    && this.getBlockMetadata() == 1)
+            {
+                TileEntityFluidTank fluidUp = (TileEntityFluidTank) this.worldObj.getTileEntity(xCoord, yCoord + 1, zCoord);
+                if (fluidUp != null && this.waterTank.getFluidAmount() >= this.waterTank.getCapacity())
+                {
+                    this.transferTo(fluidUp, ForgeDirection.DOWN);
+                }
+            }
+
+            if (this.worldObj.getBlock(xCoord, yCoord - 1, zCoord) == GSBlocks.FluidTank
+                    && this.worldObj.getBlockMetadata(xCoord, yCoord - 1, zCoord) == 0
+                    && this.getBlockMetadata() == 0)
+            {
+                TileEntityFluidTank fluidDown = (TileEntityFluidTank) this.worldObj.getTileEntity(xCoord, yCoord - 1, zCoord);
+                if (fluidDown != null && fluidDown.waterTank.getFluidAmount() < fluidDown.waterTank.getCapacity())
+                {
+                    this.transferTo(fluidDown, ForgeDirection.UP);
+                }
+            }
+        }
     }
 
- 
-    
+    private void transferTo(TileEntityFluidTank target, ForgeDirection targetSide)
+    {
+        FluidStack stored = this.waterTank.getFluid();
+        if (stored == null || stored.amount <= 0)
+        {
+            return;
+        }
+
+        FluidStack transfer = stored.copy();
+        transfer.amount = Math.min(1000, stored.amount);
+        int transferred = target.fill(targetSide, transfer, true);
+        if (transferred > 0)
+        {
+            this.waterTank.drain(transferred, true);
+        }
+    }
+
     @Override
     public void openInventory()
     {
@@ -195,53 +209,78 @@ public class TileEntityFluidTank extends TileEntityAdvanced implements IFluidHan
 	*/
 
     
+    private boolean canFillFrom(ForgeDirection from)
+    {
+        int metadata = this.getBlockMetadata();
+        return from != null
+                && ((metadata == 0 && from == ForgeDirection.UP)
+                || (metadata == 1 && from == ForgeDirection.DOWN));
+    }
+
+    private boolean canDrainFrom(ForgeDirection from)
+    {
+        int metadata = this.getBlockMetadata();
+        return from != null
+                && ((metadata == 0 && from == ForgeDirection.DOWN)
+                || (metadata == 1 && from == ForgeDirection.UP));
+    }
+
     @Override
     public boolean canDrain(ForgeDirection from, Fluid fluid)
     {
-    	if(this.getBlockMetadata() == 0 && from.equals(ForgeDirection.DOWN) || this.getBlockMetadata() == 1 && from.equals(ForgeDirection.UP))
-    		return this.waterTank.getFluid() != null && this.waterTank.getFluidAmount() > 0;
-        
-    	return false;
+        if (!this.canDrainFrom(from))
+        {
+            return false;
+        }
+
+        FluidStack stored = this.waterTank.getFluid();
+        return stored != null && stored.amount > 0 && (fluid == null || stored.getFluid() == fluid);
     }
 
     @Override
     public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
     {
-        int used = 0;
-
-        if (this.getBlockMetadata() == 0 && from.equals(ForgeDirection.UP) || this.getBlockMetadata() == 1 && from.equals(ForgeDirection.DOWN))
+        if (!this.canFillFrom(from) || resource == null || resource.amount <= 0 || resource.getFluid() == null)
         {
-            final String liquidName = FluidRegistry.getFluidName(resource);
-
-            if (liquidName != null) used = this.waterTank.fill(resource, doFill);
+            return 0;
         }
-        return used;
+
+        return FluidRegistry.getFluidName(resource) == null ? 0 : this.waterTank.fill(resource, doFill);
     }
 
     @Override
-	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) 
-	{
-    	if(this.getBlockMetadata() == 0 && from.equals(ForgeDirection.DOWN) || this.getBlockMetadata() == 1 && from.equals(ForgeDirection.UP))
-    	{        	
-        	return this.waterTank.drain(resource.amount, true);
+    public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain)
+    {
+        if (!this.canDrainFrom(from) || resource == null || resource.amount <= 0 || resource.getFluid() == null)
+        {
+            return null;
         }
-		return null;
-	}
 
-	@Override
-	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain)
-	{
-		if(this.getBlockMetadata() == 0 && from.equals(ForgeDirection.DOWN) || this.getBlockMetadata() == 1 && from.equals(ForgeDirection.UP))
-	    {
-            return this.waterTank.drain(maxDrain, true);
+        FluidStack stored = this.waterTank.getFluid();
+        if (stored == null || !stored.isFluidEqual(resource))
+        {
+            return null;
         }
-		return null;
-	}
 
-	@Override
+        return this.waterTank.drain(resource.amount, doDrain);
+    }
+
+    @Override
+    public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain)
+    {
+        return this.canDrainFrom(from) ? this.waterTank.drain(maxDrain, doDrain) : null;
+    }
+
+    @Override
     public boolean canFill(ForgeDirection from, Fluid fluid)
     {
-        return this.waterTank.getFluid() == null || this.waterTank.getFluidAmount() < this.waterTank.getCapacity();
+        if (!this.canFillFrom(from) || this.waterTank.getFluidAmount() >= this.waterTank.getCapacity())
+        {
+            return false;
+        }
+
+        FluidStack stored = this.waterTank.getFluid();
+        return stored == null || fluid == null || stored.getFluid() == fluid;
     }
 
 	@Override

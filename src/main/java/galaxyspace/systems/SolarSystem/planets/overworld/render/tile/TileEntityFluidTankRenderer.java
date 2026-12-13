@@ -47,7 +47,6 @@ extends TileEntitySpecialRenderer {
         if (liquid == null || liquid.getFluid() == null || liquid.amount <= 0) {
             return;
         }
-        int color = 0xFFFFFF;
         int[] displayList = FluidRenderer.getFluidDisplayLists(liquid, tileEntity.getWorldObj(), false);
         if (displayList == null) {
             return;
@@ -60,7 +59,7 @@ extends TileEntitySpecialRenderer {
             GL11.glEnable((int)3042);
             GL11.glBlendFunc((int)770, (int)771);
             this.bindTexture(TextureMap.locationBlocksTexture);
-            FluidRenderer.setGLColorFromInt(color);
+            FluidRenderer.setColorForFluidStack(liquid);
             GL11.glTranslatef((float)((float)x + 0.125f), (float)((float)y + 0.5f), (float)((float)z + 0.125f));
             if (i < 1) {
                 GL11.glScalef((float)0.35f, (float)0.999f, (float)0.85f);
@@ -70,7 +69,7 @@ extends TileEntitySpecialRenderer {
                 GL11.glTranslatef((float)-0.05f, (float)-0.379f, (float)0.55f);
             }
             int dl = (int)((float)liquid.amount / (float)tileEntity.waterTank.getCapacity() * 39.0f);
-            GL11.glCallList((int)displayList[TileEntityFluidTankRenderer.clamp(dl, 0, 79)]);
+            GL11.glCallList((int)displayList[TileEntityFluidTankRenderer.clamp(dl, 0, FluidRenderer.DISPLAY_STAGES - 1)]);
             GL11.glPopAttrib();
             GL11.glPopMatrix();
         }

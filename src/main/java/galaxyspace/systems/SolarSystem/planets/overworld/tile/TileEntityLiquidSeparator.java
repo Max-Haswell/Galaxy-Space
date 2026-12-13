@@ -352,26 +352,62 @@ public class TileEntityLiquidSeparator extends TileBaseElectricBlockWithInventor
      */
     public boolean canProcess()
     {
-    	if(!this.getReverse())
-    	{
-    		if(this.baseTank.getFluidAmount() <= 0) 
-    			return false;
-    		if(this.waterTank1.getFluidAmount() >= this.waterTank1.getCapacity() || this.waterTank2.getFluidAmount() >= this.waterTank2.getCapacity())
-    			return false;
-    		
-    		return this.containsFluid(this.baseTank.getFluid(), false);
-    	}
-    	else
-    	{
-    		if(this.waterTank1.getFluidAmount() <= 0 && this.waterTank2.getFluidAmount() <= 0) return false;
-    		if(this.baseTank.getFluidAmount() >= this.baseTank.getCapacity()) return false;
-    		if(this.waterTank1.getFluid() == null || this.waterTank2.getFluid() == null) return false;
-    		
-    		if(FluidRegistry.getFluidName(this.waterTank1.getFluid()) == null || FluidRegistry.getFluidName(this.waterTank2.getFluid()) == null) return false;
-    	
-    		return this.containsFluid(this.waterTank1.getFluid(), true);
-    	}
-    	      	
+        if (!this.getReverse())
+        {
+            FluidStack input = this.baseTank.getFluid();
+            Liquids recipe = this.getLiquidClass(input, null, false);
+            if (recipe == null || input.amount < recipe.getFluid().amount
+                    || recipe.getFirstComponent() == null || recipe.getSecondComponent() == null)
+            {
+                return false;
+            }
+
+            return this.canAccept(this.waterTank2, recipe.getFirstComponent())
+                    && this.canAccept(this.waterTank1, recipe.getSecondComponent());
+        }
+
+        FluidStack firstTankFluid = this.waterTank1.getFluid();
+        FluidStack secondTankFluid = this.waterTank2.getFluid();
+        if (firstTankFluid == null || secondTankFluid == null)
+        {
+            return false;
+        }
+
+        Liquids recipe = this.getLiquidClass(firstTankFluid, secondTankFluid, true);
+        if (recipe == null || recipe.getFluid() == null
+                || recipe.getFirstComponent() == null || recipe.getSecondComponent() == null)
+        {
+            return false;
+        }
+
+        FluidStack firstIngredient;
+        FluidStack secondIngredient;
+        if (firstTankFluid.isFluidEqual(recipe.getFirstComponent())
+                && secondTankFluid.isFluidEqual(recipe.getSecondComponent()))
+        {
+            firstIngredient = recipe.getFirstComponent();
+            secondIngredient = recipe.getSecondComponent();
+        }
+        else if (firstTankFluid.isFluidEqual(recipe.getSecondComponent())
+                && secondTankFluid.isFluidEqual(recipe.getFirstComponent()))
+        {
+            firstIngredient = recipe.getSecondComponent();
+            secondIngredient = recipe.getFirstComponent();
+        }
+        else
+        {
+            return false;
+        }
+
+        return firstTankFluid.amount >= firstIngredient.amount
+                && secondTankFluid.amount >= secondIngredient.amount
+                && this.canAccept(this.baseTank, recipe.getFluid());
+    }
+
+    private boolean canAccept(FluidTank tank, FluidStack resource)
+    {
+        return resource != null && resource.amount > 0 && tank != null
+                && tank.fill(resource, false) >= resource.amount;
     }
 
     /**
@@ -563,138 +599,126 @@ public class TileEntityLiquidSeparator extends TileBaseElectricBlockWithInventor
         return this.canProcess();
     }
 
-    @Override
-    public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
+    private FluidTank getTankForSide(ForgeDirection from)
     {
-        int used = 0;
-        if(!this.getReverse())
+        if (from == null)
         {
-	        if (from.equals(ForgeDirection.UP))       
-	        {
-	            final String liquidName = FluidRegistry.getFluidName(resource);
-	
-	            if (liquidName != null) used = this.baseTank.fill(resource, doFill);
-	        }
+            return null;
         }
-        else
+        if (from == ForgeDirection.UP)
         {
-        	int metaside = this.getBlockMetadata() + 2;
-            int side = from.ordinal();
-            
-            
-            if (side == (metaside))
-	        {
-            	final String liquidName = FluidRegistry.getFluidName(resource);
-            	
-	            if (liquidName != null) used = this.waterTank2.fill(resource, doFill);
-	        }
-            
-            if (side == (metaside ^ 1))
-	        {
-            	final String liquidName = FluidRegistry.getFluidName(resource);
-            	
-	            if (liquidName != null) used = this.waterTank1.fill(resource, doFill);
-	        }
+            return this.baseTank;
         }
-        
-        return used;
+
+        int outputSide = this.getBlockMetadata() + 2;
+        int side = from.ordinal();
+        if (side == outputSide)
+        {
+            return this.waterTank2;
+        }
+        if (side == (outputSide ^ 1))
+        {
+            return this.waterTank1;
+        }
+        return null;
+    }
+
+    private FluidTank getTankForFill(ForgeDirection from)
+    {
+        if (!this.getReverse())
+        {
+            return from == ForgeDirection.UP ? this.baseTank : null;
+        }
+        return from == ForgeDirection.UP ? null : this.getTankForSide(from);
+    }
+
+    private FluidTank getTankForDrain(ForgeDirection from)
+    {
+        if (!this.getReverse())
+        {
+            return from == ForgeDirection.UP ? null : this.getTankForSide(from);
+        }
+        return from == ForgeDirection.UP ? this.baseTank : null;
+    }
+
+    private boolean canFillTank(FluidTank tank, Fluid fluid)
+    {
+        if (tank == null || tank.getFluidAmount() >= tank.getCapacity())
+        {
+            return false;
+        }
+
+        FluidStack stored = tank.getFluid();
+        return stored == null || fluid == null || stored.getFluid() == fluid;
+    }
+
+    private boolean canDrainTank(FluidTank tank, Fluid fluid)
+    {
+        if (tank == null)
+        {
+            return false;
+        }
+
+        FluidStack stored = tank.getFluid();
+        return stored != null && stored.amount > 0 && (fluid == null || stored.getFluid() == fluid);
     }
 
     @Override
-	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) 
-	{
-    	int metaside = this.getBlockMetadata() + 2;
-        int side = from.ordinal();
-        if(!this.getReverse())
+    public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
+    {
+        if (resource == null || resource.amount <= 0 || resource.getFluid() == null
+                || FluidRegistry.getFluidName(resource) == null)
         {
-	        if (side == (metaside))
-	        {
-	            if (resource != null && !resource.getFluid().isGaseous() &&resource.isFluidEqual(this.waterTank1.getFluid()))
-	                return this.waterTank2.drain(resource.amount, doDrain);
-	        }
-	        
-	        if (side == (metaside ^ 1))
-	        {
-	            if (resource != null && !resource.getFluid().isGaseous()  && resource.isFluidEqual(this.waterTank2.getFluid()))
-	                return this.waterTank1.drain(resource.amount, doDrain);
-	        }
+            return 0;
         }
-        else
-        {
-        	if (from.equals(ForgeDirection.UP)) 
-        		 if (resource != null && !resource.getFluid().isGaseous() && resource.isFluidEqual(this.baseTank.getFluid()))
- 	                return this.baseTank.drain(resource.amount, doDrain);
-        }
-		return null;
-	}
 
-	@Override
-	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain)
-	{
-		int metaside = this.getBlockMetadata() + 2;
-        int side = from.ordinal();
-        if(!this.getReverse())
-        {
-	        if (side == (metaside))
-	        {
-	            return this.waterTank2.drain(maxDrain, true);
-	        }
-	        
-	        if (side == (metaside ^ 1))
-	        {
-	            return this.waterTank1.drain(maxDrain, true);
-	        }
-        }        
-        else
-        {
-        	if (from.equals(ForgeDirection.UP)) 
-	        	return  this.baseTank.drain(maxDrain, true);
-        }
-        
-		return null;
-	}
+        FluidTank tank = this.getTankForFill(from);
+        return tank == null ? 0 : tank.fill(resource, doFill);
+    }
 
-	@Override
+    @Override
+    public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain)
+    {
+        FluidTank tank = this.getTankForDrain(from);
+        if (tank == null || resource == null || resource.amount <= 0 || resource.getFluid() == null)
+        {
+            return null;
+        }
+
+        FluidStack stored = tank.getFluid();
+        if (stored == null || !stored.isFluidEqual(resource))
+        {
+            return null;
+        }
+        return tank.drain(resource.amount, doDrain);
+    }
+
+    @Override
+    public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain)
+    {
+        FluidTank tank = this.getTankForDrain(from);
+        return tank == null ? null : tank.drain(maxDrain, doDrain);
+    }
+
+    @Override
     public boolean canFill(ForgeDirection from, Fluid fluid)
     {
-		if(!this.getReverse())
-			return this.baseTank.getFluid() == null || this.baseTank.getFluidAmount() < this.baseTank.getCapacity();
-    
-		return (this.waterTank1.getFluid() == null || this.waterTank1.getFluidAmount() < this.waterTank1.getCapacity()) || (this.waterTank2.getFluid() == null || this.waterTank2.getFluidAmount() < this.waterTank2.getCapacity());
+        return this.canFillTank(this.getTankForFill(from), fluid);
     }
 
     @Override
     public boolean canDrain(ForgeDirection from, Fluid fluid)
     {
-    	int metaside = this.getBlockMetadata() + 2;
-        int side = from.ordinal();
-        if(!this.getReverse())
-        {
-	        if (side == (metaside ^ 1))
-	            return this.waterTank1.getFluid() != null && this.waterTank1.getFluidAmount() > 0;
-	            
-	        if (side == (metaside))
-	        	return this.waterTank2.getFluid() != null && this.waterTank2.getFluidAmount() > 0;
-        }   
-        else
-        {
-        	if (from.equals(ForgeDirection.UP)) 
-	        	return this.baseTank.getFluid() != null && this.baseTank.getFluidAmount() > 0;
-        }
-        return false;
+        return this.canDrainTank(this.getTankForDrain(from), fluid);
     }
 
     @Override
     public FluidTankInfo[] getTankInfo(ForgeDirection from)
     {
-    	FluidTankInfo[] tankInfo = new FluidTankInfo[] { };
-    	if(from == ForgeDirection.UP) tankInfo = new FluidTankInfo[] { new FluidTankInfo(this.baseTank) };
-    	else if(from == ForgeDirection.getOrientation(this.getBlockMetadata() + 2)) tankInfo = new FluidTankInfo[] { new FluidTankInfo(this.waterTank1) };
-    	else if(from == ForgeDirection.getOrientation((this.getBlockMetadata() + 2) ^ 1)) tankInfo = new FluidTankInfo[] { new FluidTankInfo(this.waterTank2) };
-    	
-    	return tankInfo;
+        FluidTank tank = this.getTankForSide(from);
+        return tank == null ? new FluidTankInfo[0] : new FluidTankInfo[] { new FluidTankInfo(tank) };
     }
-    
+
     @Override
     public ForgeDirection getElectricInputDirection()
     {
