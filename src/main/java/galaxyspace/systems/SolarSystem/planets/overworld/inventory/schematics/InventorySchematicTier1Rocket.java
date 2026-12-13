@@ -27,7 +27,7 @@ public class InventorySchematicTier1Rocket implements IInventory
     @Override
     public ItemStack getStackInSlot(int par1)
     {
-        return par1 >= this.getSizeInventory() ? null : this.stackList[par1];
+        return par1 >= 0 && par1 < this.stackList.length ? this.stackList[par1] : null;
     }
 
     public ItemStack getStackInRowAndColumn(int par1, int par2)
@@ -35,7 +35,7 @@ public class InventorySchematicTier1Rocket implements IInventory
         if (par1 >= 0 && par1 < this.inventoryWidth)
         {
             final int var3 = par1 + par2 * this.inventoryWidth;
-            if (var3 >= 20)
+            if (var3 < 0 || var3 >= 20)
             {
                 return null;
             }
@@ -56,6 +56,11 @@ public class InventorySchematicTier1Rocket implements IInventory
     @Override
     public ItemStack getStackInSlotOnClosing(int par1)
     {
+        if (par1 < 0 || par1 >= this.stackList.length)
+        {
+            return null;
+        }
+
         if (this.stackList[par1] != null)
         {
             final ItemStack var2 = this.stackList[par1];
@@ -71,6 +76,11 @@ public class InventorySchematicTier1Rocket implements IInventory
     @Override
     public ItemStack decrStackSize(int par1, int par2)
     {
+        if (par1 < 0 || par1 >= this.stackList.length || par2 <= 0)
+        {
+            return null;
+        }
+
         if (this.stackList[par1] != null)
         {
             ItemStack var3;
@@ -104,6 +114,11 @@ public class InventorySchematicTier1Rocket implements IInventory
     @Override
     public void setInventorySlotContents(int par1, ItemStack par2ItemStack)
     {
+        if (par1 < 0 || par1 >= this.stackList.length)
+        {
+            return;
+        }
+
         this.stackList[par1] = par2ItemStack;
         this.eventHandler.onCraftMatrixChanged(this);
     }
