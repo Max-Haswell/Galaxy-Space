@@ -63,7 +63,9 @@ public class TritonBlocks extends Block implements ITerraformableBlock, IDetecta
     	
 	    	if(world.getBlock(x, y, z) == this && world.getBlockMetadata(x, y, z) == 4)
 	    	{
-		    	if(world.isAirBlock(x, y + 1, z)) {
+			// Triton terrain uses a custom Material.ice block rather than vanilla BlockIce.
+			Material substrate = world.getBlock(x, y - 1, z).getMaterial();
+			if (world.isAirBlock(x, y + 1, z) && (substrate == Material.water || substrate == Material.ice)) {
 		    		/*for(int i = 0; i < 1; i++)
 		    		{*/
 				GalaxySpace.proxy.spawnParticle("tritongeyser", new Vector3(x + rand.nextDouble(), y + 1.0D + rand.nextDouble(), z + rand.nextDouble()), geyserParticleMotion(), new Object [] { 600 + rand.nextInt(400), 5, false, new Vector3(0.65F, 0.6F, 0.6F), 1.0D} );
