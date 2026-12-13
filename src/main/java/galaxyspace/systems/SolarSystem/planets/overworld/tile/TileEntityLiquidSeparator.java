@@ -18,6 +18,7 @@ import micdoodle8.mods.galacticraft.planets.asteroids.items.AsteroidsItems;
 import micdoodle8.mods.galacticraft.core.util.Annotations.NetworkedField;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.ISidedInventory;
+import net.minecraft.item.ItemBucket;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -328,20 +329,38 @@ public class TileEntityLiquidSeparator extends TileEntitySafeElectricBlockWithIn
 
             if (liquid != null)
             {
-            	if(liquid.getFluid().getName().contains("methane"))
-            		FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, AsteroidsItems.methaneCanister);
-            	else if(liquid.getFluid() == GSFluids.Helium3)
-            		FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.Helium3Canister);
-            	else if(liquid.getFluid() == GSFluids.HeliumHydrogen && !(this.containingItems[slot].getItem() instanceof ItemCanisterGeneric))
-            		FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.HeliumHydrogenBucket);
-            	else if(liquid.getFluid() == GSFluids.HeliumHydrogen && (this.containingItems[slot].getItem() instanceof ItemCanisterGeneric))
-            		FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.HeliumHydrogenCanister);
-            	else if(liquid.getFluid().getName().contains("hydrogen") && liquid.getFluid() != GSFluids.HeliumHydrogen)
-            		FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.HydrogenCanister);
-            	else if(liquid.getFluid().getName().contains("liquidoxygen"))
-            		FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, AsteroidsItems.canisterLOX);
-            	
-            	//else FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, Items.bucket);
+                if ((liquid.getFluid() == FluidRegistry.WATER || liquid.getFluid() == FluidRegistry.LAVA)
+                        && this.containingItems[slot].getItem() instanceof ItemBucket)
+                {
+                    FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, Items.bucket);
+                }
+                else if (liquid.getFluid().getName().contains("methane"))
+                {
+                    FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, AsteroidsItems.methaneCanister);
+                }
+                else if (liquid.getFluid() == GSFluids.Helium3)
+                {
+                    FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.Helium3Canister);
+                }
+                else if (liquid.getFluid() == GSFluids.HeliumHydrogen
+                        && !(this.containingItems[slot].getItem() instanceof ItemCanisterGeneric))
+                {
+                    FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.HeliumHydrogenBucket);
+                }
+                else if (liquid.getFluid() == GSFluids.HeliumHydrogen
+                        && this.containingItems[slot].getItem() instanceof ItemCanisterGeneric)
+                {
+                    FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.HeliumHydrogenCanister);
+                }
+                else if (liquid.getFluid().getName().contains("hydrogen")
+                        && liquid.getFluid() != GSFluids.HeliumHydrogen)
+                {
+                    FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.HydrogenCanister);
+                }
+                else if (liquid.getFluid().getName().contains("liquidoxygen"))
+                {
+                    FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, AsteroidsItems.canisterLOX);
+                }
             }
         }      
     }

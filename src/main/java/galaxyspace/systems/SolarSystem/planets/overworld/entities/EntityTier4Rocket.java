@@ -4,20 +4,28 @@ import java.util.List;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.relauncher.Side;
+import galaxyspace.core.registers.blocks.GSBlocks;
 import galaxyspace.core.registers.items.GSItems;
+import galaxyspace.systems.SolarSystem.planets.overworld.blocks.BlockAdvLandingPadFull;
 import micdoodle8.mods.galacticraft.api.prefab.entity.EntityTieredRocket;
 import micdoodle8.mods.galacticraft.api.vector.Vector3;
 import micdoodle8.mods.galacticraft.api.world.IGalacticraftWorldProvider;
+import micdoodle8.mods.galacticraft.api.world.IOrbitDimension;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+import micdoodle8.mods.galacticraft.core.blocks.BlockLandingPadFull;
+import micdoodle8.mods.galacticraft.core.blocks.GCBlocks;
 import micdoodle8.mods.galacticraft.core.entities.player.GCPlayerStats;
+import micdoodle8.mods.galacticraft.core.event.EventLandingPadRemoval;
 import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
 import micdoodle8.mods.galacticraft.core.util.PlayerUtil;
+import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+import net.minecraftforge.common.MinecraftForge;
 
 public class EntityTier4Rocket extends EntityTieredRocket
 {
@@ -66,8 +74,92 @@ public class EntityTier4Rocket extends EntityTieredRocket
     {
     	return 1.75D;
     }
-    
-    
+
+    @Override
+    public void onLaunch()
+    {
+        if (!(this.worldObj.provider.dimensionId == GalacticraftCore.planetOverworld.getDimensionID() || this.worldObj.provider instanceof IGalacticraftWorldProvider))
+        {
+            if (ConfigManagerCore.disableRocketLaunchAllNonGC)
+            {
+                this.cancelLaunch();
+                return;
+            }
+
+            // Keep the same non-Galacticraft dimension restrictions as the higher-tier rockets.
+            for (int i = ConfigManagerCore.disableRocketLaunchDimensions.length - 1; i >= 0; i--)
+            {
+                if (ConfigManagerCore.disableRocketLaunchDimensions[i] == this.worldObj.provider.dimensionId)
+                {
+                    this.cancelLaunch();
+                    return;
+                }
+            }
+        }
+
+        super.onLaunch();
+
+        if (!this.worldObj.isRemote)
+        {
+            GCPlayerStats stats = null;
+            if (this.riddenByEntity instanceof EntityPlayerMP)
+            {
+                stats = GCPlayerStats.get((EntityPlayerMP) this.riddenByEntity);
+                if (!(this.worldObj.provider instanceof IOrbitDimension))
+                {
+                    stats.coordsTeleportedFromX = this.riddenByEntity.posX;
+                    stats.coordsTeleportedFromZ = this.riddenByEntity.posZ;
+                }
+            }
+
+            int launchpadSize = 0;
+            PADSEARCH:
+            for (int x = MathHelper.floor_double(this.posX) - 2; x <= MathHelper.floor_double(this.posX) + 3; x++)
+            {
+                for (int y = MathHelper.floor_double(this.posY) - 3; y <= MathHelper.floor_double(this.posY) + 1; y++)
+                {
+                    for (int z = MathHelper.floor_double(this.posZ) - 2; z <= MathHelper.floor_double(this.posZ) + 3; z++)
+                    {
+                        Block block = this.worldObj.getBlock(x, y, z);
+                        int metadata = this.worldObj.getBlockMetadata(x, y, z);
+                        boolean advancedPad = block instanceof BlockAdvLandingPadFull && metadata == 0;
+                        boolean standardPad = block instanceof BlockLandingPadFull && metadata == 0;
+
+                        if (advancedPad || standardPad)
+                        {
+                            EventLandingPadRemoval event = new EventLandingPadRemoval(this.worldObj, x, y, z);
+                            MinecraftForge.EVENT_BUS.post(event);
+                            if (event.allow)
+                            {
+                                this.worldObj.setBlockToAir(x, y, z);
+                                launchpadSize = advancedPad ? 25 : 9;
+                            }
+                            break PADSEARCH;
+                        }
+                    }
+                }
+            }
+
+            if (stats != null)
+            {
+                if (launchpadSize == 25)
+                {
+                    stats.launchpadStack = new ItemStack(GSBlocks.AdvLandingPad, 25, 0);
+                }
+                else if (launchpadSize == 9)
+                {
+                    stats.launchpadStack = new ItemStack(GCBlocks.landingPad, 9, 0);
+                }
+                else
+                {
+                    stats.launchpadStack = null;
+                }
+            }
+
+            this.playSound("random.pop", 0.2F, ((this.rand.nextFloat() - this.rand.nextFloat()) * 0.7F + 1.0F) * 2.0F);
+        }
+    }
+
     @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void onUpdate()
