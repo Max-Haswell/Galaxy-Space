@@ -111,7 +111,7 @@ public class IoBlocks extends Block implements ITerraformableBlock, IDetectableR
 				} 	 	
 			}
 		    	
-		    world.scheduleBlockUpdate(x, y, z, this, 0);
+		    world.scheduleBlockUpdate(x, y, z, this, this.tickRate(world) + rand.nextInt(10));
 	    }   
     }
     

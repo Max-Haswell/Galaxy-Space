@@ -58,7 +58,7 @@ public class ItemGSBucket extends ItemBucket{
     	if(stack.getItem().equals(GSItems.IceBucket)) return stack;
     	if(stack.getItem().equals(GSItems.WaterBucket)) 
     	{
-    		if (movingobjectposition.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK)
+            if (movingobjectposition != null && movingobjectposition.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK)
             {
                 int i = movingobjectposition.blockX;
                 int j = movingobjectposition.blockY;

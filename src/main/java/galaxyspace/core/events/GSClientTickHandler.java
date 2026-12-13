@@ -93,7 +93,7 @@ public class GSClientTickHandler {
 		if ((event.gui instanceof GuiMainMenu) && GSConfigCore.enableNewMenu)
 			event.gui = new GSGuiMainMenu();
 
-		if (event.gui instanceof GuiRocketInventory && mc.thePlayer.ridingEntity instanceof EntityTier4Rocket)
+		if (event.gui instanceof GuiRocketInventory && mc.thePlayer != null && mc.thePlayer.ridingEntity instanceof EntityTier4Rocket)
 		{
 			event.gui = new GSGuiRocketInventory(mc.thePlayer.inventory, (EntityTier4Rocket) mc.thePlayer.ridingEntity, ((EntityTier4Rocket) mc.thePlayer.ridingEntity).getType());
 		}
@@ -164,7 +164,7 @@ public class GSClientTickHandler {
 					//CloudProviderTCetiE.cloudTickCounter += 1;
 				}				
 				
-				if (player != null && player.inventory.armorItemInSlot(3) != null && player.inventory.armorItemInSlot(3).getItem() instanceof ItemSpaceArmors)
+				if (player != null && world != null && player.inventory.armorItemInSlot(3) != null && player.inventory.armorItemInSlot(3).getItem() instanceof ItemSpaceArmors)
                 {
                     ClientProxyCore.valueableBlocks.clear();
 

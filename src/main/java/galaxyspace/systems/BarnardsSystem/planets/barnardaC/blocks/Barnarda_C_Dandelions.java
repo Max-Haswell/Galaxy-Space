@@ -57,6 +57,7 @@ public class Barnarda_C_Dandelions extends BlockBush implements ITerraformableBl
 					return;
 				case 1:
 					this.setBlockBounds(0.15F, 0F, 0.15F, 0.85F, 1F, 0.85F);
+					return;
 				case 2:
 				case 3:
 					this.setBlockBounds(0.15F, 0.0F, 0.15F, 0.85F, 0.75F, 0.85F);

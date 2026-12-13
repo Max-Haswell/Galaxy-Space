@@ -139,11 +139,10 @@ public class GuiFuelGenerator extends GuiContainerGC
         List<String> fuelTankDesc = new ArrayList<String>();
         int fuelLevel = this.tileEntity.fuelTank != null && this.tileEntity.fuelTank.getFluid() != null ? this.tileEntity.fuelTank.getFluid().amount : 0;
         int fuelCapacity = this.tileEntity.fuelTank != null ? this.tileEntity.fuelTank.getCapacity() : 0;
-        if(fuel != null) 
-        {
-        	if(fuel.getFluid() == FluidRegistry.LAVA) fuelTankDesc.add(EnumColor.YELLOW + GCCoreUtil.translate("gui.message.lava.name") + ": " + fuelLevel + " / " + fuelCapacity);
-        	else fuelTankDesc.add(EnumColor.YELLOW + GCCoreUtil.translate("gui.message.fuel.name") + ": " + fuelLevel + " / " + fuelCapacity);
-        }
+        String fuelName = fuel != null && fuel.getFluid() == FluidRegistry.LAVA
+                ? GCCoreUtil.translate("gui.message.lava.name")
+                : GCCoreUtil.translate("gui.message.fuel.name");
+        fuelTankDesc.add(EnumColor.YELLOW + fuelName + ": " + fuelLevel + " / " + fuelCapacity);
         this.fuelTankRegion.tooltipStrings = fuelTankDesc;
 
     }

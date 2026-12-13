@@ -230,7 +230,10 @@ public class GuiLiquidExtractor extends GuiContainerGC
         List<String> fuelTankDesc = new ArrayList<String>();
         int fuelLevel = this.tileEntity.waterTank != null && this.tileEntity.waterTank.getFluid() != null ? this.tileEntity.waterTank.getFluid().amount : 0;
         int fuelCapacity = this.tileEntity.waterTank != null ? this.tileEntity.waterTank.getCapacity() : 0;
-        if(fluid != null) fuelTankDesc.add(EnumColor.YELLOW + this.tileEntity.waterTank.getFluid().getLocalizedName() + ": " + fuelLevel + " / " + fuelCapacity);       
+        String fluidName = fluid != null
+                ? fluid.getFluid().getLocalizedName()
+                : GCCoreUtil.translate("tile.FluidTank.name");
+        fuelTankDesc.add(EnumColor.YELLOW + fluidName + ": " + fuelLevel + " / " + fuelCapacity);
         this.fuelTankRegion.tooltipStrings = fuelTankDesc;
         /*
         for(int i = 0; i < this.inventorySlots.inventorySlots.size(); i++)

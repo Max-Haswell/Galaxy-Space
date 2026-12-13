@@ -236,7 +236,7 @@ public class TileEntityLiquidExtractor extends TileEntitySafeElectricBlockWithIn
             else if (block instanceof IFluidBlock)
             {
                 Fluid fluid = ((IFluidBlock) block).getFluid();
-                if (fluid != null)
+                if (fluid != null && !fluid.isGaseous())
                 {
                     fluidToExtract = new FluidStack(fluid, 1000);
                     consumeBlock = true;

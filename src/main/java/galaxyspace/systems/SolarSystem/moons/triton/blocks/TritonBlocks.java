@@ -80,7 +80,7 @@ public class TritonBlocks extends Block implements ITerraformableBlock, IDetecta
 			    	    */		
 		    	} 	    
 		    	
-		    	world.scheduleBlockUpdate(x, y, z, this, 0);
+			world.scheduleBlockUpdate(x, y, z, this, this.tickRate(world) + rand.nextInt(10));
 	    	}   
     	
     	
@@ -111,7 +111,7 @@ public class TritonBlocks extends Block implements ITerraformableBlock, IDetecta
     @Override
     public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase entity, ItemStack is) {
         world.setBlockMetadataWithNotify(x, y, z, is.getItemDamage(), 3);
-        world.scheduleBlockUpdate(x, y, z, this, 0);
+        world.scheduleBlockUpdate(x, y, z, this, this.tickRate(world) + world.rand.nextInt(10));
     }    
     
     @Override
