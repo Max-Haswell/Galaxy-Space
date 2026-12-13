@@ -95,6 +95,17 @@ public class GSEffectHandler
             	
 				 particle = new EntityJetpackSmokeFX(mc.theWorld, position, motion);
 			}
+            else if (particleID.equals("tritongeyser"))
+            {
+                EntityIceWater3 geyserParticle = new EntityIceWater3(mc.theWorld, position, motion,
+                        (Integer) otherInfo[0], (Integer) otherInfo[1], (Boolean) otherInfo[2],
+                        (Vector3) otherInfo[3], (Double) otherInfo[4]);
+                // EntityFX adds random initial momentum in its constructor. Triton's geyser plume
+                // should rise vertically instead of drifting in a fixed horizontal direction.
+                geyserParticle.motionX = 0.0D;
+                geyserParticle.motionZ = 0.0D;
+                particle = geyserParticle;
+            }
             else if(particleID.equals("waterbubbles")) {
             	
 				 particle = new EntityIceWater3(mc.theWorld, position, motion, (Integer) otherInfo[0], (Integer) otherInfo[1], (Boolean) otherInfo[2], (Vector3) otherInfo[3], (Double) otherInfo[4]);
