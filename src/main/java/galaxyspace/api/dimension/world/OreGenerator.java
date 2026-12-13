@@ -39,11 +39,18 @@ public class OreGenerator implements IWorldGenerator
     {
         if (world.provider.dimensionId == this.dimId)
         {
+            long heightRange = (long) this.maxGenerateLevel - this.minGenerateLevel;
+            if (this.amountPerChunk <= 0 || this.amountPerVein <= 0 || heightRange <= 0
+                    || heightRange > Integer.MAX_VALUE || this.oreBlock == null || this.replaceBlock == null)
+            {
+                return;
+            }
+
             for (int i = 0; i < this.amountPerChunk; i++)
             {
                 int x = chunkX * 16 + random.nextInt(16);
                 int z = chunkZ * 16 + random.nextInt(16);
-                int y = random.nextInt(Math.max(this.maxGenerateLevel - this.minGenerateLevel, 0)) + this.minGenerateLevel;
+                int y = random.nextInt((int) heightRange) + this.minGenerateLevel;
                 this.generateOre(world, random, x, y, z);
             }
         }

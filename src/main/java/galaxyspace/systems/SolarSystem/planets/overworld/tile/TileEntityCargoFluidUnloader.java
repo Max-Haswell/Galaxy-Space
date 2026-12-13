@@ -171,19 +171,7 @@ public class TileEntityCargoFluidUnloader extends TileEntitySafeElectricBlockWit
         {
             return false;
         }
-        if (side != this.getBlockMetadata() - 2)
-        {
-            if (slotID == 0)
-            {
-                return ItemElectricBase.isElectricItem(itemstack.getItem());
-            }
-            else
-            {
-                return true;
-            }
-        }
-
-        return false;
+        return slotID > 0 && side != this.getBlockMetadata() - 2;
     }
 
     @Override

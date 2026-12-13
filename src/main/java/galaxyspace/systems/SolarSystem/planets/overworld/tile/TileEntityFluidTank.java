@@ -185,7 +185,7 @@ public class TileEntityFluidTank extends TileEntityAdvanced implements IFluidHan
     @Override
     public int[] getAccessibleSlotsFromSide(int var1)
     {
-        return new int[] { 0 };
+        return new int[0];
     }
 
     @Override
@@ -197,7 +197,7 @@ public class TileEntityFluidTank extends TileEntityAdvanced implements IFluidHan
     @Override
     public boolean canExtractItem(int slotID, ItemStack itemstack, int j)
     {
-        return slotID == 0;
+        return false;
     }
 
 	/*
