@@ -76,7 +76,10 @@ public class TauCetiSystemBodies implements IBodiesHandler {
 		tcetiH = BodiesHelper.registerPlanet(tcetiSystem, "TauCetiH", GalaxySpace.ASSET_PREFIX, null, -1, -1, (float) Math.PI / 2, 1.0F, 0.75F, 15F);
 		tcetiE = BodiesHelper.registerPlanet(tcetiSystem, "TauCetiE", GalaxySpace.ASSET_PREFIX, null, -1, -1, (float) Math.PI, 1.0F, 1.25F, 30F);
 		
-		tcetiF = BodiesHelper.registerPlanet(tcetiSystem, "TauCetiF", GalaxySpace.ASSET_PREFIX, WorldProviderTCetiF.class, TCConfigDimensions.dimensionIDTauCetiF, 6, (float) Math.PI / 3, 1.0F, 1.5F, 60F);
+		boolean tauCetiFEnabled = TCConfigCore.enableTauCetiSystem && TCConfigDimensions.enableTauCetiF;
+		tcetiF = BodiesHelper.registerPlanet(tcetiSystem, "TauCetiF", GalaxySpace.ASSET_PREFIX,
+                tauCetiFEnabled ? WorldProviderTCetiF.class : null, TCConfigDimensions.dimensionIDTauCetiF,
+                tauCetiFEnabled ? 6 : -1, (float) Math.PI / 3, 1.0F, 1.5F, 60F);
         tcetiF.atmosphereComponent(IAtmosphericGas.CO2).atmosphereComponent(IAtmosphericGas.HELIUM).atmosphereComponent(IAtmosphericGas.ARGON).atmosphereComponent(IAtmosphericGas.OXYGEN);
 
 		// ---------------------------------------------
@@ -105,8 +108,10 @@ public class TauCetiSystemBodies implements IBodiesHandler {
 	
 	private static void registryteleport()
 	{
-		if(TCConfigCore.enableTauCetiSystem)
+		if (TCConfigCore.enableTauCetiSystem && TCConfigDimensions.enableTauCetiF)
+		{
 			GalacticraftRegistry.registerTeleportType(WorldProviderTCetiF.class, new WorldProviderTCetiF());
+		}
 	}
 	
 	@Override

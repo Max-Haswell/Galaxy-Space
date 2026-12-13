@@ -56,11 +56,15 @@ public class VegaSystemBodies implements IBodiesHandler{
         planetVega1 = (Planet) new Planet("Vega1").setParentSolarSystem(vegaSystem);
         planetVega1.setRingColorRGB(0.0F, 0.4F, 0.9F);
         planetVega1.setPhaseShift((float) Math.PI);
-        planetVega1.setTierRequired(8);
+        boolean vegaBEnabled = VGConfigCore.enableVegaSystem && VGConfigDimensions.enableVegaB;
+        planetVega1.setTierRequired(vegaBEnabled ? 8 : -1);
         planetVega1.setBodyIcon(new ResourceLocation(GalaxySpace.ASSET_PREFIX, "textures/gui/celestialbodies/vega/Vega1.png"));
         planetVega1.setRelativeDistanceFromCenter(new CelestialBody.ScalableDistance(0.5F, 0.5F));
         planetVega1.setRelativeOrbitTime(1.861993428258488499452354874042F);
-        planetVega1.setDimensionInfo(VGConfigDimensions.dimensionIDVegaB, WorldProviderVegaB.class);
+        if (vegaBEnabled)
+        {
+            planetVega1.setDimensionInfo(VGConfigDimensions.dimensionIDVegaB, WorldProviderVegaB.class);
+        }
        
         planetVegaasteroids = (Planet) new Planet("VegaAsteroids").setParentSolarSystem(vegaSystem);
         planetVegaasteroids.setRingColorRGB(1.1F, 0.0F, 0.0F);
@@ -105,8 +109,10 @@ public class VegaSystemBodies implements IBodiesHandler{
 	
 	private static void registryteleport()
 	{
-		if(VGConfigDimensions.enableVegaB)
+		if (VGConfigCore.enableVegaSystem && VGConfigDimensions.enableVegaB)
+		{
 			GalacticraftRegistry.registerTeleportType(WorldProviderVegaB.class, new WorldProviderVegaB());
+		}
 	}
 
 

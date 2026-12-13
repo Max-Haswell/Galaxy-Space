@@ -56,7 +56,11 @@ public class ACentauriSystemBodies implements IBodiesHandler{
     	
         centauriB = (Planet) BodiesHelper.registerPlanet(aCentauriSystem, "centauri_b", GalaxySpace.ASSET_PREFIX, null, -1, -1, (float) Math.PI, 1.5F, 0.3F, 1000F).setRingColorRGB(0.0F, 0.0F, 0.0F);
 		
-        proximaB = (Planet) BodiesHelper.registerPlanet(ProximaSystem, "proxima_b", GalaxySpace.ASSET_PREFIX, WorldProviderProximaB.class, ACConfigDimensions.dimensionIDProximaB, 6, (float) Math.PI * 3, 1.2F, 0.25F, 1.1F).setRingColorRGB(0.0F, 0.4F, 0.9F);
+        boolean proximaBEnabled = ACConfigCore.enableAlphaCentauriSystem && ACConfigDimensions.enableProximaB;
+        proximaB = (Planet) BodiesHelper.registerPlanet(ProximaSystem, "proxima_b", GalaxySpace.ASSET_PREFIX,
+                proximaBEnabled ? WorldProviderProximaB.class : null, ACConfigDimensions.dimensionIDProximaB,
+                proximaBEnabled ? 6 : -1, (float) Math.PI * 3, 1.2F, 0.25F, 1.1F)
+                .setRingColorRGB(0.0F, 0.4F, 0.9F);
         proximaB.atmosphereComponent(IAtmosphericGas.OXYGEN).atmosphereComponent(IAtmosphericGas.CO2).atmosphereComponent(IAtmosphericGas.ARGON).atmosphereComponent(IAtmosphericGas.WATER);
 		// ---------------------------------------------
         
@@ -93,11 +97,17 @@ public class ACentauriSystemBodies implements IBodiesHandler{
 	
 	private static void registryteleport()
 	{
-		GalacticraftRegistry.registerTeleportType(WorldProviderProximaB.class, new TeleportTypeProximaB());
+		if (ACConfigDimensions.enableProximaB)
+		{
+			GalacticraftRegistry.registerTeleportType(WorldProviderProximaB.class, new TeleportTypeProximaB());
+		}
 	}
 	
 	public void postInit(FMLPostInitializationEvent event)
 	{
-		CraftingRecipesProximaB.loadRecipes();
+		if (ACConfigCore.enableAlphaCentauriSystem)
+		{
+			CraftingRecipesProximaB.loadRecipes();
+		}
 	}
 }
