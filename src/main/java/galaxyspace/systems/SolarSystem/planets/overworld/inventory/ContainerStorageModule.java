@@ -58,6 +58,11 @@ public class ContainerStorageModule extends Container
     @Override
     public ItemStack transferStackInSlot(EntityPlayer par1EntityPlayer, int slotID)
     {
+        if (slotID < 0 || slotID >= this.inventorySlots.size())
+        {
+            return null;
+        }
+
         ItemStack returnStack = null;
         Slot slot = (Slot) this.inventorySlots.get(slotID);
         final int b = this.inventorySlots.size();

@@ -67,6 +67,11 @@ public class ContainerGasCollector extends Container
     @Override
     public ItemStack transferStackInSlot(EntityPlayer player, int index)
     {
+        if (index < 0 || index >= this.inventorySlots.size())
+        {
+            return null;
+        }
+
         ItemStack original = null;
         Slot slot = (Slot) this.inventorySlots.get(index);
 

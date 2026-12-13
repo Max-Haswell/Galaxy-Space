@@ -47,6 +47,11 @@ public class ContainerSolarPanel extends Container
     @Override
     public ItemStack transferStackInSlot(EntityPlayer par1EntityPlayer, int par1)
     {
+        if (par1 < 0 || par1 >= this.inventorySlots.size())
+        {
+            return null;
+        }
+
         ItemStack var2 = null;
         final Slot slot = (Slot) this.inventorySlots.get(par1);
         final int b = this.inventorySlots.size();

@@ -86,6 +86,11 @@ extends Container {
     }
 
     public ItemStack transferStackInSlot(EntityPlayer p_82846_1_, int p_82846_2_) {
+        if (p_82846_2_ < 0 || p_82846_2_ >= this.inventorySlots.size())
+        {
+            return null;
+        }
+
         ItemStack itemstack = null;
         Slot slot = (Slot)this.inventorySlots.get(p_82846_2_);
         if (slot != null && slot.getHasStack()) {

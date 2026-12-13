@@ -49,6 +49,11 @@ public class ContainerAdvFuelLoader extends Container
     @Override
     public ItemStack transferStackInSlot(EntityPlayer par1EntityPlayer, int par2)
     {
+        if (par2 < 0 || par2 >= this.inventorySlots.size())
+        {
+            return null;
+        }
+
         ItemStack var3 = null;
         final Slot slot = (Slot) this.inventorySlots.get(par2);
 
