@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Random;
 
 import cpw.mods.fml.common.IWorldGenerator;
+import galaxyspace.core.configs.GSConfigCore;
 import galaxyspace.core.world.worldengine.additions.WE_ChunkSmartLight;
 import galaxyspace.core.world.worldengine.additions.WE_CreateChunkGen;
 import galaxyspace.core.world.worldengine.additions.WE_CreateChunkGen_InXYZ;
@@ -76,14 +77,16 @@ public class WE_ChunkProvider extends ChunkProviderGenerate {
 		createChunkGen_List.add(new WE_CaveGen         ());
 		createChunkGen_List.add(new WE_RavineGen       ());
 		
-		WE_OreGen standardOres = new WE_OreGen();
-		standardOres.add(Blocks.gold_ore   , (byte)0, Blocks.stone, 4,  0,  32,  4, 24, 45, 16);
-		standardOres.add(Blocks.iron_ore   , (byte)0, Blocks.stone, 6,  0,  64,  8, 32, 90, 72);
-		standardOres.add(Blocks.coal_ore   , (byte)0, Blocks.stone, 6, 32, 128, 16, 48, 60, 56);
-		standardOres.add(Blocks.lapis_ore  , (byte)0, Blocks.stone, 4,  0,  16,  8, 24, 30, 16);
-		standardOres.add(Blocks.diamond_ore, (byte)0, Blocks.stone, 3,  0,  16,  4, 24, 45, 16);
-		standardOres.add(Blocks.emerald_ore, (byte)0, Blocks.stone, 2,  0,  16,  4, 24, 45, 24);
-		decorateChunkGen_List.add(standardOres);
+		if (GSConfigCore.enableOresGeneration) {
+			WE_OreGen standardOres = new WE_OreGen();
+			standardOres.add(Blocks.gold_ore   , (byte)0, Blocks.stone, 4,  0,  32,  4, 24, 45, 16);
+			standardOres.add(Blocks.iron_ore   , (byte)0, Blocks.stone, 6,  0,  64,  8, 32, 90, 72);
+			standardOres.add(Blocks.coal_ore   , (byte)0, Blocks.stone, 6, 32, 128, 16, 48, 60, 56);
+			standardOres.add(Blocks.lapis_ore  , (byte)0, Blocks.stone, 4,  0,  16,  8, 24, 30, 16);
+			standardOres.add(Blocks.diamond_ore, (byte)0, Blocks.stone, 3,  0,  16,  4, 24, 45, 16);
+			standardOres.add(Blocks.emerald_ore, (byte)0, Blocks.stone, 2,  0,  16,  4, 24, 45, 24);
+			decorateChunkGen_List.add(standardOres);
+		}
 		//-//
 		WE_LakeGen lavaLakes = new WE_LakeGen();
 		lavaLakes.lakeBlock = Blocks.lava;
