@@ -54,10 +54,18 @@ public class BarnardsSystemBodies implements IBodiesHandler{
         // TODO Barnards System ----------------------------        
         BarnardsSystem = BodiesHelper.registerSolarSystem(GalaxySpace.ASSET_PREFIX, "barnards", Galaxies.MILKYWAY, new Vector3(1.0F, -2.0F, 0.0F), "barnarda_a", 1.0F);
         barnardaB = (Planet) BodiesHelper.registerPlanet(BarnardsSystem, "barnarda_b", GalaxySpace.ASSET_PREFIX, null, -1, -1, (float) Math.PI, 1.0F, 0.5F, 2.5F);
-        barnardaC = (Planet) BodiesHelper.registerPlanet(BarnardsSystem, "barnarda_c", GalaxySpace.ASSET_PREFIX, WorldProviderBarnardaC_WE.class, BRConfigDimensions.dimensionIDBarnardaC, 6, (float) Math.PI / 2, 1.0F, 0.75F, 6.5F).setRingColorRGB(0.0F, 1.1F, 0.0F).atmosphereComponent(IAtmosphericGas.CO2).atmosphereComponent(IAtmosphericGas.OXYGEN).atmosphereComponent(IAtmosphericGas.ARGON);
+        barnardaC = (Planet) BodiesHelper.registerPlanet(BarnardsSystem, "barnarda_c", GalaxySpace.ASSET_PREFIX,
+                BRConfigDimensions.enableBarnardaC ? WorldProviderBarnardaC_WE.class : null,
+                BRConfigDimensions.dimensionIDBarnardaC, BRConfigDimensions.enableBarnardaC ? 6 : -1,
+                (float) Math.PI / 2, 1.0F, 0.75F, 6.5F)
+                .setRingColorRGB(0.0F, 1.1F, 0.0F)
+                .atmosphereComponent(IAtmosphericGas.CO2)
+                .atmosphereComponent(IAtmosphericGas.OXYGEN)
+                .atmosphereComponent(IAtmosphericGas.ARGON);
         barnardaC1 = (Moon) BodiesHelper.registerMoon(barnardaC, "barnarda_c1", GalaxySpace.ASSET_PREFIX,
-                BRConfigDimensions.enableBarnardaC1 ? WorldProviderBarnardaC1_WE.class : null,
-                BRConfigDimensions.dimensionIDBarnardaC1, BRConfigDimensions.enableBarnardaC1 ? 6 : -1,
+                BRConfigDimensions.enableBarnardaC && BRConfigDimensions.enableBarnardaC1 ? WorldProviderBarnardaC1_WE.class : null,
+                BRConfigDimensions.dimensionIDBarnardaC1,
+                BRConfigDimensions.enableBarnardaC && BRConfigDimensions.enableBarnardaC1 ? 6 : -1,
                 (float) Math.PI / 2, 0.0017F, 25.5F, 45000.0F);
         barnardaC1.atmosphereComponent(IAtmosphericGas.CO2).atmosphereComponent(IAtmosphericGas.NITROGEN).atmosphereComponent(IAtmosphericGas.ARGON);
         barnardaE = (Planet) BodiesHelper.registerPlanet(BarnardsSystem, "barnarda_e", GalaxySpace.ASSET_PREFIX, WorldProviderBarnardaE_WE.class, BRConfigDimensions.dimensionIDBarnardaC-1, 6, (float) Math.PI / 4, 1.0F, 2.3F, 12.5F);
