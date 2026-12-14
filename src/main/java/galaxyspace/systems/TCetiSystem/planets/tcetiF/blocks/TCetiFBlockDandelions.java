@@ -129,9 +129,10 @@ public class TCetiFBlockDandelions extends Block implements IShearable
         }
     }
     
+    @Override
     public int quantityDropped(Random random)
     {
-        return 0;
+        return 1;
     }
     
     @Override

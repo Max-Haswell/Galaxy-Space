@@ -207,26 +207,26 @@ tile.Proxima_B_Emerald_Ore.name=Emerald Ore
 tile.FrozenLog.name=Frozen Wood
 tile.BurntLog.name=Burnt Wood
 
-tile.BarnardaCGrass.name=Barnarda C Grass
-tile.BarnardaCLog.name=Barnarda C Violet Log
-tile.BarnardaCBlocks.dirt.name=Barnarda C Dirt
-tile.BarnardaCBlocks.stone.name=Barnarda C Stone
-tile.BarnardaCBlocks.cobblestone.name=Barnarda C Cobblestone
-tile.BarnardaCBlocks.stone_bricks.name=Barnarda C Stonebricks
-tile.BarnardaCBlocks.oak_planks.name=Barnarda C Violet Oak Planks
-tile.BarnardaC1Blocks.snowy_surface.name=Barnarda C1 Snowy Surface
-tile.BarnardaC1Blocks.snowy_subsurface.name=Barnarda C1 Snowy Subsurface
-tile.BarnardaC1Blocks.icy_subsurface.name=Barnarda C1 Icy Subsurface
-tile.BarnardaC1Blocks.stone.name=Barnarda C1 Stone
-tile.BarnardaC1Blocks.onyx_ore.name=Barnarda C1 Onyx Ore
-tile.BarnardaC1Blocks.iron_ore.name=Barnarda C1 Iron Ore
-tile.BarnardaC1Blocks.copper_ore.name=Barnarda C1 Copper Ore
-tile.BarnardaC1Blocks.tin_ore.name=Barnarda C1 Tin Ore
-tile.BarnardaC1Decorations.icy_dripstone_base.name=Barnarda C1 Icy Dripstone Base
-tile.BarnardaC1Decorations.icy_dripstone_large.name=Barnarda C1 Large Icy Dripstone
-tile.BarnardaC1Decorations.icy_dripstone_medium.name=Barnarda C1 Medium Icy Dripstone
-tile.BarnardaC1Decorations.icy_dripstone_small.name=Barnarda C1 Small Icy Dripstone
-tile.BarnardaC1Decorations.icy_dripstone_thin.name=Barnarda C1 Thin Icy Dripstone
+tile.BarnardaCGrass.name=Barnard C Grass
+tile.BarnardaCLog.name=Barnard C Violet Wood
+tile.BarnardaCBlocks.dirt.name=Barnard C Dirt
+tile.BarnardaCBlocks.stone.name=Barnard C Stone
+tile.BarnardaCBlocks.cobblestone.name=Barnard C Cobblestone
+tile.BarnardaCBlocks.stone_bricks.name=Barnard C Stone Bricks
+tile.BarnardaCBlocks.oak_planks.name=Barnard C Violet Planks
+tile.BarnardaC1Blocks.snowy_surface.name=Barnard C1 Snowy Surface
+tile.BarnardaC1Blocks.snowy_subsurface.name=Barnard C1 Snowy Subsurface
+tile.BarnardaC1Blocks.icy_subsurface.name=Barnard C1 Icy Subsurface
+tile.BarnardaC1Blocks.stone.name=Barnard C1 Stone
+tile.BarnardaC1Blocks.onyx_ore.name=Barnard C1 Onyx Ore
+tile.BarnardaC1Blocks.iron_ore.name=Barnard C1 Iron Ore
+tile.BarnardaC1Blocks.copper_ore.name=Barnard C1 Copper Ore
+tile.BarnardaC1Blocks.tin_ore.name=Barnard C1 Tin Ore
+tile.BarnardaC1Decorations.icy_dripstone_base.name=Barnard C1 Dripstone Base
+tile.BarnardaC1Decorations.icy_dripstone_large.name=Barnard C1 Dripstone Large
+tile.BarnardaC1Decorations.icy_dripstone_medium.name=Barnard C1 Dripstone Medium
+tile.BarnardaC1Decorations.icy_dripstone_small.name=Barnard C1 Dripstone Small
+tile.BarnardaC1Decorations.icy_dripstone_thin.name=Barnard C1 Dripstone Thin
 tile.BarnardaCOres.coal_ore.name=Coal Ore
 tile.BarnardaCOres.iron_ore.name=Iron Ore
 tile.BarnardaCOres.gold_ore.name=Gold Ore
@@ -240,35 +240,35 @@ tile.BarnardaCOres.aluminum_ore.name=Aluminum Ore
 tile.BarnardaCOres.quartz_ore.name=Quartz Ore
 tile.BarnardaCOres.cobaltum_ore.name=Cobaltum Ore
 tile.BarnardaCOres.nickel_ore.name=Nickel Ore
-tile.BarnardaCLeaves.violet_leaves.name=Barnarda C Violet Leaves
-tile.BarnardaCFallingBlocks.sand.name=Barnarda C Sand
-tile.BarnardaCDandelions.hopper_flower.name=Barnarda C Hopper Flower
-tile.BarnardaCDandelions.leaves_balls.name=Barnarda C Leaves Balls
-tile.BarnardaCDandelions.light_balls.name=Barnarda C Light Balls
-tile.BarnardaCDandelions.tallgrass.name=Barnarda C Tallgrass
-tile.BarnardaCDandelions.desert_flower_down.name=Barnarda C Desert Flower
-tile.BarnardaCDandelions.desert_flower_up.name=Barnarda C Desert Flower
-tile.BarnardaCDandelions.reeds.name=Barnarda C Reeds
-tile.BarnardaCDandelions.reeds_fruits.name=Barnarda C Fruit Reeds
-tile.BarnardaCWaterGrass.name=Barnarda C Waterlily
+tile.BarnardaCLeaves.violet_leaves.name=Barnard C Violet Leaves
+tile.BarnardaCFallingBlocks.sand.name=Barnard C Sand
+tile.BarnardaCDandelions.hopper_flower.name=Barnard C Hopper Flower
+tile.BarnardaCDandelions.leaves_balls.name=Barnard C Leaves Balls
+tile.BarnardaCDandelions.light_balls.name=Barnard C Light Balls
+tile.BarnardaCDandelions.tallgrass.name=Barnard C Grass
+tile.BarnardaCDandelions.desert_flower_down.name=Barnard C Desert Flower
+tile.BarnardaCDandelions.desert_flower_up.name=Barnard C Desert Flower
+tile.BarnardaCDandelions.reeds.name=Barnard C Reeds
+tile.BarnardaCDandelions.reeds_fruits.name=Barnard C Fruit Reeds
+tile.BarnardaCWaterGrass.name=Barnard C Waterlily
 
-tile.BarnardaEBlocks.grunt.name=Barnarda E Grunt
-tile.BarnardaEBlocks.subgrunt.name=Barnarda E Subgrunt
+tile.BarnardaEBlocks.grunt.name=Barnard E Grunt
+tile.BarnardaEBlocks.subgrunt.name=Barnard E Subgrunt
 tile.BarnardaEBlocks.oreIron.name=Iron Ore
 tile.BarnardaEBlocks.oreGold.name=Gold Ore
 
 tile.VegaBGrunt.name=Vega B Surface Rock
 tile.VegaBSubGrunt.name=Vega B Subsurface Rock
 
-tile.TCetiFGrunt.name=T Ceti F Surface Rock
-tile.TCetiFSubGrunt.name=T Ceti F Subsurface Rock
-tile.TCetiFStone.name=T Ceti F Stone Rock
-tile.TCetiFBlockDandelions.TCetiFDandelion1.name=T Ceti F Seaweed
-tile.TCetiFBlockDandelions.TCetiFDandelion2.name=T Ceti F Seaweed
-tile.TCetiFBlockDandelions.TCetiFDandelion3.name=T Ceti F Seaweed
-tile.TCetiFBlockDandelions.TCetiFDandelion4.name=T Ceti F Seaweed
-tile.TCetiFBlockDandelions.TCetiFDandelion5.name=T Ceti F Seaweed
-tile.TCetiFBlockDandelions.TCetiFDandelion6.name=T Ceti F Seaweed
+tile.TCetiFGrunt.name=τ Ceti F Surface Rock
+tile.TCetiFSubGrunt.name=τ Ceti F Subsurface Rock
+tile.TCetiFStone.name=τ Ceti F Stone Rock
+tile.TCetiFBlockDandelions.TCetiFDandelion1.name=τ Ceti F Seaweed
+tile.TCetiFBlockDandelions.TCetiFDandelion2.name=τ Ceti F Seaweed
+tile.TCetiFBlockDandelions.TCetiFDandelion3.name=τ Ceti F Seaweed
+tile.TCetiFBlockDandelions.TCetiFDandelion4.name=τ Ceti F Seaweed
+tile.TCetiFBlockDandelions.TCetiFDandelion5.name=τ Ceti F Seaweed
+tile.TCetiFBlockDandelions.TCetiFDandelion6.name=τ Ceti F Seaweed
 
 |/////////////////////////////////////////|
 #||||||||||||Tile Description||||||||||||||
@@ -314,7 +314,7 @@ tile.HydroponicFarm.desc=Installed on top of the Hydroponic Base. It is necessar
 tile.LiquidSeparator.name=Liquid Separator
 tile.LiquidSeparator.desc=Separates the liquid into its component parts or connects the parts together.
 tile.radiation_stabiliser.name=Magnetic Field Generator
-tile.radiation_stabiliser.desc=Creates a field that protects against solar radiation. Supports the module to extend the range.
+tile.radiation_stabiliser.desc=Creates a field that protects against solar radiation. The range can be extended by installing additional modules.
 tile.ModificationTable.name=Modification Table
 tile.ModificationTable.desc=WIP
 tile.OxygenFiller.name=Oxygen Filler
@@ -322,8 +322,8 @@ tile.OxygenFiller.desc=Fills the canisters with oxygen. Better compressor!
 
 tile.BaseMachineFrame.name=Based Machine Frame
 tile.MachineFrame.name=Advanced Machine Frame
-tile.coefficient.desc=Coefficient of generation
-tile.coefficientcraft.desc=Coefficient of speed craft
+tile.coefficient.desc=Generation modifier
+tile.coefficientcraft.desc=Crafting speed modifier
 
 tile.DungeonBricks.name=Dungeon Brick
 tile.DungeonGlowstone.name=Dungeon Glowstone
@@ -414,8 +414,8 @@ item.PlasticFan.name=Plastic Fan
 item.CarbonFan.name=Carbon Fan
 item.fan.durability=Durability
 
-gui.rotor_slot_desc.0=Rotor slot, place a rotor here.
-gui.rotor_slot_desc.1=Better rotors generate more energy.
+gui.rotor_slot_desc.0=Rotor slot, place rotor here.
+gui.rotor_slot_desc.1=The better the rotor, the more energy it generates.
 
 item.ModuleSmallFuelCanister.name=Small Fuel Canister
 item.ModuleSmallCanister.name=Blank Fuel Tank
@@ -442,7 +442,7 @@ item.thermal_padding_t3.name=Thermal Padding (Tier 3)
 item.thermal_padding_t4.name=Thermal Padding (Tier 4)
 item.animal_cage.name=Animal Cage
 gui.animal_cage.desc=Allows you to transport animals. It is destroyed after three releases.
-gui.animal_cage_stored.desc=Stored animal:
+gui.animal_cage_stored.desc=Stored Animal:
 
 item.RocketCone.name=Durable Nose Cone
 item.RocketBody.name=Durable Rocket Body
@@ -492,8 +492,8 @@ tile.SulfurAcid.name=Sulfuric Acid
 
 fluid.helium3=Helium-3
 fluid.hydrogen2=Heavy Water
-fluid.heliumhydrogen=Helium-Hydrogen Fluid
-fluid.liquidethanemethane=Ethane-Methane Fluid
+fluid.heliumhydrogen=Liquid Helium-Hydrogen
+fluid.liquidethanemethane=Liquid Ethane-Methane
 fluid.sulfuricacid=Sulfuric Acid
 fluid.naturegas=Natural Gas
 
@@ -518,7 +518,7 @@ tile.NatureGas.name=Natural Gas
 #||||||||||||||||Potions|||||||||||||||||||
 |\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\|
 potion.radiation=Solar Radiation
-potion.antiradiation=Antiradiation Effect
+potion.antiradiation=Anti-Radiation Effect
 
 |/////////////////////////////////////////|
 #|||||||||||||||||GUI||||||||||||||||||||||
@@ -541,10 +541,10 @@ gui.schematicbox.desc=Contains basic schemes for rockets.
 gui.spacesuit.desc=High strength suit. It stabilizes atmospheric pressure and add protect from solar radiation.
 gui.spacesuit_helmet.desc=Helmet allows for longer under water.
 
-gui.module_expander.desc=Slot for the module "Expander". Increases the range of the magnetic field.
+gui.module_expander.desc=Slot for the Expander Module. Increases the range of the magnetic field.
 gui.module_pressure.desc=Slot for the module "Stabilization". Creates a protective layer that stabilizes atmospheric pressure.
 
-gui.message.need_advanced_lp.desc=Can place only on Advanced Landing Pad.
+gui.message.need_advanced_lp.desc=Can only be placed on Advanced Landing Pad.
 gui.message.fuel_type.desc=Fuel Type:
 
 gui.module.desc=Rocket Module
@@ -557,17 +557,17 @@ gui.status.nofuelgenerator.name=No Fuel
 gui.status.nowatergenerator.name=No Heavy Water
 gui.warning.atmosphericPressure=High atmospheric pressure!
 gui.warning.solarRadiation=High radiation level!
-gui.status.nowind.name=No Wind!
+gui.status.nowind.name=No Wind
 gui.message.needfrequencyModule=Hey! I need have Frequency Module!
 
-gui.message.needoxygen=Oxygen is necessary to perform this action.
+gui.message.needoxygen=Oxygen is required to perform this action.
 gui.message.needoxygenthermal=Oxygen and thermal control is necessary to perform this action.
-gui.message.needoxygen.food=Oxygen is necessary to use earth food!
+gui.message.needoxygen.food=Oxygen is required to use traditional food. You can use canned food instead.
 gui.message.needoxygenandthermal.food=Oxygen and thermal control is necessary to use earth food!
 
 gui.message.younothaveradiation=You not have Solar Radiaton!
 gui.message.cooling=Cooling
-gui.message.active_pressure_shield.name=Active shield from atm. pressure.
+gui.message.active_pressure_shield.name=Atmospheric pressure shield is currently active.
 
 keybind.togglehelmet.name=[GS] Toggle sensor lens in helmet 
 keybind.togglejetpack.name=[GS] Toggle jetpack
@@ -637,35 +637,35 @@ gui.message.fuelset=Fuel Residue:
 gui.message.yes=Yes
 gui.message.no=No
 
-gui.module.caninstall=Can install modules in Modification Table. 
-gui.module.list=List Modules:
+gui.module.caninstall=Modules can be installed in the Modification Table.
+gui.module.list=List of modules:
 gui.module.available_modules=Available modules:
 
 gui.module.sensor=Sensor Glasses
-gui.module.sensor.desc=Added sensory glasses to the helmet. Scan the area around the player and display the ore on the screen. Also highlight the monsters.
+gui.module.sensor.desc=Adds Sensor Glasses to the helmet. Displays nearby ores and monsters.
 gui.module.nightvision=Night Vision
-gui.module.nightvision.desc=Lets see in the dark. Useful for studies of dark places, and with no torchs.
+gui.module.nightvision.desc=Allows you to see in the dark. Useful for exploring dark places without torches.
 gui.module.jetpack=Electric Jetpack
-gui.module.jetpack.desc=Inserted jetpack. Allows you to flit like a butterfly, until the charge in the chestplate runs out.
-gui.module.speed=Run Boosters
-gui.module.speed.desc=Installing accelerators allowed to slightly increase the speed of running. Now you can run away from the enemy even faster!
+gui.module.jetpack.desc=Integrated jetpack. Allows you to flutter like a butterfly until the chestplate's charge runs out.
+gui.module.speed=Speed Boosters
+gui.module.speed.desc=Installing boosters slightly increases your running speed. Now you can run away from enemies even faster!
 gui.module.gravity=Gravity Force
-gui.module.gravity.desc=The layer of magnesium plates, as it turned out, gave the effect of gravity. Adaptation on the planets is now much better!
-gui.module.stepassist=Increased Step
-gui.module.stepassist.desc=It would seem that the installation of the slimeball will lead nowhere ... But now you can run in blocks, the word is running up the stairs!
+gui.module.gravity.desc=The layer of magnesium plates gives the effect of gravity. Adaptation on planets is now much easier!
+gui.module.stepassist=Bigger Step
+gui.module.stepassist.desc=Installing a slimeball seems useless... But now you can run up blocks like a staircase!
 gui.module.jump=High Jump
-gui.module.jump.desc=Installing the pistons was one of the good ideas. Now your jump is 2 times higher than usual!
+gui.module.jump.desc=Installing pistons was a good idea! Now you can jump twice as high as usual!
 gui.module.energy=Advanced Battery
-gui.module.energy.desc=Increases the maximum energy.
+gui.module.energy.desc=Doubles the maximum energy supply limit.
 gui.module.autofeeding=Autofeeding
-gui.module.autofeeding.desc=Automatically consumes food from the inventory while the helmet module is enabled.
+gui.module.autofeeding.desc=Automatically consumes food from the inventory, satiating the player.
 gui.module.thaumvision=Thaumic Glasses
 gui.module.thaumvision.desc=It allows you to see the Vis energy.
 
 gui.message.forrbiden_modules.name=Incompatible with:
 gui.module.active=Active module
 gui.module.passive=Passive module
-gui.module.empty_slot=Empty slot. Place item in slot.
+gui.module.empty_slot=Empty slot. Place a module in the slot.
 
 gui.message.effectVisible.name=Effects visible
 gui.tank.passiveOxygenRegen.desc1=Passively generate oxygen
@@ -691,8 +691,8 @@ gui.ancient_sword_3=In charge mode and blocking throws enemy a small distance an
 gui.quantbow.desc1=x1.5 Durability and x2 Damage!
 gui.quantbow.desc2=Fiery Arrows
 
-gui.status.nowind.name=No Wind!
-gui.gravity.radius.name=Radius of action:
+gui.status.nowind.name=No Wind
+gui.gravity.radius.name=Working area:
 gui.gravity.strength.name=Gravity strength:
 
 # Oxygen tank settings
@@ -746,7 +746,7 @@ moon.mimas=Mimas
 moon.enceladus=Enceladus
 moon.tethys=Tethys
 moon.dione=Dione
-moon.rheya=Rheya
+moon.rheya=Rhea
 moon.titan=Titan
 moon.iapetus=Iapetus
 moon.miranda=Miranda
@@ -771,14 +771,14 @@ planet.centauri_b=α Centauri B
 star.proxima=Proxima Centauri
 planet.proxima_b=Proxima B
 
-solarsystem.barnards=Barnard's System
-star.barnarda_a=Barnarda A
-planet.barnarda_b=Barnarda B
-planet.barnarda_c=Barnarda C
-moon.barnarda_c1=Barnarda C1
-planet.barnarda_e=Barnarda E
-gc.configgui.dimensionIDBarnardaC1=Dimension ID for Barnarda C1
-gc.configgui.enableBarnardaC1=Enable Barnarda C1
+solarsystem.barnards=Barnard's Star
+star.barnarda_a=Barnard's Star
+planet.barnarda_b=Barnard B
+planet.barnarda_c=Barnard C
+moon.barnarda_c1=Barnard C1
+planet.barnarda_e=Barnard E
+gc.configgui.dimensionIDBarnardaC1=Dimension ID for Barnard C1
+gc.configgui.enableBarnardaC1=Enable Barnard C1
 gc.configgui.enableJupiter=Enable Jupiter and its moons on the celestial map
 gc.configgui.enableSaturn=Enable Saturn and its moons on the celestial map
 gc.configgui.enableUranus=Enable Uranus and its moons on the celestial map
@@ -796,7 +796,7 @@ planet.Vega2=Vega C
 planet.VegaAsteroids=Asteroid Belt
 planet.VegaAsteroids2=Asteroid Belt
 
-solarsystem.tauceti=τ Ceti System
+solarsystem.tauceti=τ Ceti
 star.TauCetiA=τ Ceti
 planet.TauCetiG=τ Ceti G
 planet.TauCetiH=τ Ceti H

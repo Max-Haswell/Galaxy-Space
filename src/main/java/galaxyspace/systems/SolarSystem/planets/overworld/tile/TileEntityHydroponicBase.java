@@ -176,8 +176,9 @@ public class TileEntityHydroponicBase extends TileEntitySafeElectricBlockWithInv
 				
 				if (this.hasEnoughEnergyToRun)
                 {
-                    if (this.processTicks == 0)
+                    if (this.processTicks <= 0)
                     {
+                        // Older saves can contain a negative countdown from the fertilizer speed-up.
                         this.processTicks = this.processTimeRequired;
                     }
                     else
@@ -191,19 +192,18 @@ public class TileEntityHydroponicBase extends TileEntitySafeElectricBlockWithInv
                         if (this.processTicks % 50 == 0)
                         	this.waterTank.drain(1, true);
     					
-                        if(this.containingItems[8] != null 
-                        		&& (this.containingItems[8].getItem() == Items.dye && this.containingItems[8].getItemDamage() == 15 
-                        		|| this.containingItems[8].getItem() == GSItems.BasicItems && this.containingItems[8].getItemDamage() == 5))
+                        if (this.processTicks > 0 && this.processTicks % 100 == 0
+                                && this.containingItems[8] != null
+                                && (this.containingItems[8].getItem() == Items.dye && this.containingItems[8].getItemDamage() == 15
+                                        || this.containingItems[8].getItem() == GSItems.BasicItems && this.containingItems[8].getItemDamage() == 5))
                         {
-                        	
-                        	if (this.processTicks % 100 == 0) {
-                        		this.processTicks -= 2000;
-                        		if(this.containingItems[8].stackSize > 1) this.containingItems[8].stackSize--;
-                        		else this.containingItems[8] = null;
-                        	}
-                        	
+                            // 1.7.10 has one countdown for all farms, so one fertilizer item boosts the shared cycle.
+                            // Clamp the countdown to the next tick to avoid a negative timer or a wasted item at completion.
+                            this.processTicks = Math.max(1, this.processTicks - 2000);
+                            if (this.containingItems[8].stackSize > 1) this.containingItems[8].stackSize--;
+                            else this.containingItems[8] = null;
                         }
-                        
+
                     }
                 }
                 else if (this.processTicks > 0 && this.processTicks < this.processTimeRequired)
