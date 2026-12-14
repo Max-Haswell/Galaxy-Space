@@ -41,6 +41,12 @@ public class EnceladusBlocks extends Block implements ITerraformableBlock, IDete
         this.setBlockTextureName("dirt");
 
     }
+
+    @Override
+    public float getBlockHardness(World world, int x, int y, int z)
+    {
+        return world.getBlockMetadata(x, y, z) == 0 ? 0.2F : super.getBlockHardness(world, x, y, z);
+    }
     
     @Override
     public Block setStepSound(Block.SoundType p_149672_1_)

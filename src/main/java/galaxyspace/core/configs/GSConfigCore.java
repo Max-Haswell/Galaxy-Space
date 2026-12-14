@@ -63,6 +63,8 @@ public class GSConfigCore
     public static boolean enableDynamicImgOnMap;
     public static boolean enableRenderImgOnSky;
     public static boolean enableNewTierSystem;
+    public static boolean enableWeatherDamage = true;
+    public static float toxicRainDamageRate = 1.0F;
 
     
     public static String keyOverrideToggleHelmet, keyOverrideToggleChest, keyOverrideToggleLegs, keyOverrideToggleBoots;
@@ -405,7 +407,19 @@ public class GSConfigCore
             prop.comment = "Set HUD position. (up or top, center, down or bottom)";
             prop.setLanguageKey("gc.configgui.spacesuit_pos");
             spacesuit_pos = prop.getString();
-            propOrder.add(prop.getName());  
+            propOrder.add(prop.getName());
+
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableWeatherDamage", true);
+            prop.comment = "Enable or disable damage from toxic rain on Titan.";
+            prop.setLanguageKey("gs.configgui.enableWeatherDamage").setRequiresMcRestart(true);
+            enableWeatherDamage = prop.getBoolean(true);
+            propOrder.add(prop.getName());
+
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "toxicRainDamageRate", 1.0D);
+            prop.comment = "Damage multiplier for Titan's toxic rain.";
+            prop.setLanguageKey("gs.configgui.toxicRainDamageRate").setRequiresMcRestart(true);
+            toxicRainDamageRate = Math.max(0.0F, (float) prop.getDouble());
+            propOrder.add(prop.getName());
             
             prop = config.get(Constants.CONFIG_CATEGORY_ENTITIES, "registeredRocket", registeredRocket);
             prop.comment = "Registered rcokets. (Ex. 456 - all tiers in GS, 45 - only 4 and 5 tier.)";

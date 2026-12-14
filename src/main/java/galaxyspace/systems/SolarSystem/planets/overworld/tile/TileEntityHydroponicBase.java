@@ -284,56 +284,69 @@ public class TileEntityHydroponicBase extends TileEntitySafeElectricBlockWithInv
 	}	
 	
 	public boolean canProcess()
-    {
-		if (this.waterTank.getFluidAmount() < 10 * this.getModuleLevel())        
-      		return false;
-		
-		for(int i = 1; i <= this.getModuleLevel(); i++)
+	{
+		int moduleLevel = this.getModuleLevel();
+		if (moduleLevel <= 0 || this.waterTank.getFluidAmount() < 10 * moduleLevel)
 		{
-			if(this.containingItems[i*2+1] != null && this.containingItems[i*2+1].stackSize >= 64) return false;
-			
-			if(this.containingItems[i*2] != null && this.containingItems[i*2].getItem() != Items.wheat_seeds
-					&& this.containingItems[i*2+1] != null && (!this.containingItems[i*2+1].isItemEqual(containingItems[i*2]))) {						
-					return false;
-			}
-		
-			if(this.containingItems[i*2] == null) return false;
-			
-			ItemStack stack = this.containingItems[i*2];
-			SeedData data = getSeedData(stack);
-			
-			if(data == null) return false;
-			if(this.containingItems[i*2+1] != null && this.containingItems[i*2+1].getItem() != data.getProduct(false).getItem()) return false;
-			
+			return false;
 		}
-		
-		
-		
-		/*
-		if(this.getModuleLevel() == 4)
-			if(this.containingItems[2] == null || this.containingItems[4] == null || this.containingItems[6] == null || this.containingItems[8] == null)    	
-				return false;*/
-        
-		return true;		
-    }
+
+		for (int i = 1; i <= moduleLevel; i++)
+		{
+			ItemStack input = this.containingItems[i * 2];
+			if (input == null)
+			{
+				return false;
+			}
+
+			SeedData data = getSeedData(input);
+			if (data == null)
+			{
+				return false;
+			}
+
+			ItemStack product = data.getProduct(false);
+			if (product == null || product.stackSize <= 0)
+			{
+				return false;
+			}
+
+			int maxBatchSize = product.stackSize + (data.hasRandCount[0] ? 2 : 0);
+			if (maxBatchSize > product.getMaxStackSize())
+			{
+				return false;
+			}
+
+			ItemStack output = this.containingItems[i * 2 + 1];
+			if (output != null && (!output.isItemEqual(product)
+					|| output.stackSize + maxBatchSize > output.getMaxStackSize()))
+			{
+				return false;
+			}
+		}
+
+		return true;
+	}
 	
 	public void smeltItem()
     {
-		for(int i = 1; i < 4; i++)
+		for(int i = 1; i <= this.getModuleLevel(); i++)
 			if(this.containingItems[i*2] != null) {
 				
 				Random rand = new Random();
 				SeedData seed = this.getSeedData(this.containingItems[i*2]);
 				
-				if (seed != null && this.containingItems[i*2].isItemEqual(seed.getSeed())) 
+				if (seed != null && this.containingItems[i*2].isItemEqual(seed.getSeed()))
 				{
+					int productCount = seed.getProduct(false).stackSize
+							+ (seed.hasRandCount[0] ? rand.nextInt(3) : 0);
 					if(this.containingItems[i*2+1] == null) {
 						ItemStack stack = seed.getProduct(false).copy();
-						stack.stackSize = (1 + (seed.hasRandCount[0] ? rand.nextInt(3) : 0));						
-						this.containingItems[i*2+1] = stack;						
+						stack.stackSize = productCount;
+						this.containingItems[i*2+1] = stack;
 					}
-					else 
-						this.containingItems[i*2+1].stackSize += (1 + (seed.hasRandCount[0] ? rand.nextInt(3) : 0));
+					else
+						this.containingItems[i*2+1].stackSize += productCount;
 				/*
 					if(seed.getProduct(true) != null && rand.nextInt(101 - seed.secondchance) == 0)
 					{

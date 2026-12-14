@@ -4,6 +4,7 @@ import galaxyspace.core.prefab.items.modules.ItemModule;
 import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.core.util.GSUtils.Module_Type;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.oredict.OreDictionary;
 
 public class Jetpack extends ItemModule {
 
@@ -29,7 +30,7 @@ public class Jetpack extends ItemModule {
 
 	@Override
 	public ItemStack[] getItemsForModule() {
-		return new ItemStack[] { new ItemStack(GSItems.JetPack, 1, GSItems.JetPack.getMaxDamage()) };
+		return new ItemStack[] { new ItemStack(GSItems.JetPack, 1, OreDictionary.WILDCARD_VALUE) };
 	}
 
 	@Override

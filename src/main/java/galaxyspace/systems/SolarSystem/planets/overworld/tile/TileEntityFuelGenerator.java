@@ -128,10 +128,12 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
                 {
 	                FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[0]);
 	
-	                if (liquid != null)
+	                if (liquid != null && liquid.getFluid() != null)
 	                {
-	                	boolean isFuel = FluidUtil.testFuel(FluidRegistry.getFluidName(liquid)); 
-	                	boolean isLava = FluidRegistry.getFluidName(liquid).startsWith("lava");
+				String liquidName = FluidRegistry.getFluidName(liquid);
+				boolean gaseous = liquid.getFluid().isGaseous();
+				boolean isFuel = !gaseous && liquidName != null && FluidUtil.testFuel(liquidName);
+				boolean isLava = !gaseous && liquidName != null && liquidName.startsWith("lava");
 		
 	                	if (isFuel || isLava)
                 		{
@@ -196,12 +198,11 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
     
     public boolean canProcess()
     {
-        if (this.fuelTank.getFluidAmount() <= 0)
+        FluidStack fuel = this.fuelTank.getFluid();
+        if (fuel == null || fuel.amount <= 0 || fuel.getFluid() == null || fuel.getFluid().isGaseous())
         {
-        	
-        		this.heatGJperTick = 0;
-        		return false;
-
+            this.heatGJperTick = 0;
+            return false;
         }
         if(this.storage.getEnergyStoredGC() >= this.storage.getCapacityGC())
         	return false;
@@ -228,7 +229,9 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
     {
         super.readFromNBT(par1NBTTagCompound);
         this.itemCookTime = par1NBTTagCompound.getInteger("itemCookTime");
-        this.heatGJperTick = par1NBTTagCompound.getInteger("generateRateInt");
+        this.heatGJperTick = par1NBTTagCompound.hasKey("generateRate")
+                ? par1NBTTagCompound.getFloat("generateRate")
+                : par1NBTTagCompound.getInteger("generateRateInt");
         NBTTagList var2 = par1NBTTagCompound.getTagList("Items", 10);
         this.containingItems = new ItemStack[this.getSizeInventory()];
 
@@ -477,6 +480,7 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
     public int fill(ForgeDirection from, FluidStack resource, boolean doFill)
     {
         if (from == null || resource == null || resource.amount <= 0 || resource.getFluid() == null
+                || resource.getFluid().isGaseous()
                 || from != ForgeDirection.getOrientation(this.getBlockMetadata() + 2).getOpposite())
         {
             return 0;
@@ -506,7 +510,7 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
     @Override
     public boolean canFill(ForgeDirection from, Fluid fluid)
     {
-        if (from == null || fluid == null
+        if (from == null || fluid == null || fluid.isGaseous()
                 || from != ForgeDirection.getOrientation(this.getBlockMetadata() + 2).getOpposite()
                 || this.fuelTank.getFluidAmount() >= this.fuelTank.getCapacity())
         {

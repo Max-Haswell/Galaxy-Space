@@ -42,6 +42,8 @@ import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.core.registers.potions.GSPotions;
 import galaxyspace.core.util.GSAttributePlayer;
 import galaxyspace.core.util.GSDamageSource;
+import galaxyspace.systems.SolarSystem.moons.titan.dimension.WorldProviderTitan;
+import galaxyspace.systems.SolarSystem.moons.titan.dimension.WorldProviderTitan_WE;
 import galaxyspace.systems.SolarSystem.planets.kuiperbelt.dimension.WorldProviderKuiper;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemGSOxygenTank;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.modules.Stepassist;
@@ -665,6 +667,17 @@ public class GSEventHandler {
 
 			
 			AchEvent.onEntityUpdate(event);
+
+			// Titan's toxic rain damages exposed players; keep the check server-side.
+			if (GSConfigCore.enableWeatherDamage
+					&& world.getTotalWorldTime() % 15L == 0L
+					&& (world.provider instanceof WorldProviderTitan || world.provider instanceof WorldProviderTitan_WE)
+					&& world.isRaining()
+					&& !this.getProtectArmor(player)
+					&& world.canBlockSeeTheSky((int) player.posX, (int) player.posY, (int) player.posZ))
+			{
+				player.attackEntityFrom(GSDamageSource.acid, 0.5F * GSConfigCore.toxicRainDamageRate);
+			}
 			
 			//this.updateSchematics(player, GCPlayer);
 			//if(GSConfigCore.enableHardMode) this.changeBlocks(world, player);

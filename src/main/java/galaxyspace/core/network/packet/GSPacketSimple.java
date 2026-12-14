@@ -57,6 +57,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.WorldProvider;
 import net.minecraft.world.WorldServer;
+import net.minecraftforge.oredict.OreDictionary;
 
 public class GSPacketSimple extends Packet implements IPacket
 {
@@ -433,6 +434,10 @@ public class GSPacketSimple extends Packet implements IPacket
                             }
 
                             ItemStack refund = ingredient.copy();
+                            if (refund.getItemDamage() == OreDictionary.WILDCARD_VALUE)
+                            {
+                                refund.setItemDamage(refund.getMaxDamage());
+                            }
                             playerBase.inventory.addItemStackToInventory(refund);
                             if (refund.stackSize > 0)
                             {
