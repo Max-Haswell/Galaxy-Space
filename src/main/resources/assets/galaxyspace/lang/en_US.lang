@@ -172,6 +172,12 @@ tile.Crystall.name=Unknow Crystal
 tile.TitanGrunt.name=Titan Surface Grunt
 tile.TitanSubGrunt.name=Titan Subsurface Grunt
 tile.TitanStone.name=Titan Stone
+tile.TitanSapphireOre.name=Titan Sapphire Ore
+tile.TitanEmeraldOre.name=Titan Emerald Ore
+tile.TitanDiamondOre.name=Titan Diamond Ore
+tile.TitanCoalOre.name=Titan Coal Ore
+tile.TitanLapisOre.name=Titan Lapis Ore
+tile.TitanRedstoneOre.name=Titan Redstone Ore
 
 tile.MirandaGrunt.name=Miranda Surface Grunt
 tile.MirandaSubGrunt.name=Miranda Subsurface Grunt

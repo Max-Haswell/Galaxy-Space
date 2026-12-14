@@ -142,6 +142,12 @@ tile.T8Chest.name=Schatztruhe Stufe 8
 tile.TitanGrunt.name=Titanoberflächengestein
 tile.TitanSubGrunt.name=Titanunteroberflächengestein
 tile.TitanStone.name=Titanstein
+tile.TitanSapphireOre.name=Saphirerz des Titans
+tile.TitanEmeraldOre.name=Smaragderz des Titans
+tile.TitanDiamondOre.name=Diamanterz des Titans
+tile.TitanCoalOre.name=Steinkohleerz des Titans
+tile.TitanLapisOre.name=Lapislazulierz des Titans
+tile.TitanRedstoneOre.name=Redstone-Erz des Titans
 tile.Methane.name=Flüssigmethan
 
 tile.OberonGrunt.name=Oberonoberflächengestein

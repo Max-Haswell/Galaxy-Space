@@ -181,6 +181,12 @@ tile.T8Chest.name=8階寶箱
 tile.TitanGrunt.name=土衛六地表岩石
 tile.TitanSubGrunt.name=土衛六地底岩石
 tile.TitanStone.name=土衛六石頭
+tile.TitanSapphireOre.name=土衛六藍寶石礦石
+tile.TitanEmeraldOre.name=土衛六綠寶石礦石
+tile.TitanDiamondOre.name=土衛六鑽石礦石
+tile.TitanCoalOre.name=土衛六煤礦石
+tile.TitanLapisOre.name=土衛六青金石礦石
+tile.TitanRedstoneOre.name=土衛六紅石礦石
 tile.Methane.name=土衛六液態甲烷
 
 tile.MirandaGrunt.name=天衛五地表岩石

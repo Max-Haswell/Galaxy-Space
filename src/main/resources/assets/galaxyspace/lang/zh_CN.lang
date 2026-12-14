@@ -167,6 +167,12 @@ tile.Crystall.name=未知水晶
 tile.TitanGrunt.name=土卫六地表岩石
 tile.TitanSubGrunt.name=土卫六地底岩石
 tile.TitanStone.name=土卫六石头
+tile.TitanSapphireOre.name=土卫六蓝宝石矿石
+tile.TitanEmeraldOre.name=土卫六绿宝石矿石
+tile.TitanDiamondOre.name=土卫六钻石矿石
+tile.TitanCoalOre.name=土卫六煤矿石
+tile.TitanLapisOre.name=土卫六青金石矿石
+tile.TitanRedstoneOre.name=土卫六红石矿石
 
 tile.MirandaGrunt.name=天卫五地表岩石
 tile.MirandaSubGrunt.name=天卫五地底岩石

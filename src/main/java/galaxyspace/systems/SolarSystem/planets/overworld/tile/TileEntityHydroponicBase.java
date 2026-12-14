@@ -225,15 +225,15 @@ public class TileEntityHydroponicBase extends TileEntitySafeElectricBlockWithInv
 	public void checkBlock(World world, int x, int y, int z)
 	{
 		
-		boolean[] check = new boolean[4];
+		boolean[] check = new boolean[3];
 
-		for (int i = 0; world.getTileEntity(x, y + i + 1, z) instanceof TileEntityHydroponicFarm; i++) {
+		for (int i = 0; i < check.length && world.getTileEntity(x, y + i + 1, z) instanceof TileEntityHydroponicFarm; i++) {
 			check[i] = true;
 		}
 
 		int k = 0;
 
-		for (int i = 0; i < 3; i++)
+		for (int i = 0; i < check.length; i++)
 			if (check[i])
 				k++;
 
@@ -252,7 +252,12 @@ public class TileEntityHydroponicBase extends TileEntitySafeElectricBlockWithInv
 						SeedData data = getSeedData(this.containingItems[i * 2]);
 						
 						if(data != null) {
-							int scale = processTicks > 0 ? (int) ((double) this.processTicks / (double) this.processTimeRequired * (int) data.getStages()) : (int) data.getStages();
+							int scale = processTicks > 0 ? (int) ((double) this.processTicks / (double) this.processTimeRequired * data.getStages()) : data.getStages();
+							// This 1.7.10 timer counts down, so convert remaining time to crop growth.
+							if (processTicks > 0)
+							{
+								scale = data.getStages() - scale;
+							}
 						
 							farm.setPlant(data.getBlock());
 							farm.setMetaPlant(scale);

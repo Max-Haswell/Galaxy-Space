@@ -172,6 +172,12 @@ tile.Crystall.name=Неизвестный Кристалл
 tile.TitanGrunt.name=Поверхностный Грунт Титана
 tile.TitanSubGrunt.name=Подповерхностный Грунт Титана
 tile.TitanStone.name=Камень Титана
+tile.TitanSapphireOre.name=Сапфировая руда Титана
+tile.TitanEmeraldOre.name=Изумрудная руда Титана
+tile.TitanDiamondOre.name=Алмазная руда Титана
+tile.TitanCoalOre.name=Угольная руда Титана
+tile.TitanLapisOre.name=Лазуритовая руда Титана
+tile.TitanRedstoneOre.name=Редстоуновая руда Титана
 
 tile.MirandaGrunt.name=Поверхностный Грунт Миранды
 tile.MirandaSubGrunt.name=Подповерхностный Грунт Миранды
