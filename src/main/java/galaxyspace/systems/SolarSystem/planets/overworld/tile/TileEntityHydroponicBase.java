@@ -252,12 +252,14 @@ public class TileEntityHydroponicBase extends TileEntitySafeElectricBlockWithInv
 						SeedData data = getSeedData(this.containingItems[i * 2]);
 						
 						if(data != null) {
-							int scale = processTicks > 0 ? (int) ((double) this.processTicks / (double) this.processTimeRequired * data.getStages()) : data.getStages();
-							// This 1.7.10 timer counts down, so convert remaining time to crop growth.
-							if (processTicks > 0)
+							// 1.7.10 counts down, so derive growth from elapsed time rather than remaining time.
+							int stages = Math.max(0, data.getStages());
+							int scale = 0;
+							if (this.processTimeRequired > 0 && this.processTicks > 0)
 							{
-								scale = data.getStages() - scale;
+								scale = stages - (int) ((double) this.processTicks / (double) this.processTimeRequired * stages);
 							}
+							scale = Math.max(0, Math.min(stages, scale));
 						
 							farm.setPlant(data.getBlock());
 							farm.setMetaPlant(scale);
