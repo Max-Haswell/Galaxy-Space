@@ -128,8 +128,8 @@ public class TileEntityGasGenerator extends TileBaseUniversalElectricalSource im
 
         this.transferContainerToTank();
         this.currentFuel = this.fuelTank.getFluid() == null ? null : getFuel(this.fuelTank.getFluid().getFluid());
-        this.produce();
         this.smeltItem();
+        this.produce();
     }
 
     private void transferContainerToTank()

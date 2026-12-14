@@ -16,6 +16,7 @@ import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IShearable;
@@ -67,6 +68,13 @@ public class Barnarda_C_Water_Grass extends BlockLilyPad implements IShearable {
 	public Item getItemDropped(int meta, Random random, int par3) {
 		return null;
 	}
+
+    @Override
+    public ItemStack getPickBlock(MovingObjectPosition target, World world, int x, int y, int z)
+    {
+        // This block intentionally drops nothing; still return its registered ItemBlock to pick-block.
+        return new ItemStack(this, 1, 0);
+    }
 
     @Override
     public boolean isShearable(ItemStack item, IBlockAccess world, int x, int y, int z) {
