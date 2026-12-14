@@ -1,7 +1,5 @@
 package galaxyspace.core.hooks;
 
-import java.util.LinkedList;
-import java.util.List;
 import java.util.Random;
 
 import galaxyspace.GalaxySpace;
@@ -10,7 +8,7 @@ import galaxyspace.core.hooklib.asm.Hook;
 import galaxyspace.core.hooklib.asm.ReturnCondition;
 import galaxyspace.core.registers.fluids.GSFluids;
 import galaxyspace.core.registers.items.GSItems;
-import micdoodle8.mods.galacticraft.api.GalacticraftRegistry;
+import galaxyspace.core.util.GSDungeonLoot;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.items.GCItems;
 import micdoodle8.mods.galacticraft.core.util.FluidUtil;
@@ -87,26 +85,8 @@ public class GSHooksManager {
     @Hook(returnCondition = ReturnCondition.ALWAYS)
     public static ItemStack getGuaranteedLoot(EntityCreeperBoss creeper, Random rand)
     {
-        List<ItemStack> stackList = new LinkedList<ItemStack>();
-        List<ItemStack> registeredLoot = GalacticraftRegistry.getDungeonLoot(2);
-        if (registeredLoot != null)
-        {
-            for (ItemStack stack : registeredLoot)
-            {
-                if (stack != null && stack.stackSize > 0)
-                {
-                    stackList.add(stack);
-                }
-            }
-        }
-
         // Galacticraft's tier-2 loot list is mutable and can be cleared by configs or other mods.
         // In that case, leave the guaranteed-loot slot empty rather than crashing the boss death.
-        if (stackList.isEmpty())
-        {
-            return null;
-        }
-
-        return stackList.get(rand.nextInt(stackList.size())).copy();
+        return GSDungeonLoot.getRandomLoot(2, rand);
     }
 }

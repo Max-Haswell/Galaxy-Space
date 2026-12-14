@@ -5,8 +5,8 @@ import java.util.Random;
 
 import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
 import galaxyspace.core.registers.items.GSItems;
+import galaxyspace.core.util.GSDungeonLoot;
 import galaxyspace.systems.SolarSystem.moons.io.tile.TileEntityIoTreasureChest;
-import micdoodle8.mods.galacticraft.api.GalacticraftRegistry;
 import micdoodle8.mods.galacticraft.api.entity.IEntityBreathable;
 import micdoodle8.mods.galacticraft.api.vector.Vector3;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
@@ -76,23 +76,20 @@ public class EntityBossGhast extends EntityFlying implements IEntityBreathable, 
               
     }
 
-    public boolean attackEntityFrom(DamageSource par1DamageSource, float par2)
+    @Override
+    public boolean attackEntityFrom(DamageSource source, float amount)
     {
         if (this.isEntityInvulnerable())
         {
             return false;
         }
-        else if ("fireball".equals(par1DamageSource.getDamageType()) && par1DamageSource.getEntity() instanceof EntityPlayer)
+
+        if ("fireball".equals(source.getDamageType()) && source.getEntity() instanceof EntityPlayer)
         {
-            super.attackEntityFrom(par1DamageSource, 5.0F);
-          
-            return true;
-        }/*
-        else
-        {
-            return super.attackEntityFrom(par1DamageSource, 3.0F);
-        }*/
-        return false;
+            return super.attackEntityFrom(source, 5.0F);
+        }
+
+        return super.attackEntityFrom(source, amount);
     }
 
     @Override
@@ -376,7 +373,11 @@ public class EntityBossGhast extends EntityFlying implements IEntityBreathable, 
                         WeightedRandomChestContent.generateChestContents(this.rand, info.getItems(this.rand), chest, info.getCount(this.rand));
                         WeightedRandomChestContent.generateChestContents(this.rand, info.getItems(this.rand), chest, info.getCount(this.rand));
 
-                        chest.setInventorySlotContents(this.rand.nextInt(chest.getSizeInventory()), this.getGuaranteedLoot(this.rand));
+                        ItemStack guaranteedLoot = this.getGuaranteedLoot(this.rand);
+                        if (guaranteedLoot != null)
+                        {
+                            chest.setInventorySlotContents(this.rand.nextInt(chest.getSizeInventory()), guaranteedLoot);
+                        }
 
                         break;
                     }
@@ -512,8 +513,7 @@ public class EntityBossGhast extends EntityFlying implements IEntityBreathable, 
 
     public ItemStack getGuaranteedLoot(Random rand)
     {
-        List<ItemStack> stackList = GalacticraftRegistry.getDungeonLoot(5);
-        return stackList.get(rand.nextInt(stackList.size())).copy();
+        return GSDungeonLoot.getRandomLoot(5, rand);
     }
     
     public boolean getCanSpawnHere()

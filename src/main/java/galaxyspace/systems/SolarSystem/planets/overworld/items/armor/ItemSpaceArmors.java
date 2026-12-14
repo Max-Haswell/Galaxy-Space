@@ -59,7 +59,9 @@ import galaxyspace.core.prefab.items.modules.ItemModule;
 import galaxyspace.core.util.GSCreativeTabs;
 import galaxyspace.core.util.GSUtils;
 import galaxyspace.systems.SolarSystem.planets.overworld.render.item.ItemSpaceSuitModel;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import micdoodle8.mods.galacticraft.api.item.IArmorGravity;
 import micdoodle8.mods.galacticraft.api.item.IItemElectric;
 import micdoodle8.mods.galacticraft.core.client.gui.overlay.OverlaySensorGlasses;
@@ -109,6 +111,10 @@ IVisDiscountGear {
     public static String mod_count = "modification_count";
     public static boolean[] pressedKey = new boolean[3];
     public static String[] suit_buttons = new String[]{"helmet_button", "chest_button", "legs_button", "boots_button"};
+    @SideOnly(Side.CLIENT)
+    private static final Map<Integer, ItemSpaceSuitModel> armorModels = new HashMap<Integer, ItemSpaceSuitModel>();
+    @SideOnly(Side.CLIENT)
+    private static ItemSpaceSuitModel jetpackModel;
     private boolean[] key_handler = new boolean[4];
     boolean test = false;
     public float transferMax = 200.0f;
@@ -155,11 +161,25 @@ IVisDiscountGear {
 
     @SideOnly(value=Side.CLIENT)
     public ModelBiped getArmorModel(EntityLivingBase entityLiving, ItemStack is, int armorSlot) {
-        ItemSpaceSuitModel armorModel = armorSlot == 1 && is.hasTagCompound() && is.stackTagCompound.getBoolean("jetpack") ? new ItemSpaceSuitModel(5) : new ItemSpaceSuitModel(armorSlot);
+        ItemSpaceSuitModel armorModel;
+        if (armorSlot == 1 && is.hasTagCompound() && is.stackTagCompound.getBoolean("jetpack")) {
+            if (jetpackModel == null) {
+                jetpackModel = new ItemSpaceSuitModel(5);
+            }
+            armorModel = jetpackModel;
+        } else {
+            Integer slot = Integer.valueOf(armorSlot);
+            armorModel = armorModels.get(slot);
+            if (armorModel == null) {
+                armorModel = new ItemSpaceSuitModel(armorSlot);
+                armorModels.put(slot, armorModel);
+            }
+        }
+
         if (is.getItem() instanceof ItemSpaceArmors) {
             armorModel = (ItemSpaceSuitModel) ItemSpaceArmors.fillingArmorModel(armorModel, entityLiving);
-            if (this.hasColor(is) && armorModel instanceof ModelOBJArmor) {
-                ((ModelOBJArmor)armorModel).color = this.getColor(is);
+            if (armorModel instanceof ModelOBJArmor) {
+                ((ModelOBJArmor)armorModel).color = this.hasColor(is) ? this.getColor(is) : -1;
             }
         }
         return armorModel;

@@ -17,6 +17,9 @@ import net.minecraft.item.ItemStack;
 
 public class ItemJetPack extends ItemElectricArmor implements IJetpack {
 
+	@SideOnly(Side.CLIENT)
+	private static ItemSpaceSuitModel jetpackModel;
+
 	public float transferMax;
 
 	public ItemJetPack(int armorIndex) {
@@ -34,7 +37,10 @@ public class ItemJetPack extends ItemElectricArmor implements IJetpack {
 	public ModelBiped getArmorModel(EntityLivingBase entityLiving, ItemStack itemStack, int armorSlot) {
 
 		// ModelBiped model = new ModelJetPack();
-		ModelBiped model = new ItemSpaceSuitModel(6);
+		if (jetpackModel == null) {
+			jetpackModel = new ItemSpaceSuitModel(6);
+		}
+		ModelBiped model = jetpackModel;
 		if (itemStack.getItem() instanceof ItemJetPack) {
 			model = ItemSpaceArmors.fillingArmorModel(model, entityLiving);
 		}
