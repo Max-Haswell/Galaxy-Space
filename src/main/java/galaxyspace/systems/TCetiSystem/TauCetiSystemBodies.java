@@ -80,7 +80,7 @@ public class TauCetiSystemBodies implements IBodiesHandler {
 		tcetiF = BodiesHelper.registerPlanet(tcetiSystem, "TauCetiF", GalaxySpace.ASSET_PREFIX,
                 tauCetiFEnabled ? WorldProviderTCetiF.class : null, TCConfigDimensions.dimensionIDTauCetiF,
                 tauCetiFEnabled ? 6 : -1, (float) Math.PI / 3, 1.0F, 1.5F, 60F);
-        tcetiF.atmosphereComponent(IAtmosphericGas.CO2).atmosphereComponent(IAtmosphericGas.HELIUM).atmosphereComponent(IAtmosphericGas.ARGON).atmosphereComponent(IAtmosphericGas.OXYGEN);
+        tcetiF.atmosphereComponent(IAtmosphericGas.CO2).atmosphereComponent(IAtmosphericGas.HELIUM).atmosphereComponent(IAtmosphericGas.ARGON).atmosphereComponent(IAtmosphericGas.OXYGEN).atmosphereComponent(IAtmosphericGas.NITROGEN);
 
 		// ---------------------------------------------
         
