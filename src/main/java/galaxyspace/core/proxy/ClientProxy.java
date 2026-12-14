@@ -484,7 +484,7 @@ public class ClientProxy extends CommonProxy {
         
 		try 
 		{
-			capeListUrl = new URL("https://raw.githubusercontent.com/BlesseNtumble/GalaxySpace/master/capes/capes.txt");
+			capeListUrl = new URL("https://raw.githubusercontent.com/BlesseNtumble/GalaxySpace/dev_1.7.10/capes/capes.txt");
 		} 
 		catch (MalformedURLException e) 
 		{
@@ -515,7 +515,7 @@ public class ClientProxy extends CommonProxy {
 		} 
 		catch (IOException e) 
 		{
-			e.printStackTrace();
+			FMLLog.info("Galaxy Space cape list is unavailable; continuing without donate capes: " + e.getMessage());
 			return;
 		}
 		
@@ -533,7 +533,7 @@ public class ClientProxy extends CommonProxy {
 			        String username = line.substring(0, splitLocation);
 			        
 			        // String capeUrl = "https://raw.github.com/micdoodle8/Galacticraft/master/capes/" + line.substring(splitLocation + 1) + ".png";
-			        String capeUrl = "https://raw.githubusercontent.com/BlesseNtumble/GalaxySpace/master/capes/" + line.substring(splitLocation + 1) + ".png";
+			        String capeUrl = "https://raw.githubusercontent.com/BlesseNtumble/GalaxySpace/dev_1.7.10/capes/" + line.substring(splitLocation + 1) + ".png";
 			        ClientProxy.GScapeMap.put(username, capeUrl);
 			     
 			    }
@@ -541,7 +541,7 @@ public class ClientProxy extends CommonProxy {
 		} 
         catch (IOException e)
         {
-			e.printStackTrace();
+			FMLLog.info("Unable to finish loading the Galaxy Space cape list: " + e.getMessage());
 		}
         
         try 
