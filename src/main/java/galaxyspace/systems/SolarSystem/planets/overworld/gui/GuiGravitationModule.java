@@ -111,19 +111,18 @@ public class GuiGravitationModule extends GuiContainerGC implements ITextBoxCall
 	this.fontRendererObj.drawString(EnumColor.WHITE + GCCoreUtil.translate("gui.gravity.strength.name"), 30, 31, 4210752);
 	this.fontRendererObj.drawString(EnumColor.WHITE + GCCoreUtil.translate("gui.gravity.radius.name"), 30, 52, 4210752);
         
-        String displayText = "";
-
-       
-
-        displayText = EnumColor.RED + GCCoreUtil.translate("gui.status.disabled.name");
-                    	
-        if (this.tileEntity.hasEnoughEnergyToRun && !this.tileEntity.disabled)
+        String displayText;
+        if (this.tileEntity.disabled)
         {
-        	displayText = EnumColor.BRIGHT_GREEN + GCCoreUtil.translate("gui.status.running.name");
+            displayText = EnumColor.RED + GCCoreUtil.translate("gui.status.disabled.name");
+        }
+        else if (this.tileEntity.hasEnoughEnergyToRun)
+        {
+            displayText = EnumColor.BRIGHT_GREEN + GCCoreUtil.translate("gui.status.running.name");
         }
         else
         {
-        	displayText = EnumColor.ORANGE + GCCoreUtil.translate("gui.status.idle.name");
+            displayText = EnumColor.ORANGE + GCCoreUtil.translate("gui.status.idle.name");
         }
         
         disableButton.displayString = this.tileEntity.disabled ? GCCoreUtil.translate("gui.button.enable.name") : GCCoreUtil.translate("gui.button.disable.name");
