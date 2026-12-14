@@ -73,16 +73,15 @@ public class TCetiFBlockDandelions extends Block implements IShearable
     
     protected final boolean check(World world, int x, int y, int z)
     {
-    	if (world.getBlock(x, y - 1, z) == Blocks.air)
-    	{
-    		this.dropBlockAsItem(world, x, y, z, world.getBlockMetadata(x, y, z), 0);
+        // Keep the survival rule in sync with canPlaceBlockAt(): plants must stay
+        // on Tau Ceti F's designated support block, not merely on any non-air block.
+        if (!this.canPlaceBlockAt(world, x, y, z))
+        {
+            this.dropBlockAsItem(world, x, y, z, world.getBlockMetadata(x, y, z), 0);
             world.setBlockToAir(x, y, z);
             return false;
-    	}	  
-        else
-        {
-            return true;
         }
+        return true;
     }
     
     @Override

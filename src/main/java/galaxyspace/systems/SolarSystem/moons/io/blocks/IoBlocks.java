@@ -84,8 +84,9 @@ public class IoBlocks extends Block implements ITerraformableBlock, IDetectableR
 		if (world == null)
 			return;
 
-		// Avoid block and neighbor lookups that would pull unloaded chunks into memory.
-		if (!world.checkChunksExist(x - 16, y - 16, z - 16, x + 16, y + 16, z + 16))
+		// The geyser only reads its own block plus the blocks directly above and below it.
+		// Do not require a 33-block loaded area: that can suppress geyser updates near chunk edges.
+		if (!world.checkChunksExist(x, y - 1, z, x, y + 1, z))
 			return;
 
 		int meta = world.getBlockMetadata(x, y, z);

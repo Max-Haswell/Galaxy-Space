@@ -225,7 +225,10 @@ public class Barnarda_C_Dandelions extends BlockBush implements ITerraformableBl
 		int metadata = world.getBlockMetadata(x, y, z);
 		ForgeDirection supportDirection = metadata == 1 ? ForgeDirection.DOWN : ForgeDirection.UP;
 		if (!isValidPosition(world, x, y, z, supportDirection, metadata)) {
-			this.dropBlockAsItem(world, x, y, z, metadata, 0);
+			// A creative placement does not consume an item; returning a drop here duplicates it.
+			if (!(placer instanceof EntityPlayer) || !((EntityPlayer) placer).capabilities.isCreativeMode) {
+				this.dropBlockAsItem(world, x, y, z, metadata, 0);
+			}
 			world.setBlockToAir(x, y, z);
 		}
 	}

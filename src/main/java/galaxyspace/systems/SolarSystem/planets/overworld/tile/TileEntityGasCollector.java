@@ -135,6 +135,12 @@ public class TileEntityGasCollector extends TileEntitySafeElectricBlockWithInven
             int y = this.yCoord + this.getOffsetY(index);
             int z = this.zCoord + this.getOffsetZ(index);
 
+            // Do not force-load neighboring chunks; an unloaded scan position is simply skipped.
+            if (!this.worldObj.checkChunksExist(x, y, z, x, y, z))
+            {
+                continue;
+            }
+
             if (this.worldObj.getBlockMetadata(x, y, z) != 0)
             {
                 continue;
@@ -178,6 +184,11 @@ public class TileEntityGasCollector extends TileEntitySafeElectricBlockWithInven
         int x = this.xCoord + this.getOffsetX(index);
         int y = this.yCoord + this.getOffsetY(index);
         int z = this.zCoord + this.getOffsetZ(index);
+        if (!this.worldObj.checkChunksExist(x, y, z, x, y, z))
+        {
+            return false;
+        }
+
         Block block = this.worldObj.getBlock(x, y, z);
         int metadata = this.worldObj.getBlockMetadata(x, y, z);
 
