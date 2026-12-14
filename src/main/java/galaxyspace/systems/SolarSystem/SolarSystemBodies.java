@@ -334,11 +334,14 @@ public class SolarSystemBodies implements IBodiesHandler{
 		
 	    GalacticraftRegistry.addDungeonLoot(1, new ItemStack(GSItems.Schematics, 1, 5));
 	    
-	    GalacticraftRegistry.getDungeonLoot(2).clear();
-	    GalacticraftRegistry.addDungeonLoot(2,new ItemStack(MarsItems.schematic, 1, 1));	    
-	    GalacticraftRegistry.addDungeonLoot(2,new ItemStack(MarsItems.schematic, 1, 2));
-	    GalacticraftRegistry.addDungeonLoot(2,new ItemStack(GSItems.AncientPickaxe, 1, 0));	
-	    	
+		// Keep Galacticraft and other mods' Mars loot; this is a shared registry list.
+		if (GSConfigCore.enableAdvancedRocketCraft
+				&& (GSConfigCore.getRegisterRocket(4) || GSConfigCore.getRegisterRocket(5) || GSConfigCore.getRegisterRocket(6)))
+		{
+			GalacticraftRegistry.addDungeonLoot(2, new ItemStack(GSItems.BasicItems, 1, 12));
+		}
+		GalacticraftRegistry.addDungeonLoot(2, new ItemStack(GSItems.AncientPickaxe, 1, 0));
+
 	    
 	    GalacticraftRegistry.addDungeonLoot(4,new ItemStack(GSItems.Schematics, 1, 6));	  
 	    GalacticraftRegistry.addDungeonLoot(4,new ItemStack(GSItems.AncientSword, 1, 0));
