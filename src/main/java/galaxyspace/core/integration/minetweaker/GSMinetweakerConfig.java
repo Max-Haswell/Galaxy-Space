@@ -2,6 +2,7 @@ package galaxyspace.core.integration.minetweaker;
 
 import galaxyspace.GalaxySpace;
 import galaxyspace.core.integration.minetweaker.handlers.MTHandler_Assembler;
+import galaxyspace.core.integration.minetweaker.handlers.MTHandler_GasGenerator;
 import galaxyspace.core.integration.minetweaker.handlers.MTHandler_HydroponicFarm;
 import galaxyspace.core.integration.minetweaker.handlers.MTHandler_Recycler;
 import galaxyspace.core.integration.minetweaker.handlers.MTHandler_RocketAssembly;
@@ -23,6 +24,7 @@ public class GSMinetweakerConfig {
 		MineTweakerAPI.registerClass(MTHandler_Assembler.class);
 		MineTweakerAPI.registerClass(MTHandler_Recycler.class);
 		MineTweakerAPI.registerClass(MTHandler_HydroponicFarm.class);
+		MineTweakerAPI.registerClass(MTHandler_GasGenerator.class);
 		MineTweakerAPI.registerClass(MTHandler_RocketAssembly.class);
 	}
 	
