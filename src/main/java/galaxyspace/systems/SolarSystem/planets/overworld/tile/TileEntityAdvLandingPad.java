@@ -128,15 +128,15 @@ public class TileEntityAdvLandingPad extends TileEntityMulti implements IMultiBl
    public HashSet<ILandingPadAttachable> getConnectedTiles() {
       HashSet<ILandingPadAttachable> connectedTiles = new HashSet();
 
-
+      // The 5x5 pad occupies offsets -2..2; attached machinery sits immediately outside its edges.
       for(int x = this.xCoord - 2; x < this.xCoord + 3; ++x) {
-         this.testConnectedTile(x, this.zCoord - 2, connectedTiles);
-         this.testConnectedTile(x, this.zCoord + 2, connectedTiles);
+         this.testConnectedTile(x, this.zCoord - 3, connectedTiles);
+         this.testConnectedTile(x, this.zCoord + 3, connectedTiles);
       }
 
       for(int z = this.zCoord - 2; z < this.zCoord + 3; ++z) {
-         this.testConnectedTile(this.xCoord - 2, z, connectedTiles);
-         this.testConnectedTile(this.xCoord + 2, z, connectedTiles);
+         this.testConnectedTile(this.xCoord - 3, z, connectedTiles);
+         this.testConnectedTile(this.xCoord + 3, z, connectedTiles);
       }
 
       return connectedTiles;
