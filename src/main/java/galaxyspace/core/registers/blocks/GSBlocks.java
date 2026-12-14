@@ -44,6 +44,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.blocks.BlockFutureGlass
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.BlockFutureGlasses;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.BlockFutureLamp;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.BlockMachineFrames;
+import galaxyspace.systems.SolarSystem.planets.overworld.blocks.BlockMetals;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.BlockOres;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.BlockSurfaceIce;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockAdvFuelLoader;
@@ -78,6 +79,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemBlocksDecoMet
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemBlocksFutureGlasses;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemBlocksHydroponicFarm;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemBlocksMachineFrames;
+import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemBlocksMetals;
 import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemBlocksOres;
 import galaxyspace.systems.SolarSystem.planets.pluto.blocks.PlutoBlocks;
 import galaxyspace.systems.SolarSystem.planets.pluto.items.ItemBlocksPluto;
@@ -101,6 +103,7 @@ public class GSBlocks {
 		public static Block Ores = new BlockOres();
 		public static Block SurfaceIce = new BlockSurfaceIce();
 		public static Block DecoMetalsBlock = new BlockDecoMetals();
+		public static Block MetalsBlock = new BlockMetals();
 		public static Block DryLeaves = new BlockDryLeaves();
 		public static Block FuelGenerator = new BlockFuelGenerator("FuelGenerator");
 		public static Block GasGenerator = new BlockGasGenerator();
@@ -243,7 +246,8 @@ public class GSBlocks {
 			GameRegistry.registerBlock(ModificationTable, GSItemBlockDesc.class, "modificationtable");
 			GameRegistry.registerBlock(OxygenFiller, GSItemBlockDesc.class, "oxygenfiller");
 			
-			GameRegistry.registerBlock(DecoMetalsBlock, ItemBlocksDecoMetals.class, "decometalsblock");			
+			GameRegistry.registerBlock(DecoMetalsBlock, ItemBlocksDecoMetals.class, "decometalsblock");
+			GameRegistry.registerBlock(MetalsBlock, ItemBlocksMetals.class, "metalsblock");
 			GameRegistry.registerBlock(FutureGlass, "futureglass");
 			GameRegistry.registerBlock(FutureGlasses, ItemBlocksFutureGlasses.class, "futureglasses");
 			//GameRegistry.registerBlock(FutureLamp, "futurelamp");

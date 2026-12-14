@@ -85,6 +85,9 @@ tile.DecoNickel.name=Nickel Decoration Block
 tile.DecoCopper.name=Copper Decoration Block
 tile.DecoAluminum1.name=Aluminum Decoration Block
 tile.DecoAluminum2.name=Aluminum Panel Block
+tile.Cobalt.name=Cobalt Block
+tile.Magnesium.name=Magnesium Block
+tile.Nickel.name=Nickel Block
 
 tile.CobaltOre.name=Cobalt Ore
 tile.NickelOre.name=Nickel Ore
@@ -771,6 +774,10 @@ gc.configgui.enableJupiter=Enable Jupiter and its moons on the celestial map
 gc.configgui.enableSaturn=Enable Saturn and its moons on the celestial map
 gc.configgui.enableUranus=Enable Uranus and its moons on the celestial map
 gc.configgui.enableNeptune=Enable Neptune and its moons on the celestial map
+gc.configgui.enableJupiterMoons=Keep Jupiter moons visible if Jupiter is disabled
+gc.configgui.enableSaturnMoons=Keep Saturn moons visible if Saturn is disabled
+gc.configgui.enableUranusMoons=Keep Uranus moons visible if Uranus is disabled
+gc.configgui.enableNeptuneMoons=Keep Neptune moons visible if Neptune is disabled
 gc.configgui.enableNatureGasGen=Generate natural gas in the Overworld
 
 solarsystem.vega=Vega System

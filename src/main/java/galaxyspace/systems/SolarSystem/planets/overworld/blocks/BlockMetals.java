@@ -19,12 +19,12 @@ import net.minecraft.world.World;
 
 public class BlockMetals extends Block implements ITerraformableBlock
 {
-    public static String[] metadata = new String[] {		
-		"Cobalt",
-		"Magnesium",		
-		"Nickel"		
-	};
-    
+    public static String[] metadata = new String[] {
+            "Cobalt",
+            "Magnesium",
+            "Nickel"
+    };
+
     protected IIcon[] BlockIconSide = new IIcon[this.metadata.length];
 
     public BlockMetals()
@@ -43,25 +43,9 @@ public class BlockMetals extends Block implements ITerraformableBlock
     {
     	super.registerBlockIcons(par1IconRegister);
     	
-        BlockIconSide[0] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksmetals/lead");
-      
-        BlockIconSide[1] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksmetals/adm");
-       
-        BlockIconSide[2] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksmetals/cbt");
-        
-        BlockIconSide[3] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksmetals/mgn");
-     
-        BlockIconSide[4] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksmetals/mtr");
-      
-        BlockIconSide[5] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksmetals/nkl");
-      
-        BlockIconSide[6] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksmetals/orh");
-       
-        BlockIconSide[7] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksmetals/plat");
-       
-        BlockIconSide[8] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksmetals/wrm");
-
-        BlockIconSide[9] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "overworld/blocksmetals/drlm");
+        BlockIconSide[0] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":overworld/blocksmetals/cbt");
+        BlockIconSide[1] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":overworld/blocksmetals/mgn");
+        BlockIconSide[2] = par1IconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":overworld/blocksmetals/nkl");
 
     }
     
@@ -69,7 +53,11 @@ public class BlockMetals extends Block implements ITerraformableBlock
     @Override
     public IIcon getIcon(int side, int meta)
     {
-    	return BlockIconSide[meta]; 
+        if (meta < 0 || meta >= BlockIconSide.length)
+        {
+            meta = 0;
+        }
+        return BlockIconSide[meta];
     }
  
     @Override

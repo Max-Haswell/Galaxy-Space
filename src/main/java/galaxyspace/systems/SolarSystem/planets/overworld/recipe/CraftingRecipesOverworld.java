@@ -56,29 +56,13 @@ public class CraftingRecipesOverworld {
 
 	private static void addBlockRecipes() {
 
-	    /*RecipeUtil.addRecipe(new ItemStack(GSBlocks.MetalsBlock, 1, 0), new Object[] { "XXX", "XXX", "XXX", 'X', "ingotLead"});
-	   RecipeUtil.addRecipe(new ItemStack(GSBlocks.MetalsBlock, 1, 1), new Object[] { "XXX", "XXX", "XXX", 'X', "ingotAdamantite"});
-	   RecipeUtil.addRecipe(new ItemStack(GSBlocks.MetalsBlock, 1, 2), new Object[] { "XXX", "XXX", "XXX", 'X', "ingotCobalt"});
-	   RecipeUtil.addRecipe(new ItemStack(GSBlocks.MetalsBlock, 1, 3), new Object[] { "XXX", "XXX", "XXX", 'X', "ingotMagnesium"});
-	   RecipeUtil.addRecipe(new ItemStack(GSBlocks.MetalsBlock, 1, 4), new Object[] { "XXX", "XXX", "XXX", 'X', "ingotMithril"});
-	   RecipeUtil.addRecipe(new ItemStack(GSBlocks.MetalsBlock, 1, 5), new Object[] { "XXX", "XXX", "XXX", 'X', "ingotNickel"});
-	   RecipeUtil.addRecipe(new ItemStack(GSBlocks.MetalsBlock, 1, 6), new Object[] { "XXX", "XXX", "XXX", 'X', "ingotOriharukon"});
-	   RecipeUtil.addRecipe(new ItemStack(GSBlocks.MetalsBlock, 1, 7), new Object[] { "XXX", "XXX", "XXX", 'X', "ingotPlatinum"});
-	   RecipeUtil.addRecipe(new ItemStack(GSBlocks.MetalsBlock, 1, 8), new Object[] { "XXX", "XXX", "XXX", 'X', "ingotTungsten"});
-	   RecipeUtil.addRecipe(new ItemStack(GSBlocks.MetalsBlock, 1, 9), new Object[] { "XXX", "XXX", "XXX", 'X', "ingotDuralumin"});
-
-
-	   RecipeUtil.addRecipe(new ItemStack(GSItems.Ingots, 9, 0), new Object[] { "X", 'X', new ItemStack(GSBlocks.MetalsBlock, 1, 1)});
-	   RecipeUtil.addRecipe(new ItemStack(GSItems.Ingots, 9, 1), new Object[] { "X", 'X', new ItemStack(GSBlocks.MetalsBlock, 1, 2)});
-	   RecipeUtil.addRecipe(new ItemStack(GSItems.Ingots, 9, 2), new Object[] { "X", 'X', new ItemStack(GSBlocks.MetalsBlock, 1, 9)});
-	   RecipeUtil.addRecipe(new ItemStack(GSItems.Ingots, 9, 3), new Object[] { "X", 'X', new ItemStack(GSBlocks.MetalsBlock, 1, 0)});
-	   RecipeUtil.addRecipe(new ItemStack(GSItems.Ingots, 9, 4), new Object[] { "X", 'X', new ItemStack(GSBlocks.MetalsBlock, 1, 3)});
-	   RecipeUtil.addRecipe(new ItemStack(GSItems.Ingots, 9, 5), new Object[] { "X", 'X', new ItemStack(GSBlocks.MetalsBlock, 1, 4)});
-	   RecipeUtil.addRecipe(new ItemStack(GSItems.Ingots, 9, 6), new Object[] { "X", 'X', new ItemStack(GSBlocks.MetalsBlock, 1, 5)});
-	   RecipeUtil.addRecipe(new ItemStack(GSItems.Ingots, 9, 7), new Object[] { "X", 'X', new ItemStack(GSBlocks.MetalsBlock, 1, 6)});
-	   RecipeUtil.addRecipe(new ItemStack(GSItems.Ingots, 9, 8), new Object[] { "X", 'X', new ItemStack(GSBlocks.MetalsBlock, 1, 7)});
-	   RecipeUtil.addRecipe(new ItemStack(GSItems.Ingots, 9, 9), new Object[] { "X", 'X', new ItemStack(GSBlocks.MetalsBlock, 1, 8)});
-	   */
+		for (int meta = 0; meta < ItemIngots.names.length; meta++)
+		{
+			RecipeUtil.addRecipe(new ItemStack(GSBlocks.MetalsBlock, 1, meta),
+					new Object[] { "XXX", "XXX", "XXX", 'X', new ItemStack(GSItems.Ingots, 1, meta) });
+			RecipeUtil.addRecipe(new ItemStack(GSItems.Ingots, 9, meta),
+					new Object[] { "X", 'X', new ItemStack(GSBlocks.MetalsBlock, 1, meta) });
+		}
 		
 		RecipeUtil.addRecipe(new ItemStack(GSBlocks.Ores, 1, 4), new Object[] { "XXX", "XXX", "XXX", 'X', "sapphire"});
 			
