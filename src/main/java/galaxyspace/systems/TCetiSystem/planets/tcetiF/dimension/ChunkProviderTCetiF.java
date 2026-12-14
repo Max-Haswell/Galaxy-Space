@@ -120,7 +120,7 @@ public class ChunkProviderTCetiF extends ChunkProviderSpaceLakes {
 	
 	public boolean chunkExists(int x, int y){
 	
-	    return false;
+	    return true;
 	
 	}
 	

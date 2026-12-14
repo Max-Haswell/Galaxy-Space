@@ -185,7 +185,7 @@ public void onPopulate(IChunkProvider arg0, int arg1, int arg2){
 
 public boolean chunkExists(int x, int y){
 
-    return false;
+    return true;
 
 }
 

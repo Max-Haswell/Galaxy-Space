@@ -20,7 +20,7 @@ public class ChunkProviderPhobos extends ChunkProviderTestEnd {
 	@Override	
 	public boolean chunkExists(int x, int y){
 	
-	    return false;
+	    return true;
 	
 	}
 

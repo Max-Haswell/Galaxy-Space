@@ -159,7 +159,7 @@ public class ChunkProviderGanymede extends ChunkProviderSpaceLakes {
 	@Override
 	
 	public boolean chunkExists(int x, int y){	
-	    return false;	
+	    return true;
 	}
 	
 	@Override
