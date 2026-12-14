@@ -177,7 +177,7 @@ public class TileEntityLiquidExtractor extends TileEntitySafeElectricBlockWithIn
             		FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, GCItems.oilCanister);
             	else if(liquid.getFluid().getName().contains("fuel"))
             		FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, GCItems.fuelCanister);
-            	else if(liquid.getFluid().getName().contains("nirtogen"))
+				else if(liquid.getFluid().getName().contains("nitrogen"))
             		FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, AsteroidsItems.canisterLN2);            	
             	
             	else FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, Items.bucket);
