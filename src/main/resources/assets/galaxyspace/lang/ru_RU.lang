@@ -687,6 +687,8 @@ gs.configgui.unsuffocation_entity=Сущности, защищённые от к
 gs.configgui.enableWeatherDamage=Урон от токсичного дождя Титана
 gs.configgui.toxicRainDamageRate=Множитель урона от токсичного дождя Титана
 gs.configgui.enableZeroGravityOnAsteroids=Низкая гравитация на Астероидах
+gs.configgui.enableRadiationEffectForAndroid=Радиационное воздействие на андроидов MatterOverdrive
+gs.configgui.enablePressureEffectForAndroid=Воздействие давления на андроидов MatterOverdrive
 
 gui.tank.passiveOxygenRegen.desc1=Пассивная генерация кислорода,
 gui.tank.passiveOxygenRegen.desc2=если игрок находится в пригодной сфере (Пузырь, Уплотненная комната).

@@ -705,6 +705,8 @@ gs.configgui.unsuffocation_entity=Entities exempt from oxygen suffocation
 gs.configgui.enableWeatherDamage=Enable damage from Titan's toxic rain
 gs.configgui.toxicRainDamageRate=Titan toxic rain damage multiplier
 gs.configgui.enableZeroGravityOnAsteroids=Use low gravity on Asteroids
+gs.configgui.enableRadiationEffectForAndroid=Allow radiation effects for MatterOverdrive Androids
+gs.configgui.enablePressureEffectForAndroid=Allow pressure effects for MatterOverdrive Androids
 
 
 |/////////////////////////////////////////|

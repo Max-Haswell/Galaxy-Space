@@ -66,8 +66,11 @@ public class GSConfigCore
     public static boolean enableWeatherDamage = true;
     public static float toxicRainDamageRate = 1.0F;
     public static boolean enableZeroGravityOnAsteroids = true;
+    public static boolean enableRadiationEffectForAndroid;
+    public static boolean enablePressureEffectForAndroid;
 
-    
+    private static final String CATEGORY_COMPATIBILITY = "compatibility";
+
     public static String keyOverrideToggleHelmet, keyOverrideToggleChest, keyOverrideToggleLegs, keyOverrideToggleBoots;
     public static int keyOverrideToggleHelmetI, keyOverrideToggleChestI, keyOverrideToggleLegsI, keyOverrideToggleBootsI;
 
@@ -349,6 +352,20 @@ public class GSConfigCore
             List<String> entityPropOrder = new ArrayList<String>();
             entityPropOrder.add(entitiesProp.getName());
             config.setCategoryPropertyOrder(Constants.CONFIG_CATEGORY_ENTITIES, entityPropOrder);
+
+            List<String> compatibilityPropOrder = new ArrayList<String>();
+            Property compatibilityProp = config.get(CATEGORY_COMPATIBILITY, "enableRadiationEffectForAndroid", false);
+            compatibilityProp.comment = "Allow MatterOverdrive Androids to receive GalaxySpace radiation effects.";
+            compatibilityProp.setLanguageKey("gs.configgui.enableRadiationEffectForAndroid").setRequiresMcRestart(true);
+            enableRadiationEffectForAndroid = compatibilityProp.getBoolean(false);
+            compatibilityPropOrder.add(compatibilityProp.getName());
+
+            compatibilityProp = config.get(CATEGORY_COMPATIBILITY, "enablePressureEffectForAndroid", false);
+            compatibilityProp.comment = "Allow MatterOverdrive Androids to receive GalaxySpace pressure effects.";
+            compatibilityProp.setLanguageKey("gs.configgui.enablePressureEffectForAndroid").setRequiresMcRestart(true);
+            enablePressureEffectForAndroid = compatibilityProp.getBoolean(false);
+            compatibilityPropOrder.add(compatibilityProp.getName());
+            config.setCategoryPropertyOrder(CATEGORY_COMPATIBILITY, compatibilityPropOrder);
 
             config.setCategoryPropertyOrder(CATEGORY_GENERAL, propOrder);
             

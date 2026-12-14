@@ -917,7 +917,7 @@ public class GSEventHandler {
     		{					
     			if(!player.capabilities.isCreativeMode && solar)
     			{       
-    				if(!(CompatibilityManager.isAndroid(player) || this.getRadiationArmor(player) || this.getProtectArmor(player)) && !this.inRadiationBubble(world, player.posX, player.posY, player.posZ))
+				if((!CompatibilityManager.isAndroid(player) || GSConfigCore.enableRadiationEffectForAndroid) && !this.getRadiationArmor(player) && !this.getProtectArmor(player) && !this.inRadiationBubble(world, player.posX, player.posY, player.posZ))
     		        {
     		        	if(lvl.getAttributeValue() < 58 && player.worldObj.isDaytime() 
     		        			&& player.posY > player.worldObj.getTopSolidOrLiquidBlock((int)player.posX, (int)player.posZ) - 1)
@@ -935,6 +935,11 @@ public class GSEventHandler {
 	private void doRadiationForEntity(World world, EntityLivingBase living)
 	{
 		EntityPlayerMP player = (EntityPlayerMP)living;
+		if (CompatibilityManager.isAndroid(player) && !GSConfigCore.enableRadiationEffectForAndroid)
+		{
+			player.removePotionEffect(GSPotions.radiation.id);
+			return;
+		}
 		
 		IAttributeInstance lvl = player.getEntityAttribute(GSAttributePlayer.RADIATION_LVL);
 		
@@ -984,7 +989,7 @@ public class GSEventHandler {
 	        		{
 	        			if(!this.inGravityZone(world, player, true)) 
 	        			{	        				
-	        				if(player.ticksExisted % 50 == 0 && !CompatibilityManager.isAndroid(player)) {
+				if(player.ticksExisted % 50 == 0 && (!CompatibilityManager.isAndroid(player) || GSConfigCore.enablePressureEffectForAndroid)) {
 			        			if(level > 10) player.addPotionEffect(new PotionEffect(Potion.confusion.id, 10*20));					       
 						        if(level > 35) player.addPotionEffect(new PotionEffect(Potion.blindness.id, 10*20));
 						        if(level > 25) player.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 280, 4));		        			
