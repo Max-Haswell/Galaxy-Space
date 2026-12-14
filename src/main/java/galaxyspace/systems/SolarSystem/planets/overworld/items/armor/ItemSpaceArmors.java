@@ -111,8 +111,9 @@ IVisDiscountGear {
     public static String mod_count = "modification_count";
     public static boolean[] pressedKey = new boolean[3];
     public static String[] suit_buttons = new String[]{"helmet_button", "chest_button", "legs_button", "boots_button"};
+    // Initialize in the client-only getter; static initializers can still run on dedicated servers.
     @SideOnly(Side.CLIENT)
-    private static final Map<Integer, ItemSpaceSuitModel> armorModels = new HashMap<Integer, ItemSpaceSuitModel>();
+    private static Map<Integer, ItemSpaceSuitModel> armorModels;
     @SideOnly(Side.CLIENT)
     private static ItemSpaceSuitModel jetpackModel;
     private boolean[] key_handler = new boolean[4];
@@ -161,6 +162,10 @@ IVisDiscountGear {
 
     @SideOnly(value=Side.CLIENT)
     public ModelBiped getArmorModel(EntityLivingBase entityLiving, ItemStack is, int armorSlot) {
+        if (armorModels == null) {
+            armorModels = new HashMap<Integer, ItemSpaceSuitModel>();
+        }
+
         ItemSpaceSuitModel armorModel;
         if (armorSlot == 1 && is.hasTagCompound() && is.stackTagCompound.getBoolean("jetpack")) {
             if (jetpackModel == null) {
@@ -185,6 +190,7 @@ IVisDiscountGear {
         return armorModel;
     }
 
+    @SideOnly(value=Side.CLIENT)
     public static ModelBiped fillingArmorModel(ModelBiped model, EntityLivingBase entityLiving) {
         if (model == null) {
             return model;
