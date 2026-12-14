@@ -12,6 +12,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -101,9 +102,15 @@ public class Barnarda_C_Dandelions extends BlockBush implements ITerraformableBl
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ)
     {
     	if(world.getBlock(x, y, z) == this && world.getBlockMetadata(x, y, z) == 7) {
-    		player.inventory.addItemStackToInventory(new ItemStack(BRItems.Food, 1, 0));
-    		world.setBlockMetadataWithNotify(x, y, z, 6, 2);
-    	}
+        if (!world.isRemote) {
+            ItemStack fruit = new ItemStack(BRItems.Food, 1, 0);
+            if (!player.inventory.addItemStackToInventory(fruit)) {
+                world.spawnEntityInWorld(new EntityItem(world, x + 0.5D, y + 0.5D, z + 0.5D, fruit));
+            }
+            world.setBlockMetadataWithNotify(x, y, z, 6, 2);
+        }
+        return true;
+    }
     	
         return false;
     }
