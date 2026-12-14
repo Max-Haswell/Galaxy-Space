@@ -97,7 +97,7 @@ public class EntityEvolvedColdBlaze extends EntityMob implements IEntityBreathab
 
 		if (this.rand.nextInt(24) == 0)
 		{
-			this.worldObj.playSoundEffect(this.posX + 0.5D, this.posY + 0.5D, this.posZ + 0.5D, "fire.fire", 1.0F + this.rand.nextFloat(), this.rand.nextFloat() * 0.7F + 0.3F);
+			this.playSound("step.snow", 0.15F, 1.0F);
 		}
 
 		if (!this.onGround && this.motionY < 0.0D)
