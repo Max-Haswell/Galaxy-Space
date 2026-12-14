@@ -79,6 +79,11 @@ public class GSConfigDimensions
     public static boolean enableProteus;
     public static boolean enableTriton;
 
+    public static boolean enableJupiter;
+    public static boolean enableSaturn;
+    public static boolean enableUranus;
+    public static boolean enableNeptune;
+
     public static boolean enableMarsSS;
     public static boolean enableVenusSS; 
     
@@ -373,6 +378,30 @@ public class GSConfigDimensions
             prop.comment = "Enable/Disable Triton (Neptune Moon)";
             prop.setLanguageKey("gc.configgui.enableTriton").setRequiresMcRestart(true);
             enableTriton = prop.getBoolean(true);
+            propOrder.add(prop.getName());
+
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableJupiter", true);
+            prop.comment = "Enable/Disable Jupiter and its moons on the celestial map.";
+            prop.setLanguageKey("gc.configgui.enableJupiter").setRequiresMcRestart(true);
+            enableJupiter = prop.getBoolean(true);
+            propOrder.add(prop.getName());
+
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableSaturn", true);
+            prop.comment = "Enable/Disable Saturn and its moons on the celestial map.";
+            prop.setLanguageKey("gc.configgui.enableSaturn").setRequiresMcRestart(true);
+            enableSaturn = prop.getBoolean(true);
+            propOrder.add(prop.getName());
+
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableUranus", true);
+            prop.comment = "Enable/Disable Uranus and its moons on the celestial map.";
+            prop.setLanguageKey("gc.configgui.enableUranus").setRequiresMcRestart(true);
+            enableUranus = prop.getBoolean(true);
+            propOrder.add(prop.getName());
+
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableNeptune", true);
+            prop.comment = "Enable/Disable Neptune and its moons on the celestial map.";
+            prop.setLanguageKey("gc.configgui.enableNeptune").setRequiresMcRestart(true);
+            enableNeptune = prop.getBoolean(true);
             propOrder.add(prop.getName());
             
             // Space Stations -----------------------------------------------------------------

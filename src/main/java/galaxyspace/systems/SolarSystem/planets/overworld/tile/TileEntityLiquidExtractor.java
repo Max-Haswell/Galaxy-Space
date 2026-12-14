@@ -243,13 +243,15 @@ public class TileEntityLiquidExtractor extends TileEntitySafeElectricBlockWithIn
                 }
             }
 
-            if (fluidToExtract != null
-                    && (!consumeBlock || this.waterTank.fill(fluidToExtract, false) == fluidToExtract.amount))
+            if (fluidToExtract != null)
             {
-                int filled = this.waterTank.fill(fluidToExtract, true);
-                if (consumeBlock && filled == fluidToExtract.amount)
+                if (consumeBlock)
                 {
-                    this.worldObj.setBlockToAir(blockX, blockY, blockZ);
+                    this.consumeBlockAndFillTank(block, meta, blockX, blockY, blockZ, fluidToExtract);
+                }
+                else
+                {
+                    this.waterTank.fill(fluidToExtract, true);
                 }
             }
         }
@@ -268,6 +270,27 @@ public class TileEntityLiquidExtractor extends TileEntitySafeElectricBlockWithIn
         {
             this.z = -2;
         }
+    }
+
+    private boolean consumeBlockAndFillTank(Block block, int metadata, int x, int y, int z, FluidStack fluid)
+    {
+        if (this.waterTank.fill(fluid, false) != fluid.amount || !this.worldObj.setBlockToAir(x, y, z))
+        {
+            return false;
+        }
+
+        int filled = this.waterTank.fill(fluid, true);
+        if (filled == fluid.amount)
+        {
+            return true;
+        }
+
+        if (filled > 0)
+        {
+            this.waterTank.drain(filled, true);
+        }
+        this.worldObj.setBlock(x, y, z, block, metadata, 3);
+        return false;
     }
 
     @Override

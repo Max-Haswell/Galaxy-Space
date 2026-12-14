@@ -89,80 +89,37 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
         	
             if (this.containingItems[0] != null)
             {
-            	if (this.containingItems[0].getItem() == Items.lava_bucket)
+                ItemStack input = this.containingItems[0];
+                if (input.getItem() == Items.lava_bucket)
                 {
-            		if(this.fuelTank.getFluid() != null && this.fuelTank.getFluid().getFluid() == GalacticraftCore.fluidFuel) return;
-                	FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[0]);
-                	if (this.fuelTank.getFluid() == null || this.fuelTank.getFluid().amount + liquid.amount <= this.fuelTank.getCapacity())
-                	{  
-                		this.fuelTank.fill(new FluidStack(FluidRegistry.LAVA, 1000), true);
-                		this.containingItems[0] = new ItemStack(Items.bucket);
-                	}
-           
+                    if (this.fillTankCompletely(new FluidStack(FluidRegistry.LAVA, FluidContainerRegistry.BUCKET_VOLUME)))
+                    {
+                        this.containingItems[0] = new ItemStack(Items.bucket);
+                    }
                 }
-            	
-                if (this.containingItems[0].getItem() == GCItems.bucketFuel)
+                else if (input.getItem() == GCItems.bucketFuel)
                 {
-                	if(this.fuelTank.getFluid() != null && this.fuelTank.getFluid().getFluid() == FluidRegistry.LAVA) return;
-                	
-                	FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[0]);
-                	if (this.fuelTank.getFluid() == null || this.fuelTank.getFluid().amount + liquid.amount <= this.fuelTank.getCapacity())
-                	{  
-                		//this.itemCookTime = 320 * 16;
-                		//this.decrStackSize(0, 1);
-                		this.fuelTank.fill(new FluidStack(GalacticraftCore.fluidFuel, 1000), true);
-                		this.containingItems[0] = new ItemStack(Items.bucket);
-                	}
-           
+                    if (this.fillTankCompletely(new FluidStack(GalacticraftCore.fluidFuel, FluidContainerRegistry.BUCKET_VOLUME)))
+                    {
+                        this.containingItems[0] = new ItemStack(Items.bucket);
+                    }
                 }
-                if (this.containingItems[0].getItem() == GCItems.fuelCanister)
+                else if (input.getItem() == GCItems.fuelCanister)
                 {
-                	int originalDamage = this.containingItems[0].getItemDamage();
-                	int used = this.fuelTank.fill(new FluidStack(GalacticraftCore.fluidFuel, ItemCanisterGeneric.EMPTY - originalDamage), true);
-                	if (originalDamage + used == ItemCanisterGeneric.EMPTY)
-                		this.containingItems[0] = new ItemStack(GCItems.oilCanister, 1, ItemCanisterGeneric.EMPTY);
-                	else
-                		this.containingItems[0] = new ItemStack(GCItems.fuelCanister, 1, originalDamage + used);
+                    int originalDamage = input.getItemDamage();
+                    int used = this.fuelTank.fill(new FluidStack(GalacticraftCore.fluidFuel, ItemCanisterGeneric.EMPTY - originalDamage), true);
+                    if (originalDamage + used == ItemCanisterGeneric.EMPTY)
+                    {
+                        this.containingItems[0] = new ItemStack(GCItems.oilCanister, 1, ItemCanisterGeneric.EMPTY);
+                    }
+                    else
+                    {
+                        this.containingItems[0] = new ItemStack(GCItems.fuelCanister, 1, originalDamage + used);
+                    }
                 }
                 else
                 {
-	                FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[0]);
-	
-	                if (liquid != null && liquid.getFluid() != null)
-	                {
-				String liquidName = FluidRegistry.getFluidName(liquid);
-				boolean gaseous = liquid.getFluid().isGaseous();
-				boolean isFuel = !gaseous && liquidName != null && FluidUtil.testFuel(liquidName);
-				boolean isLava = !gaseous && liquidName != null && liquidName.startsWith("lava");
-		
-	                	if (isFuel || isLava)
-                		{
-                			if (this.fuelTank.getFluid() == null || this.fuelTank.getFluid().amount + liquid.amount <= this.fuelTank.getCapacity())
-                			{
-                				if(this.fuelTank.getFluid() != null && this.fuelTank.getFluid().getFluid() == (!isLava ? GalacticraftCore.fluidFuel : FluidRegistry.LAVA)) return;
-                            	
-                				this.fuelTank.fill(new FluidStack(isLava ? FluidRegistry.LAVA : GalacticraftCore.fluidFuel, liquid.amount), true);
-
-                				if (FluidContainerRegistry.isBucket(this.containingItems[0]) && FluidContainerRegistry.isFilledContainer(this.containingItems[0]))
-                				{
-                					final int amount = this.containingItems[0].stackSize;
-                					if (amount > 1) this.fuelTank.fill(new FluidStack(isLava ? FluidRegistry.LAVA : GalacticraftCore.fluidFuel, (amount - 1) * FluidContainerRegistry.BUCKET_VOLUME), true);
-                					
-                					this.containingItems[0] = new ItemStack(Items.bucket, amount);
-                				}
-                				else
-                				{
-                					this.containingItems[0].stackSize--;
-
-                					if (this.containingItems[0].stackSize == 0)
-                					{
-                						this.containingItems[0] = null;
-                					}
-                				}
-                			}
-                		}
-		                
-	                }
+                    this.transferRegisteredContainer(input);
                 }
             }
 
@@ -175,7 +132,76 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
         }
     }
 
-    
+
+    private boolean fillTankCompletely(FluidStack fluid)
+    {
+        if (fluid == null || fluid.getFluid() == null || fluid.amount <= 0
+                || this.fuelTank.fill(fluid, false) != fluid.amount)
+        {
+            return false;
+        }
+
+        int filled = this.fuelTank.fill(fluid, true);
+        if (filled == fluid.amount)
+        {
+            return true;
+        }
+        if (filled > 0)
+        {
+            this.fuelTank.drain(filled, true);
+        }
+        return false;
+    }
+
+    private void transferRegisteredContainer(ItemStack container)
+    {
+        FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(container);
+        if (liquid == null || liquid.getFluid() == null || liquid.amount <= 0)
+        {
+            return;
+        }
+
+        String liquidName = FluidRegistry.getFluidName(liquid);
+        boolean gaseous = liquid.getFluid().isGaseous();
+        boolean isFuel = !gaseous && liquidName != null && FluidUtil.testFuel(liquidName);
+        boolean isLava = !gaseous && liquidName != null && liquidName.startsWith("lava");
+        if (!isFuel && !isLava)
+        {
+            return;
+        }
+
+        boolean bucket = FluidContainerRegistry.isBucket(container)
+                && FluidContainerRegistry.isFilledContainer(container);
+        long amount = liquid.amount;
+        if (bucket)
+        {
+            amount += (long) (container.stackSize - 1) * FluidContainerRegistry.BUCKET_VOLUME;
+        }
+        if (amount <= 0 || amount > Integer.MAX_VALUE)
+        {
+            return;
+        }
+
+        Fluid targetFluid = isLava ? FluidRegistry.LAVA : GalacticraftCore.fluidFuel;
+        if (!this.fillTankCompletely(new FluidStack(targetFluid, (int) amount)))
+        {
+            return;
+        }
+
+        if (bucket)
+        {
+            this.containingItems[0] = new ItemStack(Items.bucket, container.stackSize);
+        }
+        else
+        {
+            container.stackSize--;
+            if (container.stackSize <= 0)
+            {
+                this.containingItems[0] = null;
+            }
+        }
+    }
+
     public void smeltItem()
     {
 

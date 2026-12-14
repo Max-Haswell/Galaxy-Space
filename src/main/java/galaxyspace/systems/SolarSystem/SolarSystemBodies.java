@@ -350,6 +350,18 @@ public class SolarSystemBodies implements IBodiesHandler{
 	    	GalacticraftRegistry.addDungeonLoot(5,new ItemStack(GSItems.BasicItems, 1, 17));	
 	}
 	
+	private static void registerGasGiantForMap(Planet planet, BodiesData data, boolean enabled)
+	{
+		// Galacticraft adds placeholder gas giants during post-init when these registry entries are missing.
+		// Keep the entry to prevent that fallback, but hide its icon and orbit when disabled.
+		BodiesHelper.registerBody(planet, data, true);
+		if (!enabled)
+		{
+			planet.setBodyIcon(null);
+			planet.setRelativeDistanceFromCenter(new CelestialBody.ScalableDistance(0.0F, 0.0F));
+		}
+	}
+
 	private static void registrycelestial()
 	{
 		BodiesData data = new BodiesData(BodiesHelper.yellow + " " + BodiesHelper.dwarf, 28.088F, 0, 999, 0, 0, false, false);
@@ -390,16 +402,16 @@ public class SolarSystemBodies implements IBodiesHandler{
 		BodiesHelper.registerBody(AsteroidsModule.planetAsteroids, data, false);
 		
 		data = new BodiesData(null, BodiesHelper.calculateGravity(8.375F), 100, -5, 10, 9000, false, false);		
-		BodiesHelper.registerBody(planetJupiter, data, true);
+		registerGasGiantForMap(planetJupiter, data, GSConfigDimensions.enableJupiter);
 		
 		data = new BodiesData(null, BodiesHelper.calculateGravity(7.37F), 100, -5, 10, 11000, false, false);		
-		BodiesHelper.registerBody(planetSaturn, data, true);
+		registerGasGiantForMap(planetSaturn, data, GSConfigDimensions.enableSaturn);
     	
 		data = new BodiesData(null, BodiesHelper.calculateGravity(8.61F), 100, -5, 10, 16000, false, false);		
-		BodiesHelper.registerBody(planetUranus, data, true);
+		registerGasGiantForMap(planetUranus, data, GSConfigDimensions.enableUranus);
 		
 		data = new BodiesData(null, BodiesHelper.calculateGravity(8.547F), 100, -8, 10, 18000, false, false);		
-	   	BodiesHelper.registerBody(planetNeptune, data, true);
+		registerGasGiantForMap(planetNeptune, data, GSConfigDimensions.enableNeptune);
 	  
 	   	data = new BodiesData(null, BodiesHelper.calculateGravity(2.62F), 0, -5, 0, 98000, false, true);
 	   	data.addItemStack(new ItemStack(GSItems.SpacesuitHelmet, 1, OreDictionary.WILDCARD_VALUE));
@@ -424,41 +436,41 @@ public class SolarSystemBodies implements IBodiesHandler{
 		BodiesHelper.registerBody(deimosMars, data, GSConfigDimensions.enableDeimos);
 		
 		data = new BodiesData(null, 0.052F, 0, 2, 0, 42000, false, true); 
-		BodiesHelper.registerBody(ioJupiter, data, GSConfigDimensions.enableIo);
+		BodiesHelper.registerBody(ioJupiter, data, GSConfigDimensions.enableJupiter && GSConfigDimensions.enableIo);
 		
 		data = new BodiesData(null, 0.062F, 0, -3, 0, 58000, false, true);		
-		BodiesHelper.registerBody(europaJupiter, data, GSConfigDimensions.enableEuropa);
+		BodiesHelper.registerBody(europaJupiter, data, GSConfigDimensions.enableJupiter && GSConfigDimensions.enableEuropa);
 		
 		data = new BodiesData(null, 0.057F, 0, -2, 0, 102000, false, false);		
-		BodiesHelper.registerBody(ganymedeJupiter, data, GSConfigDimensions.enableGanymede);
+		BodiesHelper.registerBody(ganymedeJupiter, data, GSConfigDimensions.enableJupiter && GSConfigDimensions.enableGanymede);
 		
 		data = new BodiesData(null, 0.054F, 0, -3, 0, 154000, false, true);		
-		BodiesHelper.registerBody(callistoJupiter, data, GSConfigDimensions.enableCallisto);
+		BodiesHelper.registerBody(callistoJupiter, data, GSConfigDimensions.enableJupiter && GSConfigDimensions.enableCallisto);
 		
 		data = new BodiesData(null, 0.058F, 0, -3, 0, 32000, false, true);		
-		BodiesHelper.registerBody(enceladusSaturn, data, GSConfigDimensions.enableEnceladus);
+		BodiesHelper.registerBody(enceladusSaturn, data, GSConfigDimensions.enableSaturn && GSConfigDimensions.enableEnceladus);
 		
 		data = new BodiesData(null, 0.058F, 5, -3, 0, 105500, false, false);			
-		BodiesHelper.registerBody(titanSaturn, data, GSConfigDimensions.enableTitan);
+		BodiesHelper.registerBody(titanSaturn, data, GSConfigDimensions.enableSaturn && GSConfigDimensions.enableTitan);
 		
 		data = new BodiesData(null, 0.057F, 0, -4, 0, 33500, false, true);
-		BodiesHelper.registerBody(mirandaUranus, data, GSConfigDimensions.enableMiranda);
+		BodiesHelper.registerBody(mirandaUranus, data, GSConfigDimensions.enableUranus && GSConfigDimensions.enableMiranda);
 		
 		data = new BodiesData(null, 0.052F, 0, -4, 0, 28500, false, false);
-		BodiesHelper.registerBody(tritonNeptune, data, GSConfigDimensions.enableTriton);
+		BodiesHelper.registerBody(tritonNeptune, data, GSConfigDimensions.enableNeptune && GSConfigDimensions.enableTriton);
 		
 		BodiesData unreachableData = new BodiesData(null, 0F, 0, 0, 0, 0, false, false);	
-		BodiesHelper.registerBody(oberonUranus, unreachableData, GSConfigCore.enableUnreachable);
-    	BodiesHelper.registerBody(proteusNeptune, unreachableData, GSConfigCore.enableUnreachable);
-		BodiesHelper.registerBody(mimasSaturn, unreachableData, GSConfigCore.enableUnreachable); 	
-		BodiesHelper.registerBody(tethysSaturn, unreachableData, GSConfigCore.enableUnreachable); 	
-		BodiesHelper.registerBody(dioneSaturn, unreachableData, GSConfigCore.enableUnreachable); 	
-		BodiesHelper.registerBody(rheyaSaturn, unreachableData, GSConfigCore.enableUnreachable); 	
-		BodiesHelper.registerBody(iapetusSaturn, unreachableData, GSConfigCore.enableUnreachable); 	
-		BodiesHelper.registerBody(arielUranus, unreachableData, GSConfigCore.enableUnreachable); 	
-		BodiesHelper.registerBody(umbrielUranus, unreachableData, GSConfigCore.enableUnreachable); 	
-		BodiesHelper.registerBody(titaniaUranus, unreachableData, GSConfigCore.enableUnreachable); 	
-		BodiesHelper.registerBody(charonPluto, unreachableData, GSConfigCore.enableUnreachable); 	
+		BodiesHelper.registerBody(oberonUranus, unreachableData, GSConfigDimensions.enableUranus && GSConfigCore.enableUnreachable);
+		BodiesHelper.registerBody(proteusNeptune, unreachableData, GSConfigDimensions.enableNeptune && GSConfigCore.enableUnreachable);
+		BodiesHelper.registerBody(mimasSaturn, unreachableData, GSConfigDimensions.enableSaturn && GSConfigCore.enableUnreachable);
+		BodiesHelper.registerBody(tethysSaturn, unreachableData, GSConfigDimensions.enableSaturn && GSConfigCore.enableUnreachable);
+		BodiesHelper.registerBody(dioneSaturn, unreachableData, GSConfigDimensions.enableSaturn && GSConfigCore.enableUnreachable);
+		BodiesHelper.registerBody(rheyaSaturn, unreachableData, GSConfigDimensions.enableSaturn && GSConfigCore.enableUnreachable);
+		BodiesHelper.registerBody(iapetusSaturn, unreachableData, GSConfigDimensions.enableSaturn && GSConfigCore.enableUnreachable);
+		BodiesHelper.registerBody(arielUranus, unreachableData, GSConfigDimensions.enableUranus && GSConfigCore.enableUnreachable);
+		BodiesHelper.registerBody(umbrielUranus, unreachableData, GSConfigDimensions.enableUranus && GSConfigCore.enableUnreachable);
+		BodiesHelper.registerBody(titaniaUranus, unreachableData, GSConfigDimensions.enableUranus && GSConfigCore.enableUnreachable);
+		BodiesHelper.registerBody(charonPluto, unreachableData, GSConfigCore.enableUnreachable);
 		
 		if(GSConfigDimensions.enableMarsSS) GalaxyRegistry.registerSatellite(marsSpaceStation);
 		if(GSConfigDimensions.enableVenusSS) GalaxyRegistry.registerSatellite(venusSpaceStation);

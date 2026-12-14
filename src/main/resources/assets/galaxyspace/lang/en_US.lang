@@ -767,6 +767,10 @@ moon.barnarda_c1=Barnarda C1
 planet.barnarda_e=Barnarda E
 gc.configgui.dimensionIDBarnardaC1=Dimension ID for Barnarda C1
 gc.configgui.enableBarnardaC1=Enable Barnarda C1
+gc.configgui.enableJupiter=Enable Jupiter and its moons on the celestial map
+gc.configgui.enableSaturn=Enable Saturn and its moons on the celestial map
+gc.configgui.enableUranus=Enable Uranus and its moons on the celestial map
+gc.configgui.enableNeptune=Enable Neptune and its moons on the celestial map
 gc.configgui.enableNatureGasGen=Generate natural gas in the Overworld
 
 solarsystem.vega=Vega System
