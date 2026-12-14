@@ -788,6 +788,7 @@ gc.configgui.enableSaturnMoons=Keep Saturn moons visible if Saturn is disabled
 gc.configgui.enableUranusMoons=Keep Uranus moons visible if Uranus is disabled
 gc.configgui.enableNeptuneMoons=Keep Neptune moons visible if Neptune is disabled
 gc.configgui.enableNatureGasGen=Generate natural gas in the Overworld
+gc.configgui.enableSolarRadiationOnMoon=Enable solar radiation on the Moon
 
 solarsystem.vega=Vega System
 star.Vega=Vega

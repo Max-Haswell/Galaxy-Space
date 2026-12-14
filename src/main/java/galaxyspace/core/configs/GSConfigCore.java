@@ -61,6 +61,7 @@ public class GSConfigCore
     public static boolean enablePlateOreDict;
     public static boolean enableSpaceSuitHUD;
     public static boolean enableSolarRadiationSystem;
+    public static boolean enableSolarRadiationOnMoon;
     public static boolean enableGenAncientAmulet;
     public static boolean enableDynamicImgOnMap;
     public static boolean enableRenderImgOnSky;
@@ -174,9 +175,14 @@ public class GSConfigCore
             prop.comment = "Enable/Disable solar radiation system.";
             prop.setLanguageKey("gc.configgui.enableSolarRadiationSystem").setRequiresMcRestart(true);
             enableSolarRadiationSystem = prop.getBoolean(true);
-            propOrder.add(prop.getName());   
-            
-       
+            propOrder.add(prop.getName());
+
+            prop = config.get(Constants.CONFIG_CATEGORY_DIMENSIONS, "enableSolarRadiationOnMoon", true);
+            prop.comment = "Enable/Disable solar radiation on the Moon.";
+            prop.setLanguageKey("gc.configgui.enableSolarRadiationOnMoon").setRequiresMcRestart(true);
+            enableSolarRadiationOnMoon = prop.getBoolean(true);
+            propOrder.add(prop.getName());
+
             prop = config.get(Constants.CONFIG_CATEGORY_WORLDGEN, "enableOverworldGeneration", true);
             prop.comment = "Enable/Disable Generation Ores on Overworld.";
             prop.setLanguageKey("gc.configgui.enableOverworldGeneration").setRequiresMcRestart(true);

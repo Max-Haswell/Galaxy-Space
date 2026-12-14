@@ -792,6 +792,7 @@ gc.configgui.enableSaturnMoons=Показывать спутники Сатур�
 gc.configgui.enableUranusMoons=Показывать спутники Урана, если сам Уран отключен
 gc.configgui.enableNeptuneMoons=Показывать спутники Нептуна, если сам Нептун отключен
 gc.configgui.enableNatureGasGen=Генерировать природный газ в Верхнем мире
+gc.configgui.enableSolarRadiationOnMoon=Включить солнечную радиацию на Луне
 
 solarsystem.vega=Система Вега
 star.Vega=Вега

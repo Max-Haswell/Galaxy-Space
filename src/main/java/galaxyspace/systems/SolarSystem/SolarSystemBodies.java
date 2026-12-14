@@ -417,7 +417,7 @@ public class SolarSystemBodies implements IBodiesHandler{
 		data = new BodiesData(null, BodiesHelper.calculateGravity(10.0F), 1, 1, 1, 24000, true, false);
 		BodiesHelper.registerBody(GalacticraftCore.planetOverworld, data, false);
 		
-		data = new BodiesData(null, 0.062F, 0, 0, 0, 192000, false, true);
+		data = new BodiesData(null, 0.062F, 0, 0, 0, 192000, false, GSConfigCore.enableSolarRadiationOnMoon);
 		data.addItemStack(new ItemStack(GSItems.SpacesuitHelmet, 1, OreDictionary.WILDCARD_VALUE));
 		data.addItemStack(new ItemStack(GSItems.SpacesuitPlate, 1, OreDictionary.WILDCARD_VALUE));
 		data.addItemStack(new ItemStack(GSItems.SpacesuitLeg, 1, OreDictionary.WILDCARD_VALUE));

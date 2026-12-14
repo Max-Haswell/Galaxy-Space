@@ -590,6 +590,8 @@ planet.CentauriB=南门二B
 star.Proxima=比邻星
 planet.ProximaB=比邻星b
 
+gc.configgui.enableSolarRadiationOnMoon=启用月球太阳辐射
+
 # Forge 模组列表信息
 galaxyspace.modinfo.description=Galacticraft 3 的通用附加模组。
 galaxyspace.modinfo.version=版本：%s

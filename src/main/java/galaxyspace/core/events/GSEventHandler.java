@@ -901,7 +901,9 @@ public class GSEventHandler {
 		{
 			IAttributeInstance lvl = player.getEntityAttribute(GSAttributePlayer.RADIATION_LVL);
         	
-			boolean solar = player.worldObj.provider instanceof WorldProviderMoon ? true : ((IAdvancedSpace) player.worldObj.provider).SolarRadiation();
+			boolean solar = player.worldObj.provider instanceof WorldProviderMoon
+					? GSConfigCore.enableSolarRadiationOnMoon
+					: ((IAdvancedSpace) player.worldObj.provider).SolarRadiation();
 			if(!solar) 
 			{
 				if(player.ticksExisted % 600 == 0)
