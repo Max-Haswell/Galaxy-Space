@@ -12,6 +12,7 @@ import micdoodle8.mods.galacticraft.api.world.IGalacticraftWorldProvider;
 import micdoodle8.mods.galacticraft.core.util.ConfigManagerCore;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -27,6 +28,7 @@ public class TileEntityGravitationModule extends TileEntitySafeElectricBlockWith
     private ItemStack[] containingItems = new ItemStack[2];
 
     public static HashSet<BlockVec3Dim> loadedTiles = new HashSet();
+    public static HashSet<BlockVec3Dim> loadedTilesClient = new HashSet();
     
     public boolean shouldRenderEffects = false;
     
@@ -51,15 +53,28 @@ public class TileEntityGravitationModule extends TileEntitySafeElectricBlockWith
     public void validate()
     {
     	super.validate();
-        if (!this.worldObj.isRemote) this.loadedTiles.add(new BlockVec3Dim(this.xCoord, this.yCoord, this.zCoord, this.worldObj.provider.dimensionId));
+        BlockVec3Dim blockVec = new BlockVec3Dim(this.xCoord, this.yCoord, this.zCoord, this.worldObj.provider.dimensionId);
+        if (this.worldObj.isRemote)
+        {
+            this.loadedTilesClient.add(blockVec);
+        }
+        else
+        {
+            this.loadedTiles.add(blockVec);
+        }
     }
 	
 	@Override
     public void invalidate()
     {
-        if (!this.worldObj.isRemote)
+        BlockVec3Dim blockVec = new BlockVec3Dim(this.xCoord, this.yCoord, this.zCoord, this.worldObj.provider.dimensionId);
+        if (this.worldObj.isRemote)
         {
-            this.loadedTiles.remove(new BlockVec3Dim(this.xCoord, this.yCoord, this.zCoord, this.worldObj.provider.dimensionId));
+            this.loadedTilesClient.remove(blockVec);
+        }
+        else
+        {
+            this.loadedTiles.remove(blockVec);
         }
 
         super.invalidate();
@@ -68,7 +83,15 @@ public class TileEntityGravitationModule extends TileEntitySafeElectricBlockWith
 	@Override
     public void onChunkUnload()
     {
-        this.loadedTiles.remove(new BlockVec3Dim(this.xCoord, this.yCoord, this.zCoord, this.worldObj.provider.dimensionId));
+        BlockVec3Dim blockVec = new BlockVec3Dim(this.xCoord, this.yCoord, this.zCoord, this.worldObj.provider.dimensionId);
+        if (this.worldObj.isRemote)
+        {
+            this.loadedTilesClient.remove(blockVec);
+        }
+        else
+        {
+            this.loadedTiles.remove(blockVec);
+        }
     	super.onChunkUnload();
     }
 	
@@ -305,15 +328,15 @@ public class TileEntityGravitationModule extends TileEntitySafeElectricBlockWith
         return this.strength;
     }
  
-	public boolean inGravityZone(World world, EntityPlayer player)
+	public boolean inGravityZone(World world, EntityLivingBase entity)
 	{
-		if(player.posX > xCoord - getGravityRadius() &&
-				player.posY > yCoord - 4 &&
-				player.posZ > zCoord - getGravityRadius() &&
+		if(entity.posX > xCoord - getGravityRadius() &&
+				entity.posY > yCoord - 4 &&
+				entity.posZ > zCoord - getGravityRadius() &&
 				
-				player.posX < xCoord + getGravityRadius() &&
-				player.posY < yCoord + 16 &&
-				player.posZ < zCoord + getGravityRadius())
+				entity.posX < xCoord + getGravityRadius() &&
+				entity.posY < yCoord + 16 &&
+				entity.posZ < zCoord + getGravityRadius())
 			return true;
 		
 		return false;

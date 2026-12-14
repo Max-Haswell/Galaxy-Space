@@ -51,6 +51,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.items.tools.ItemAncient
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGravitationModule;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityRadiationStabiliser;
 import galaxyspace.systems.TCetiSystem.planets.tcetiF.dimension.WorldProviderTCetiF;
+import micdoodle8.mods.galacticraft.api.event.ZeroGravityEvent;
 import micdoodle8.mods.galacticraft.api.event.oxygen.GCCoreOxygenSuffocationEvent;
 import micdoodle8.mods.galacticraft.api.event.wgen.GCCoreEventPopulate;
 import micdoodle8.mods.galacticraft.api.inventory.AccessInventoryGC;
@@ -159,6 +160,16 @@ public class GSEventHandler {
 			ItemStack chest = ((EntityPlayer) e.entityLiving).getCurrentArmor(2);
 			// if crashes with NPE - change to ```if (...) e.setCanceled(true)```
 			e.setCanceled(chest != null && chest.getItem() instanceof IJetpack && ((IJetpack) chest.getItem()).canFly(chest, (EntityPlayer) e.entityLiving) && ((IJetpack) chest.getItem()).isActivated(chest));
+		}
+	}
+
+	@SubscribeEvent
+	public void onZeroGravity(ZeroGravityEvent.InFreefall event)
+	{
+		EntityLivingBase entity = event.entityLiving;
+		if (!entity.worldObj.isRemote && inGravityZone(entity.worldObj, entity, false))
+		{
+			event.setCanceled(true);
 		}
 	}
 
@@ -1323,24 +1334,29 @@ public class GSEventHandler {
 		}
 	}
 	
-	public static boolean inGravityZone(World world, EntityPlayer player, boolean checkPressureModule)
+	public static boolean inGravityZone(World world, EntityLivingBase entity, boolean checkPressureModule)
 	{
-		for (final BlockVec3Dim blockVec : TileEntityGravitationModule.loadedTiles)
+		Iterable<BlockVec3Dim> gravityModules = world.isRemote
+				? TileEntityGravitationModule.loadedTilesClient
+				: TileEntityGravitationModule.loadedTiles;
+
+		for (BlockVec3Dim blockVec : gravityModules)
 		{
-			if (blockVec != null && blockVec.dim == world.provider.dimensionId)
-            {
-				TileEntity tile = world.getTileEntity(blockVec.x, blockVec.y, blockVec.z);
-				
-				if (tile instanceof TileEntityGravitationModule)
-            	{
-					TileEntityGravitationModule gravity = (TileEntityGravitationModule)tile;
-					
-					if(!gravity.disabled && gravity.hasEnoughEnergyToRun && gravity.inGravityZone(world, player)) {
-						if(checkPressureModule && gravity.getStackInSlot(1) != null) return true;
-						if(!checkPressureModule) return true;	
-					}
-            	}
-            }
+			if (blockVec == null || blockVec.dim != world.provider.dimensionId)
+			{
+				continue;
+			}
+
+			TileEntity tile = world.getTileEntity(blockVec.x, blockVec.y, blockVec.z);
+			if (tile instanceof TileEntityGravitationModule)
+			{
+				TileEntityGravitationModule gravity = (TileEntityGravitationModule) tile;
+				if (!gravity.disabled && gravity.hasEnoughEnergyToRun && gravity.inGravityZone(world, entity)
+						&& (!checkPressureModule || gravity.getStackInSlot(1) != null))
+				{
+					return true;
+				}
+			}
 		}
 		return false;
 	}

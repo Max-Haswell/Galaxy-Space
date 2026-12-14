@@ -65,6 +65,7 @@ public class GSConfigCore
     public static boolean enableNewTierSystem;
     public static boolean enableWeatherDamage = true;
     public static float toxicRainDamageRate = 1.0F;
+    public static boolean enableZeroGravityOnAsteroids = true;
 
     
     public static String keyOverrideToggleHelmet, keyOverrideToggleChest, keyOverrideToggleLegs, keyOverrideToggleBoots;
@@ -419,6 +420,12 @@ public class GSConfigCore
             prop.comment = "Damage multiplier for Titan's toxic rain.";
             prop.setLanguageKey("gs.configgui.toxicRainDamageRate").setRequiresMcRestart(true);
             toxicRainDamageRate = Math.max(0.0F, (float) prop.getDouble());
+            propOrder.add(prop.getName());
+
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableZeroGravityOnAsteroids", true);
+            prop.comment = "Use low gravity (0.0058F) on Asteroids instead of normal gravity (0.072F).";
+            prop.setLanguageKey("gs.configgui.enableZeroGravityOnAsteroids").setRequiresMcRestart(true);
+            enableZeroGravityOnAsteroids = prop.getBoolean(true);
             propOrder.add(prop.getName());
             
             prop = config.get(Constants.CONFIG_CATEGORY_ENTITIES, "registeredRocket", registeredRocket);

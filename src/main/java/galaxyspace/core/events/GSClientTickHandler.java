@@ -44,6 +44,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.items.armor.ItemSpaceAr
 import galaxyspace.systems.SolarSystem.planets.venus.dimension.WorldProviderVenus;
 import galaxyspace.systems.SolarSystem.planets.venus.dimension.sky.CloudProviderVenus;
 import micdoodle8.mods.galacticraft.api.block.IDetectableResource;
+import micdoodle8.mods.galacticraft.api.event.ZeroGravityEvent;
 import micdoodle8.mods.galacticraft.api.prefab.world.gen.WorldProviderSpace;
 import micdoodle8.mods.galacticraft.api.vector.BlockVec3;
 import micdoodle8.mods.galacticraft.api.world.IGalacticraftWorldProvider;
@@ -63,6 +64,7 @@ import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
@@ -103,6 +105,18 @@ public class GSClientTickHandler {
 			if(mc.gameSettings.isKeyDown(KeyHandlerClient.galaxyMap)) event.gui = new GSGuiCelestialSelection(true, null, null);
 		}
 	}
+
+	@SubscribeEvent
+	@SideOnly(Side.CLIENT)
+	public void onZeroGravity(ZeroGravityEvent.InFreefall event)
+	{
+		EntityLivingBase entity = event.entityLiving;
+		if (GSEventHandler.inGravityZone(entity.worldObj, entity, false))
+		{
+			event.setCanceled(true);
+		}
+	}
+
 	/*
 	@SubscribeEvent
 	@SideOnly(Side.CLIENT)

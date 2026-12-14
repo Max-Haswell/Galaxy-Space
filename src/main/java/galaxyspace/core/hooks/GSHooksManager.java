@@ -3,6 +3,7 @@ package galaxyspace.core.hooks;
 import java.util.Random;
 
 import galaxyspace.GalaxySpace;
+import galaxyspace.core.configs.GSConfigCore;
 import galaxyspace.core.events.SetBlockEvent;
 import galaxyspace.core.hooklib.asm.Hook;
 import galaxyspace.core.hooklib.asm.ReturnCondition;
@@ -12,6 +13,7 @@ import galaxyspace.core.util.GSDungeonLoot;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.items.GCItems;
 import micdoodle8.mods.galacticraft.core.util.FluidUtil;
+import micdoodle8.mods.galacticraft.planets.asteroids.dimension.WorldProviderAsteroids;
 import micdoodle8.mods.galacticraft.planets.mars.entities.EntityCreeperBoss;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
@@ -88,5 +90,11 @@ public class GSHooksManager {
         // Galacticraft's tier-2 loot list is mutable and can be cleared by configs or other mods.
         // In that case, leave the guaranteed-loot slot empty rather than crashing the boss death.
         return GSDungeonLoot.getRandomLoot(2, rand);
+    }
+
+    @Hook(returnCondition = ReturnCondition.ALWAYS)
+    public static float getGravity(WorldProviderAsteroids provider)
+    {
+        return GSConfigCore.enableZeroGravityOnAsteroids ? 0.0058F : 0.072F;
     }
 }

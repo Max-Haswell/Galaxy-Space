@@ -84,7 +84,7 @@ public class EntityBossGhast extends EntityFlying implements IEntityBreathable, 
             return false;
         }
 
-        if ("fireball".equals(source.getDamageType()) && source.getEntity() instanceof EntityPlayer)
+        if (source.getSourceOfDamage() instanceof EntityLargeFireball && source.getEntity() instanceof EntityPlayer)
         {
             return super.attackEntityFrom(source, 5.0F);
         }
@@ -96,7 +96,7 @@ public class EntityBossGhast extends EntityFlying implements IEntityBreathable, 
     protected void applyEntityAttributes()
     {
         super.applyEntityAttributes();
-        this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(200.0F * ConfigManagerCore.dungeonBossHealthMod);
+        this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(300.0F * ConfigManagerCore.dungeonBossHealthMod);
         this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.05F);
     }
 

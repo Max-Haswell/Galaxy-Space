@@ -704,6 +704,7 @@ gs.configgui.rechargeOxygenTankTierEPP=EPP oxygen restored per recharge interval
 gs.configgui.unsuffocation_entity=Entities exempt from oxygen suffocation
 gs.configgui.enableWeatherDamage=Enable damage from Titan's toxic rain
 gs.configgui.toxicRainDamageRate=Titan toxic rain damage multiplier
+gs.configgui.enableZeroGravityOnAsteroids=Use low gravity on Asteroids
 
 
 |/////////////////////////////////////////|
