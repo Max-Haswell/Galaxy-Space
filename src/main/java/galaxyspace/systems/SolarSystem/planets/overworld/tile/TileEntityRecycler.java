@@ -18,6 +18,7 @@ import micdoodle8.mods.galacticraft.core.util.Annotations.NetworkedField;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemBucket;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -180,6 +181,14 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
 
             if (liquid != null)
             {
+                if (liquid.getFluid() == FluidRegistry.WATER || liquid.getFluid() == FluidRegistry.LAVA)
+                {
+                    if (this.containingItems[slot].getItem() instanceof ItemBucket)
+                    {
+                        this.tryFillContainer(tank, liquid, this.containingItems, slot, Items.bucket);
+                    }
+                    return;
+                }
             	if(liquid.getFluid() == GSFluids.Helium3)
             		this.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.Helium3Canister);
             	if(liquid.getFluid() == AsteroidsModule.fluidMethaneGas)
