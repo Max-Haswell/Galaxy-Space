@@ -29,6 +29,7 @@ import codechicken.nei.recipe.ICraftingHandler;
 import codechicken.nei.recipe.IUsageHandler;
 
 import galaxyspace.core.configs.GSConfigCore;
+import galaxyspace.core.integration.haswellnexus.HaswellNexusCompat;
 import galaxyspace.core.registers.blocks.GSBlocks;
 import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.systems.SolarSystem.planets.overworld.nei.AssemblyMachineRecipeHandler;
@@ -103,6 +104,14 @@ implements IConfigureNEI {
         API.registerRecipeHandler((ICraftingHandler)new RocketT2RecipeHandler());
         API.registerUsageHandler((IUsageHandler)new RocketT2RecipeHandler());
         API.hideItem((ItemStack)new ItemStack(GSBlocks.AdvLandingPadFull));
+
+        // The compat layer returns exact metadata stacks only after a full
+        // recipe audit. At present shared/remaining variants are intentionally
+        // kept visible rather than hiding a multi-use item too broadly.
+        for (ItemStack stack : HaswellNexusCompat.getNeiItemsSafeToHide())
+        {
+            API.hideItem(stack);
+        }
     }
 
     public String getName() {

@@ -20,6 +20,8 @@ public class OreGenerator implements IWorldGenerator
     private final Block replaceBlock;
     private final int repmetadata;
     private final int dimId;
+    private Block replacementOreBlock;
+    private int replacementMetadata;
 
     public OreGenerator(Block oreBlock, int metadata, int amountPerChunk, int minGenLevel, int maxGenLevel, int amountPerVein, Block replace, int repMeta, int dim)
     {
@@ -32,6 +34,21 @@ public class OreGenerator implements IWorldGenerator
         this.replaceBlock = replace;
         this.repmetadata = repMeta;
         this.dimId = dim;
+    }
+
+    /**
+     * Optionally changes the generated block for this specific generator
+     * instance. The original target, dimension, and generation parameters stay
+     * unchanged; callers should only set this after the replacement is
+     * registered and the generator's scope has been verified.
+     */
+    public void setReplacementOutput(Block block, int metadata)
+    {
+        if (block != null && metadata >= 0)
+        {
+            this.replacementOreBlock = block;
+            this.replacementMetadata = metadata;
+        }
     }
 
     @Override
@@ -101,7 +118,9 @@ public class OreGenerator implements IWorldGenerator
                                 int meta = par1World.getBlockMetadata(var38, var41, var44);
                                 if (var39 * var39 + var42 * var42 + var45 * var45 < 1.0D && block == this.replaceBlock && meta == this.repmetadata)
                                 {
-                                    par1World.setBlock(var38, var41, var44, this.oreBlock, this.metadata, 2);
+                                    Block outputBlock = this.replacementOreBlock == null ? this.oreBlock : this.replacementOreBlock;
+                                    int outputMetadata = this.replacementOreBlock == null ? this.metadata : this.replacementMetadata;
+                                    par1World.setBlock(var38, var41, var44, outputBlock, outputMetadata, 2);
                                     
                                     //if(this.oreBlock == GSBlocks.Ores && this.metadata == 2) GalaxySpace.debug("Sap: " + var38 + " | " + var41 + " | " + var44);
                                 }

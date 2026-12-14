@@ -80,6 +80,7 @@ import micdoodle8.mods.galacticraft.planets.mars.MarsModule;
 import micdoodle8.mods.galacticraft.planets.mars.blocks.MarsBlocks;
 import micdoodle8.mods.galacticraft.planets.mars.items.MarsItems;
 import micdoodle8.mods.galacticraft.planets.mars.schematic.SchematicTier2Rocket;
+import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -135,6 +136,10 @@ public class SolarSystemBodies implements IBodiesHandler{
 	
 	public static Satellite marsSpaceStation;
 	public static Satellite venusSpaceStation;
+
+	// Kept separately so the optional Nexus hook can target only the dim-0
+	// GalaxySpace:ores[3] generator after both mods have registered content.
+	private static OreGenerator overworldUraniumOreGenerator;
 	
 	public void preInit(FMLPreInitializationEvent event)
 	{
@@ -237,7 +242,8 @@ public class SolarSystemBodies implements IBodiesHandler{
 			GameRegistry.registerWorldGenerator(new OreGenerator(GSBlocks.Ores, 0, 12, 0, 60, 5, Blocks.stone, 0, 0), 4);
 			GameRegistry.registerWorldGenerator(new OreGenerator(GSBlocks.Ores, 1, 6, 0, 45, 4, Blocks.stone, 0, 0), 4);
 			//GameRegistry.registerWorldGenerator(new OreGenerator(GSBlocks.Ores, 2, 8, 0, 25, 4, Blocks.stone, 0, 0), 4);
-			GameRegistry.registerWorldGenerator(new OreGenerator(GSBlocks.Ores, 3, 6, 0, 40, 4, Blocks.stone, 0, 0), 4);
+			overworldUraniumOreGenerator = new OreGenerator(GSBlocks.Ores, 3, 6, 0, 40, 4, Blocks.stone, 0, 0);
+			GameRegistry.registerWorldGenerator(overworldUraniumOreGenerator, 4);
 			GameRegistry.registerWorldGenerator(new NickelGenerator(), 1);
 		}
 		GalacticraftCore.satelliteSpaceStation.setRingColorRGB(0.0F, 0.4F, 0.9F);		
@@ -268,6 +274,22 @@ public class SolarSystemBodies implements IBodiesHandler{
     	registerRecipesWorkBench();
     	
     	GSUtils.registerModules();
+	}
+
+	/**
+	 * Applies a replacement only to the Overworld generator registered for
+	 * GalaxySpace:ores[3]. Other OreGenerator instances, including generators
+	 * for special dimensions, are never exposed through this method.
+	 */
+	public static boolean setOverworldUraniumOreTarget(Block block, int metadata)
+	{
+		if (overworldUraniumOreGenerator == null || block == null || metadata != 0)
+		{
+			return false;
+		}
+
+		overworldUraniumOreGenerator.setReplacementOutput(block, metadata);
+		return true;
 	}
 	
 	private static void registrySchematic()

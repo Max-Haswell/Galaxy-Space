@@ -41,6 +41,55 @@ public class RecyclerRecipes
         return this.recipes;
     }
 
+    /**
+     * Replaces an exact item output in Galaxy Space's recycler recipes while
+     * retaining the input, secondary byproduct, fluid, quantities, and both
+     * independent chance values. Returns the number of changed output slots.
+     */
+    public int replaceOutput(ItemStack oldOutput, ItemStack replacement)
+    {
+        if (oldOutput == null || replacement == null)
+        {
+            return 0;
+        }
+
+        int replacements = 0;
+        for (int index = 0; index < this.recipes.size(); index++)
+        {
+            RecycleRecipe recipe = this.recipes.get(index);
+            ItemStack output = recipe.getOutput();
+            ItemStack output2 = recipe.getOutput2();
+            boolean changed = false;
+
+            if (output != null && output.isItemEqual(oldOutput))
+            {
+                output = copyWithSize(replacement, output.stackSize);
+                replacements++;
+                changed = true;
+            }
+            if (output2 != null && output2.isItemEqual(oldOutput))
+            {
+                output2 = copyWithSize(replacement, output2.stackSize);
+                replacements++;
+                changed = true;
+            }
+
+            if (changed)
+            {
+                this.recipes.set(index, new RecycleRecipe(recipe.getInput(), output, output2,
+                        recipe.getChance(), recipe.getChance2(), recipe.getFluidStack()));
+            }
+        }
+        return replacements;
+    }
+
+    private static ItemStack copyWithSize(ItemStack template, int stackSize)
+    {
+        ItemStack result = template.copy();
+        result.stackSize = stackSize;
+        return result;
+    }
+
     public RecycleRecipe getRecipe(ItemStack stack)
     {
         if (stack == null)

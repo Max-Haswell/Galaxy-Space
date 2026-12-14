@@ -44,6 +44,7 @@ import galaxyspace.core.handler.GSGuiHandler;
 import galaxyspace.core.handler.GSOreGenOtherMods;
 import galaxyspace.core.handler.GSPlanetFogHandler;
 import galaxyspace.core.integration.EventHelperCompat;
+import galaxyspace.core.integration.haswellnexus.HaswellNexusCompat;
 import galaxyspace.core.integration.minetweaker.GSMinetweakerConfig;
 import galaxyspace.core.network.packet.GalaxySpaceChannelHandler;
 import galaxyspace.core.prefab.entity.EntityEntryPod;
@@ -123,7 +124,7 @@ import net.minecraft.server.MinecraftServer;
 @Mod(
 		   modid = GalaxySpace.MODID,
 		   version = GalaxySpace.VERSION,
-		   dependencies = "required-after:GalacticraftCore@[3.0.12,); required-after:GalacticraftMars; after:EventHelper;",
+		   dependencies = "required-after:GalacticraftCore@[3.0.12,); required-after:GalacticraftMars; after:EventHelper; after:haswellnexus;",
 		   name = GalaxySpace.MODID
 		)
 
@@ -251,6 +252,9 @@ public class GalaxySpace
     	for(IBodiesHandler list : bodies)
     		list.postInit(event);
     	if(Loader.isModLoaded("MineTweaker3")) GSMinetweakerConfig.loadConfig();
+
+        // Runs after all Galaxy Space recipe managers and optional scripting hooks.
+        HaswellNexusCompat.postInit();
     	
     	//GSBookComponent.load();
 	for (String string : GSConfigCore.protect_armor)
