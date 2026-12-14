@@ -28,6 +28,7 @@ import codechicken.nei.api.IConfigureNEI;
 import codechicken.nei.recipe.ICraftingHandler;
 import codechicken.nei.recipe.IUsageHandler;
 
+import galaxyspace.core.configs.GSConfigCore;
 import galaxyspace.core.registers.blocks.GSBlocks;
 import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.systems.SolarSystem.planets.overworld.nei.AssemblyMachineRecipeHandler;
@@ -225,6 +226,7 @@ implements IConfigureNEI {
 
     private void addConeRecipes() {
         for (int i = 0; i <= 3; ++i) {
+            if (!GSConfigCore.isRocketPartRecipeEnabled(i)) continue;
             ItemStack plate = i == 0 ? new ItemStack(AsteroidsItems.basicItem, 1, 0) : new ItemStack(GSItems.HeavyDutyPlates, 1, i - 1);
             HashMap<Integer, PositionedStack> input1 = new HashMap<Integer, PositionedStack>();
             input1.put(0, new PositionedStack((Object)plate, 35, 25));
@@ -261,6 +263,7 @@ implements IConfigureNEI {
 
     private void addBodyRecipes() {
         for (int i = 0; i <= 3; ++i) {
+            if (!GSConfigCore.isRocketPartRecipeEnabled(i)) continue;
             HashMap<Integer, PositionedStack> input1 = new HashMap<Integer, PositionedStack>();
             ItemStack plate = i == 0 ? new ItemStack(AsteroidsItems.basicItem, 1, 0) : new ItemStack(GSItems.HeavyDutyPlates, 1, i - 1);
             input1.put(0, new PositionedStack((Object)plate, 13, 25));
@@ -293,6 +296,7 @@ implements IConfigureNEI {
 
     private void addEngineRecipes() {
         for (int i = 0; i <= 3; ++i) {
+            if (!GSConfigCore.isRocketPartRecipeEnabled(i)) continue;
             HashMap<Integer, PositionedStack> input1 = new HashMap<Integer, PositionedStack>();
             ItemStack plate = i == 0 ? new ItemStack(AsteroidsItems.basicItem, 1, 0) : new ItemStack(GSItems.HeavyDutyPlates, 1, i - 1);
             input1.put(0, new PositionedStack((Object)plate, 5, 25));
@@ -319,6 +323,7 @@ implements IConfigureNEI {
 
     private void addBoosterRecipes() {
         for (int i = 0; i <= 3; ++i) {
+            if (!GSConfigCore.isRocketPartRecipeEnabled(i)) continue;
             HashMap<Integer, PositionedStack> input1 = new HashMap<Integer, PositionedStack>();
             ItemStack plate = i == 0 ? new ItemStack(AsteroidsItems.basicItem, 1, 0) : new ItemStack(GSItems.HeavyDutyPlates, 1, i - 1);
             input1.put(1, new PositionedStack((Object)plate, 13, 57));
@@ -337,6 +342,7 @@ implements IConfigureNEI {
 
     private void addFinsRecipes() {
         for (int i = 0; i <= 3; ++i) {
+            if (!GSConfigCore.isRocketPartRecipeEnabled(i)) continue;
             HashMap<Integer, PositionedStack> input1 = new HashMap<Integer, PositionedStack>();
             ItemStack plate = i == 0 ? new ItemStack(AsteroidsItems.basicItem, 1, 0) : new ItemStack(GSItems.HeavyDutyPlates, 1, i - 1);
             input1.put(0, new PositionedStack((Object)plate, 13, 73));

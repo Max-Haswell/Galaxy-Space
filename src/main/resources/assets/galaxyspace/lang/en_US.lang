@@ -814,3 +814,5 @@ galaxyspace.modinfo.authors=Authors: %s
 galaxyspace.modinfo.url=URL: %s
 galaxyspace.modinfo.no_children=No child mods for this mod
 galaxyspace.modinfo.children=Child mods: %s
+gs.configgui.enableOxygenForPlantsAndFoods=Require breathable air to eat Earth food or plant crops
+gs.configgui.enableAdvancedRocketCraft=Use advanced NASA workbench rocket-part recipes

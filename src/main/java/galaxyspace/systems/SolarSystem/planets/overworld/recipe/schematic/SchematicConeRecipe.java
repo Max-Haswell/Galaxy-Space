@@ -2,6 +2,8 @@ package galaxyspace.systems.SolarSystem.planets.overworld.recipe.schematic;
 
 import java.util.HashMap;
 
+import galaxyspace.core.configs.GSConfigCore;
+
 import galaxyspace.core.registers.blocks.GSBlocks;
 import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.core.util.GSRecipeUtil;
@@ -17,6 +19,8 @@ public class SchematicConeRecipe {
     {
 		for(int k = 0; k <= 3; k++)
         {
+            if (!GSConfigCore.isRocketPartRecipeEnabled(k)) continue;
+
 			ItemStack plate;
 			if(k == 0) plate = new ItemStack(AsteroidsItems.basicItem, 1, 0);	
 			else plate = new ItemStack(GSItems.HeavyDutyPlates, 1, k-1);

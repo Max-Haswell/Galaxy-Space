@@ -55,6 +55,8 @@ public class GSConfigCore
     public static boolean enableTimeTravelSystem;
     public static boolean enableUnreachable;
     public static boolean enableHardMode;
+    public static boolean enableOxygenForPlantsAndFoods = true;
+    public static boolean enableAdvancedRocketCraft = true;
     public static boolean enableWorldEngine;
     public static boolean enablePlateOreDict;
     public static boolean enableSpaceSuitHUD;
@@ -282,6 +284,18 @@ public class GSConfigCore
             prop.setLanguageKey("gc.configgui.enableHardMode").setRequiresMcRestart(true);
             enableHardMode = prop.getBoolean(true);
             propOrder.add(prop.getName());
+
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableOxygenForPlantsAndFoods", true);
+            prop.comment = "Require breathable air for food use and planting on non-breathable planets.";
+            prop.setLanguageKey("gs.configgui.enableOxygenForPlantsAndFoods").setRequiresMcRestart(true);
+            enableOxygenForPlantsAndFoods = prop.getBoolean(true);
+            propOrder.add(prop.getName());
+
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableAdvancedRocketCraft", true);
+            prop.comment = "Use NASA workbench schematics for rocket parts; when disabled, tiers 4-6 use simplified assembly recipes.";
+            prop.setLanguageKey("gs.configgui.enableAdvancedRocketCraft").setRequiresMcRestart(true);
+            enableAdvancedRocketCraft = prop.getBoolean(true);
+            propOrder.add(prop.getName());
             
             prop = config.get(Constants.CONFIG_CATEGORY_WORLDGEN, "enableWorldEngine", true);
             prop.comment = "Enable/Disable 'World Engine' - advanced world generation";
@@ -467,6 +481,22 @@ public class GSConfigCore
     public static boolean getRegisterRocket(int tier)
     {
     	return registeredRocket.contains(Integer.toString(tier));
+    }
+
+    /**
+     * Part index 0 is the vanilla-compatible Tier 3 recipe and remains available
+     * when advanced crafting is disabled. Indices 1-3 correspond to Galaxy Space
+     * rocket tiers 4-6 and use advanced recipes only when enabled and registered.
+     */
+    public static boolean isRocketPartRecipeEnabled(int partIndex)
+    {
+        if (partIndex == 0)
+        {
+            return true;
+        }
+
+        return partIndex >= 1 && partIndex <= 3
+                && enableAdvancedRocketCraft && getRegisterRocket(partIndex + 3);
     }
     
     private static int parseKeyValue(String key)

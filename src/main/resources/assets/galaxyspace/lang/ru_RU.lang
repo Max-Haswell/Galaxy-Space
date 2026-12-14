@@ -818,3 +818,5 @@ galaxyspace.modinfo.authors=Авторы: %s
 galaxyspace.modinfo.url=Ссылка: %s
 galaxyspace.modinfo.no_children=У мода нет дочерних модов
 galaxyspace.modinfo.children=Дочерние моды: %s
+gs.configgui.enableOxygenForPlantsAndFoods=Требовать кислород для земной еды и посадки растений
+gs.configgui.enableAdvancedRocketCraft=Использовать сложное изготовление деталей ракет в NASA-верстаке

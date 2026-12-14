@@ -275,9 +275,48 @@ public class CraftingRecipesOverworld {
    
    private static void addRocketAssembly() {
 	   addRocketRecipe(AsteroidsItems.tier3Rocket, GSItems.RocketParts, 0);
-	   addRocketRecipe(GSItems.Tier4Rocket, GSItems.RocketParts, 5);
-	   addRocketRecipe(GSItems.Tier5Rocket, GSItems.RocketParts, 10);
-	   addRocketRecipe(GSItems.Tier6Rocket, GSItems.RocketParts, 15);
+	   if (GSConfigCore.getRegisterRocket(4)) addRocketRecipe(GSItems.Tier4Rocket, GSItems.RocketParts, 5);
+	   if (GSConfigCore.getRegisterRocket(5)) addRocketRecipe(GSItems.Tier5Rocket, GSItems.RocketParts, 10);
+	   if (GSConfigCore.getRegisterRocket(6)) addRocketRecipe(GSItems.Tier6Rocket, GSItems.RocketParts, 15);
+
+	   if (!GSConfigCore.enableAdvancedRocketCraft) {
+		   addSimplifiedRocketPartRecipes();
+	   }
+   }
+
+   private static void addSimplifiedRocketPartRecipes() {
+	   for (int tierIndex = 0; tierIndex < 3; tierIndex++) {
+		   if (!GSConfigCore.getRegisterRocket(tierIndex + 4)) continue;
+
+		   int partMeta = 5 * tierIndex + 5;
+		   ItemStack heavyDutyPlate = new ItemStack(GSItems.HeavyDutyPlates, 1, tierIndex);
+
+		   AssemberRecipes.instance.addRecipe(new ItemStack(GSItems.RocketParts, 1, partMeta), new Object[] {
+			   " X ", "XYX", "ZWZ",
+			   'X', heavyDutyPlate, 'Y', new ItemStack(GCItems.partBuggy, 1, 1),
+			   'Z', new ItemStack(GCBlocks.sealableBlock, 1, 14), 'W', new ItemStack(GCItems.oxTankHeavy, 1, 0)
+		   });
+		   AssemberRecipes.instance.addRecipe(new ItemStack(GSItems.RocketParts, 1, partMeta + 1), new Object[] {
+			   "XYX", "ZCW", "XAX",
+			   'X', heavyDutyPlate, 'Y', new ItemStack(GCItems.basicItem, 1, 20),
+			   'Z', new ItemStack(GCItems.oxygenConcentrator, 1, 0), 'C', new ItemStack(GSItems.RocketModules, 1, 3),
+			   'W', new ItemStack(GCItems.basicItem, 1, 14), 'A', new ItemStack(AsteroidsItems.basicItem, 1, 1)
+		   });
+		   AssemberRecipes.instance.addRecipe(new ItemStack(GSItems.RocketParts, 1, partMeta + 2), new Object[] {
+			   "XYX", "XCX", "ZWZ",
+			   'X', heavyDutyPlate, 'Y', Items.flint_and_steel, 'Z', new ItemStack(GCBlocks.oxygenPipe, 1, 0),
+			   'C', new ItemStack(GSItems.RocketModules, 1, 3), 'W', new ItemStack(GSItems.RocketParts, 1, partMeta + 3)
+		   });
+		   AssemberRecipes.instance.addRecipe(new ItemStack(GSItems.RocketParts, 1, partMeta + 3), new Object[] {
+			   "XYX", "XCX", " W ",
+			   'X', heavyDutyPlate, 'Y', new ItemStack(GCBlocks.oxygenPipe, 1, 0),
+			   'C', new ItemStack(GCItems.fuelCanister, 1, 1), 'W', new ItemStack(AsteroidsItems.basicItem, 1, 1)
+		   });
+		   AssemberRecipes.instance.addRecipe(new ItemStack(GSItems.RocketParts, 1, partMeta + 4), new Object[] {
+			   " Y ", "XYX", "X X",
+			   'X', heavyDutyPlate, 'Y', new ItemStack(AsteroidsItems.basicItem, 1, 5)
+		   });
+	   }
    }
    
    private static void addRecycler() {

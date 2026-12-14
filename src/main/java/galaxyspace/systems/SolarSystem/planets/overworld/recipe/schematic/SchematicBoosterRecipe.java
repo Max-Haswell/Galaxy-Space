@@ -2,6 +2,8 @@ package galaxyspace.systems.SolarSystem.planets.overworld.recipe.schematic;
 
 import java.util.HashMap;
 
+import galaxyspace.core.configs.GSConfigCore;
+
 import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.core.util.GSRecipeUtil;
 import micdoodle8.mods.galacticraft.core.items.GCItems;
@@ -15,7 +17,9 @@ public class SchematicBoosterRecipe {
 	public static void registerRecipeWorkBench()
     {		
 		for(int k = 0; k <= 3; k++)
-        {			
+        {
+            if (!GSConfigCore.isRocketPartRecipeEnabled(k)) continue;
+
 			HashMap<Integer, ItemStack> input = new HashMap<Integer, ItemStack>();
 			
 			ItemStack plate;

@@ -277,7 +277,7 @@ public class GSEventHandler {
 			}
 		}
 	
-		if(!event.world.isRemote && GSConfigCore.enableHardMode && !event.entityPlayer.capabilities.isCreativeMode)
+		if(!event.world.isRemote && GSConfigCore.enableOxygenForPlantsAndFoods && !event.entityPlayer.capabilities.isCreativeMode)
 		{
 			if(event.world.provider instanceof IGalacticraftWorldProvider && !((IGalacticraftWorldProvider)event.world.provider).hasBreathableAtmosphere())
 			{				
