@@ -55,6 +55,13 @@ public abstract class GSDungeonRoom
 
     protected boolean placeBlock(Block[] blocks, byte[] metas, int x, int y, int z, int cx, int cz, Block id, int meta)
     {
+        // Optional blocks in room configurations can be absent; skip those placements
+        // instead of writing a null into the chunk buffer or passing it to World#setBlock.
+        if (id == null)
+        {
+            return false;
+        }
+
         if (GSMapGenDungeon.useArrays)
         {
             cx *= 16;

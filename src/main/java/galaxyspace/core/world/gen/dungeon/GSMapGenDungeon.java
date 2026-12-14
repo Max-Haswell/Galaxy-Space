@@ -562,6 +562,11 @@ public class GSMapGenDungeon
 
     private void placeBlock(Block[] blocks, byte[] metas, int x, int y, int z, int cx, int cz, Block id, int meta)
     {
+        if (id == null)
+        {
+            return;
+        }
+
         if (GSMapGenDungeon.useArrays)
         {
             cx *= 16;
