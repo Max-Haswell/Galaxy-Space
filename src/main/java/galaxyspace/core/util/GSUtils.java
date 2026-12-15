@@ -6,6 +6,7 @@ import java.util.Set;
 import org.lwjgl.opengl.GL11;
 
 import galaxyspace.GalaxySpace;
+import galaxyspace.api.item.IModificationItem;
 import galaxyspace.core.client.render.FluidRenderer;
 import galaxyspace.core.prefab.items.modules.ItemModule;
 import galaxyspace.core.registers.fluids.GSFluids;
@@ -30,6 +31,7 @@ import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.play.client.C07PacketPlayerDigging;
 import net.minecraft.network.play.server.S23PacketBlockChange;
@@ -76,6 +78,18 @@ public class GSUtils {
 			if(modules.getName().equals(name))
 				return modules;
 		return null;
+	}
+
+	public static boolean isModuleCompatible(ItemModule module, ItemStack stack) {
+		if (module == null || stack == null || !(stack.getItem() instanceof IModificationItem)) {
+			return false;
+		}
+
+		boolean armorItem = stack.getItem() instanceof ItemArmor;
+		int armorType = armorItem ? ((ItemArmor) stack.getItem()).armorType : -1;
+		return ModuleCompatibilityPolicy.isCompatible(module.getType(),
+				((IModificationItem) stack.getItem()).getType(stack), module.getEquipmentSlot(), armorItem, armorType,
+				module.isLoading());
 	}
 	
 	public static Set<ItemModule> getListModule() {

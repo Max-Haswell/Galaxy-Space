@@ -4,11 +4,14 @@ import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
 import galaxyspace.core.prefab.items.modules.ItemModule;
 import galaxyspace.core.util.GSUtils.Module_Type;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 public class Thaumicvision extends ItemModule {
-	Item i = GameRegistry.findItem("Thaumcraft", "ItemGoggles");
+	private Item getGogglesItem() {
+		return GameRegistry.findItem("Thaumcraft", "ItemGoggles");
+	}
 
 	@Override
 	public String getName() {
@@ -18,7 +21,8 @@ public class Thaumicvision extends ItemModule {
 	@Override
 	public ItemStack getIcon() {
 
-		return new ItemStack(i);
+		Item goggles = this.getGogglesItem();
+		return new ItemStack(goggles == null ? Items.glass_bottle : goggles);
 	}
 
 	@Override
@@ -33,7 +37,8 @@ public class Thaumicvision extends ItemModule {
 
 	@Override
 	public ItemStack[] getItemsForModule() {
-		return new ItemStack[] { new ItemStack(i) };
+		Item goggles = this.getGogglesItem();
+		return goggles == null ? null : new ItemStack[] { new ItemStack(goggles) };
 	}
 
 	@Override

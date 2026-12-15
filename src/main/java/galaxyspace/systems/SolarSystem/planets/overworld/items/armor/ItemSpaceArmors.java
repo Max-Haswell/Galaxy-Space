@@ -229,6 +229,9 @@ IVisDiscountGear {
 
     @SideOnly(value=Side.CLIENT)
     public void addInformation(ItemStack par1ItemStack, EntityPlayer player, List par2List, boolean b) {
+        if (!par1ItemStack.hasTagCompound()) {
+            par1ItemStack.setTagCompound(new NBTTagCompound());
+        }
         par2List.addAll(FMLClientHandler.instance().getClient().fontRenderer.listFormattedStringToWidth(GCCoreUtil.translate((String)"gui.spacesuit.desc"), 350));
         if (this.getArmorType(par1ItemStack) == 3) {
             par2List.addAll(FMLClientHandler.instance().getClient().fontRenderer.listFormattedStringToWidth(EnumChatFormatting.DARK_GREEN + GCCoreUtil.translate((String)"gui.spacesuit_helmet.desc"), 250));
@@ -246,7 +249,8 @@ IVisDiscountGear {
         par2List.add(EnumChatFormatting.AQUA + GCCoreUtil.translate((String)"gui.module.list"));
         if (Keyboard.isKeyDown((int)FMLClientHandler.instance().getClient().gameSettings.keyBindSneak.getKeyCode())) {
             for (ItemModule s : GSUtils.getListModule()) {
-                if (s.getEquipmentSlot() != -1 && s.getEquipmentSlot() != this.armorType || !par1ItemStack.getTagCompound().hasKey(s.getName())) continue;
+                if (s.getEquipmentSlot() != -1 && s.getEquipmentSlot() != 3 - this.getArmorType(par1ItemStack)
+                        || !par1ItemStack.getTagCompound().hasKey(s.getName())) continue;
                 par2List.addAll(FMLClientHandler.instance().getClient().fontRenderer.listFormattedStringToWidth(this.check(par1ItemStack, s.getName()) + GCCoreUtil.translate((String)("gui.module." + s.getName())), 150));
             }
         } else {

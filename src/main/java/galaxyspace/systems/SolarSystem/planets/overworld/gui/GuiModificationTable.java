@@ -13,7 +13,6 @@ import galaxyspace.core.network.packet.GSPacketSimple;
 import galaxyspace.core.network.packet.GSPacketSimple.GSEnumSimplePacket;
 import galaxyspace.core.prefab.items.modules.ItemModule;
 import galaxyspace.core.util.GSUtils;
-import galaxyspace.core.util.GSUtils.Module_Type;
 import galaxyspace.systems.SolarSystem.planets.overworld.inventory.ContainerModificationTable;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityModificationTable;
 import micdoodle8.mods.galacticraft.api.recipe.SpaceStationRecipe;
@@ -25,7 +24,6 @@ import micdoodle8.mods.galacticraft.core.util.EnumColor;
 import micdoodle8.mods.galacticraft.core.util.GCCoreUtil;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 
@@ -70,26 +68,15 @@ public class GuiModificationTable extends GuiContainerGC{
 			{			
 				for(ItemModule module : GSUtils.getListModule())
 				{
-					if(module.getType() != Module_Type.ALL && !module.getType().equals(((IModificationItem)stack.getItem()).getType(stack))) continue;
-					
-					if(stack.getItem() instanceof ItemArmor)
+					boolean installed = stack.hasTagCompound()
+							&& stack.getTagCompound().getBoolean(module.getName());
+					// Keep legacy or unavailable modules visible so they can still be removed.
+					if (installed || GSUtils.isModuleCompatible(module, stack))
 					{
-						ItemArmor item = (ItemArmor) stack.getItem();
-						if(module.getType() != Module_Type.ALL && !module.getType().equals(((IModificationItem)stack.getItem()).getType(stack))) continue;					
-						if(!module.isLoading()) continue;
-						
-						if(module.getEquipmentSlot() == item.armorType || module.getEquipmentSlot() == -1 || module.getType() == Module_Type.ALL)
-							actual_list.add(module);
-					}
-					else 
-					{
-						//if(!module.getType().equals(((IModificationItem)stack.getItem()).getType(stack))) continue;					
-						
 						actual_list.add(module);
 					}
-
 				}
-				
+
 				actual_list.sort(new Comparator<ItemModule>() {
 
 					@Override

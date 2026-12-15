@@ -401,9 +401,19 @@ public class GSPacketSimple extends Packet implements IPacket
 
             if (!stack.getTagCompound().getBoolean(tag))
             {
+                if (!GSUtils.isModuleCompatible(module, stack))
+                {
+                    break;
+                }
+
                 if (canInstall && stack.getTagCompound().getInteger(ItemSpaceArmors.mod_count) > 0)
                 {
                     ItemStack[] ingredients = module.getItemsForModule();
+                    if (ingredients == null)
+                    {
+                        break;
+                    }
+
                     boolean consumed = playerBase.capabilities.isCreativeMode
                             || GSEventHandler.consumeItemStacksAtomically(playerBase, playerBase.inventory,
                                     ingredients);
