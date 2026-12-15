@@ -74,6 +74,7 @@ public class GSConfigCore
     public static boolean enablePressureEffectForAndroid;
 
     private static final String CATEGORY_COMPATIBILITY = "compatibility";
+    private static final String CATEGORY_CLIENT = "client";
 
     public static String keyOverrideToggleHelmet, keyOverrideToggleChest, keyOverrideToggleLegs, keyOverrideToggleBoots;
     public static int keyOverrideToggleHelmetI, keyOverrideToggleChestI, keyOverrideToggleLegsI, keyOverrideToggleBootsI;
@@ -111,7 +112,7 @@ public class GSConfigCore
                 }
             }
 
-            prop = config.get(Configuration.CATEGORY_CLIENT, "enableGreenBarnardaC", false);
+            prop = config.get(CATEGORY_CLIENT, "enableGreenBarnardaC", false);
             prop.comment = "Use green grass colors instead of Barnarda C's current biome colors.";
             prop.setLanguageKey("gc.configgui.enableGreenBarnardaC").setRequiresMcRestart(true);
             enableGreenBarnardaC = prop.getBoolean(false);
@@ -480,7 +481,7 @@ public class GSConfigCore
             propOrder.add(prop.getName());  
             
             config.setCategoryPropertyOrder(CATEGORY_GENERAL, propOrder);
-            config.setCategoryPropertyOrder(Configuration.CATEGORY_CLIENT, clientPropOrder);
+            config.setCategoryPropertyOrder(CATEGORY_CLIENT, clientPropOrder);
 
             if (config.hasChanged())
             {
