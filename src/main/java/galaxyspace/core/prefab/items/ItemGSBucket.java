@@ -52,37 +52,14 @@ public class ItemGSBucket extends ItemBucket{
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player)
     {
+        // The ice bucket is retained as a crafting ingredient; it should not place ice on right-click.
+        if (stack.getItem() == GSItems.IceBucket)
+        {
+            return stack;
+        }
+
     	boolean flag = this.isFull == Blocks.air;
     	MovingObjectPosition movingobjectposition = this.getMovingObjectPositionFromPlayer(world, player, flag);
-
-		if(stack.getItem().equals(GSItems.IceBucket))
-		{
-			if (movingobjectposition != null
-					&& movingobjectposition.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK)
-			{
-				int x = movingobjectposition.blockX;
-				int y = movingobjectposition.blockY;
-				int z = movingobjectposition.blockZ;
-				switch (movingobjectposition.sideHit)
-				{
-				case 0: --y; break;
-				case 1: ++y; break;
-				case 2: --z; break;
-				case 3: ++z; break;
-				case 4: --x; break;
-				case 5: ++x; break;
-				default: break;
-				}
-
-				if (!world.isRemote && player.canPlayerEdit(x, y, z, movingobjectposition.sideHit, stack)
-						&& this.tryPlaceContainedLiquid(world, x, y, z)
-						&& !player.capabilities.isCreativeMode)
-				{
-					return new ItemStack(Items.bucket);
-				}
-			}
-			return stack;
-		}
     	if(stack.getItem().equals(GSItems.WaterBucket)) 
     	{
             if (movingobjectposition != null && movingobjectposition.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK)
