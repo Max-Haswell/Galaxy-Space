@@ -1,8 +1,6 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.tile;
 
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Random;
 
 import cpw.mods.fml.relauncher.Side;
 import galaxyspace.GalaxySpace;
@@ -37,7 +35,6 @@ public class TileEntityRocketAssemblyMachine extends TileBaseElectricBlock imple
     public int processTicks = 0;
     private ItemStack producingStack = null;
     private long ticks;
-    private static Random rand = new Random();
 
     private ItemStack[] containingItems = new ItemStack[2];
     public RocketAssemblyInventory rocketCraftMatrix = new RocketAssemblyInventory();
@@ -121,21 +118,27 @@ public class TileEntityRocketAssemblyMachine extends TileBaseElectricBlock imple
 
     private boolean canCompress()
     {
-        ItemStack itemstack = this.producingStack;
-        if (itemstack == null)
+        ItemStack result = this.producingStack;
+        if (result == null || result.stackSize <= 0
+                || result.stackSize > this.getInventoryStackLimit()
+                || result.stackSize > result.getMaxStackSize())
         {
             return false;
         }
-        if (this.containingItems[1] == null)
+
+        ItemStack existing = this.containingItems[1];
+        if (existing == null)
         {
             return true;
         }
-        if (this.containingItems[1] != null && !this.containingItems[1].isItemEqual(itemstack))
+        if (!existing.isItemEqual(result) || !ItemStack.areItemStackTagsEqual(existing, result))
         {
             return false;
         }
-        int result = this.containingItems[1] == null ? 0 : this.containingItems[1].stackSize + itemstack.stackSize;
-        return result <= this.getInventoryStackLimit() && result <= itemstack.getMaxStackSize();
+
+        int combinedSize = existing.stackSize + result.stackSize;
+        return combinedSize <= this.getInventoryStackLimit()
+                && combinedSize <= existing.getMaxStackSize();
     }
 
     public void updateInput()
@@ -488,13 +491,20 @@ public class TileEntityRocketAssemblyMachine extends TileBaseElectricBlock imple
     
     public static boolean isItemCompressorInput(ItemStack stack)
     {
+        if (stack == null)
+        {
+            return false;
+        }
+
         for (IRecipe recipe : RocketAssemblyRecipes.getRecipeList())
         {
             if (recipe instanceof ShapedRecipes)
             {
-                for (ItemStack itemstack1 : ((ShapedRecipes) recipe).recipeItems)
+                for (ItemStack ingredient : ((ShapedRecipes) recipe).recipeItems)
                 {
-                    if (stack.getItem() == itemstack1.getItem() && (itemstack1.getItemDamage() == 32767 || stack.getItemDamage() == itemstack1.getItemDamage()))
+                    if (ingredient != null && stack.getItem() == ingredient.getItem()
+                            && (ingredient.getItemDamage() == 32767
+                            || stack.getItemDamage() == ingredient.getItemDamage()))
                     {
                         return true;
                     }
@@ -502,40 +512,25 @@ public class TileEntityRocketAssemblyMachine extends TileBaseElectricBlock imple
             }
             else if (recipe instanceof ShapelessOreRecipe)
             {
-                @SuppressWarnings("unchecked")
-                ArrayList<Object> required = new ArrayList<Object>(((ShapelessOreRecipe) recipe).getInput());
-                
-                Iterator<Object> req = required.iterator();
-
-                int match = 0;
-
-                while (req.hasNext())
+                for (Object ingredient : ((ShapelessOreRecipe) recipe).getInput())
                 {
-                    Object next = req.next();
-
-                    if (next instanceof ItemStack)
+                    if (ingredient instanceof ItemStack
+                            && OreDictionary.itemMatches((ItemStack) ingredient, stack, false))
                     {
-                        if ( OreDictionary.itemMatches((ItemStack)next, stack, false)) match++;
+                        return true;
                     }
-                    else if (next instanceof ArrayList)
+                    if (ingredient instanceof ArrayList)
                     {
-                        Iterator<ItemStack> itr = ((ArrayList<ItemStack>)next).iterator();
-                        while (itr.hasNext())
+                        for (Object alternative : (ArrayList<?>) ingredient)
                         {
-                            if (OreDictionary.itemMatches(itr.next(), stack, false))
+                            if (alternative instanceof ItemStack
+                                    && OreDictionary.itemMatches((ItemStack) alternative, stack, false))
                             {
-                            	match++;
-                            	break;
+                                return true;
                             }
                         }
                     }
                 }
-                
-                if (match == 0) continue;
-                
-                if (match == 1) return true;
-                
-                return rand.nextInt(match) == 0;
             }
         }
 
