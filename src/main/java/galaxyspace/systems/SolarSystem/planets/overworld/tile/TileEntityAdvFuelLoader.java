@@ -1,5 +1,7 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.tile;
 
+import galaxyspace.core.util.FluidContainerTransferUtils;
+
 import cpw.mods.fml.relauncher.Side;
 import galaxyspace.core.registers.fluids.GSFluids;
 import galaxyspace.core.registers.items.GSItems;
@@ -71,7 +73,8 @@ public class TileEntityAdvFuelLoader extends TileEntitySafeElectricBlockWithInve
                if (this.containingItems[1].getItem() != GCItems.fuelCanister || this.fuelTank.getFluid() != null && this.fuelTank.getFluid().getFluid() != GalacticraftCore.fluidFuel) {
                   if (this.containingItems[1].getItem() == GSItems.HeliumHydrogenCanister && (this.fuelTank.getFluid() == null || this.fuelTank.getFluid().getFluid() == GSFluids.HeliumHydrogen)) {
                      originalDamage = this.containingItems[1].getItemDamage();
-                     used = this.fuelTank.fill(new FluidStack(GSFluids.HeliumHydrogen, 1001 - originalDamage), true);
+                     used = FluidContainerTransferUtils.fillTank(
+                             this.fuelTank, new FluidStack(GSFluids.HeliumHydrogen, 1001 - originalDamage), true, this);
                      if (originalDamage + used == 1001) {
                         this.containingItems[1] = new ItemStack(GCItems.oilCanister, 1, 1001);
                      } else {
@@ -80,7 +83,8 @@ public class TileEntityAdvFuelLoader extends TileEntitySafeElectricBlockWithInve
                   }
                } else {
                   originalDamage = this.containingItems[1].getItemDamage();
-                  used = this.fuelTank.fill(new FluidStack(GalacticraftCore.fluidFuel, 1001 - originalDamage), true);
+                  used = FluidContainerTransferUtils.fillTank(
+                          this.fuelTank, new FluidStack(GalacticraftCore.fluidFuel, 1001 - originalDamage), true, this);
                   if (originalDamage + used == 1001) {
                      this.containingItems[1] = new ItemStack(GCItems.oilCanister, 1, 1001);
                   } else {
@@ -89,24 +93,10 @@ public class TileEntityAdvFuelLoader extends TileEntitySafeElectricBlockWithInve
                }
             } else {
                liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[1]);
-               if (liquid != null) {
-                  boolean isFuel = GSUtils.testFuel(FluidRegistry.getFluidName(liquid));
-                  if (isFuel && (this.fuelTank.getFluid() != null && this.fuelTank.getFluid().isFluidEqual(liquid) || this.fuelTank.getFluid() == null) && (this.fuelTank.getFluid() == null || this.fuelTank.getFluid().amount + liquid.amount <= this.fuelTank.getCapacity())) {
-                     this.fuelTank.fill(new FluidStack(liquid.getFluid(), liquid.amount), true);
-                     if (FluidContainerRegistry.isBucket(this.containingItems[1]) && FluidContainerRegistry.isFilledContainer(this.containingItems[1])) {
-                        amount = this.containingItems[1].stackSize;
-                        if (amount > 1) {
-                           this.fuelTank.fill(new FluidStack(GSFluids.HeliumHydrogen, (amount - 1) * 1000), true);
-                        }
-
-                        this.containingItems[1] = new ItemStack(Items.bucket, amount);
-                     } else {
-                        --this.containingItems[1].stackSize;
-                        if (this.containingItems[1].stackSize == 0) {
-                           this.containingItems[1] = null;
-                        }
-                     }
-                  }
+               if (liquid != null && liquid.getFluid() != null
+                       && GSUtils.testFuel(FluidRegistry.getFluidName(liquid))) {
+                  FluidContainerTransferUtils.transferToTank(
+                          this.fuelTank, liquid, this.containingItems, 1, this);
                }
             }
          }
@@ -137,7 +127,7 @@ public class TileEntityAdvFuelLoader extends TileEntitySafeElectricBlockWithInve
             if (this.attachedFuelable != null && this.hasEnoughEnergyToRun && !this.disabled) {
                used = this.attachedFuelable.addFuel(liquid, true);
                this.loadedFuelLastTick = used > 0;
-               this.fuelTank.drain(used, true);
+               FluidContainerTransferUtils.drainTank(this.fuelTank, used, true, this);
             }
          }
       }
@@ -275,7 +265,7 @@ public class TileEntityAdvFuelLoader extends TileEntitySafeElectricBlockWithInve
       {
          return 0;
       }
-      return this.fuelTank.fill(resource, doFill);
+      return FluidContainerTransferUtils.fillTank(this.fuelTank, resource, doFill, this);
    }
 
    @Override

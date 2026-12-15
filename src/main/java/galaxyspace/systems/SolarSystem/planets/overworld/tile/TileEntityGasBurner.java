@@ -1,5 +1,7 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.tile;
 
+import galaxyspace.core.util.FluidContainerTransferUtils;
+
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
 import galaxyspace.systems.SolarSystem.planets.overworld.blocks.mashines.BlockGasGenerator;
@@ -101,7 +103,7 @@ public class TileEntityGasBurner extends TileEntitySafeElectricBlockWithInventor
             this.worldObj.setBlock(fireX, fireY, fireZ, Blocks.fire, 0, 3);
         }
 
-        this.gasTank.drain(FLUID_PER_CYCLE, true);
+        FluidContainerTransferUtils.drainTank(this.gasTank, FLUID_PER_CYCLE, true, this);
         this.markDirty();
     }
 
@@ -236,7 +238,7 @@ public class TileEntityGasBurner extends TileEntitySafeElectricBlockWithInventor
         {
             return 0;
         }
-        return this.gasTank.fill(resource, doFill);
+        return FluidContainerTransferUtils.fillTank(this.gasTank, resource, doFill, this);
     }
 
     @Override
@@ -280,7 +282,7 @@ public class TileEntityGasBurner extends TileEntitySafeElectricBlockWithInventor
             return 0;
         }
 
-        return this.gasTank.fill(new FluidStack(gas, stack.amount), doTransfer);
+        return FluidContainerTransferUtils.fillTank(this.gasTank, new FluidStack(gas, stack.amount), doTransfer, this);
     }
 
     @Optional.Method(modid = "Mekanism")

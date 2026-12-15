@@ -422,8 +422,12 @@ public class TileEntityOxStorageModule extends TileEntityOxygen implements IPack
             return 0;
         }
 
-        return (int) (this.receiveOxygen(resource.amount * Constants.LOX_GAS_RATIO, doFill)
-                / Constants.LOX_GAS_RATIO);
+        float oxygenTransferred = this.receiveOxygen(resource.amount * Constants.LOX_GAS_RATIO, doFill);
+        if (doFill && oxygenTransferred > 0)
+        {
+            this.markDirty();
+        }
+        return (int) (oxygenTransferred / Constants.LOX_GAS_RATIO);
     }
 
     @Override

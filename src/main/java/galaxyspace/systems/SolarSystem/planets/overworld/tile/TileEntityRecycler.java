@@ -1,5 +1,7 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.tile;
 
+import galaxyspace.core.util.FluidContainerTransferUtils;
+
 import cpw.mods.fml.relauncher.Side;
 import galaxyspace.core.registers.fluids.GSFluids;
 import galaxyspace.core.registers.items.GSItems;
@@ -149,14 +151,18 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
 
         boolean bucket = FluidContainerRegistry.isBucket(input) && FluidContainerRegistry.isFilledContainer(input);
         int containerCount = bucket ? input.stackSize : 1;
-        int amount = liquid.amount * containerCount;
-        FluidStack transfer = new FluidStack(GSFluids.LiquidEthaneMethane, amount);
+        long amount = (long) liquid.amount * containerCount;
+        if (amount <= 0 || amount > Integer.MAX_VALUE)
+        {
+            return;
+        }
+        FluidStack transfer = new FluidStack(GSFluids.LiquidEthaneMethane, (int) amount);
         if (this.waterTank.fill(transfer, false) != amount)
         {
             return;
         }
 
-        this.waterTank.fill(transfer, true);
+        FluidContainerTransferUtils.fillTank(this.waterTank, transfer, true, this);
         if (bucket)
         {
             this.containingItems[SLOT_LIQUID_INPUT] = new ItemStack(Items.bucket, containerCount);
@@ -185,16 +191,16 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
                 {
                     if (this.containingItems[slot].getItem() instanceof ItemBucket)
                     {
-                        this.tryFillContainer(tank, liquid, this.containingItems, slot, Items.bucket);
+                        this.tryFillContainerTracked(tank, liquid, slot, Items.bucket);
                     }
                     return;
                 }
             	if(liquid.getFluid() == GSFluids.Helium3)
-            		this.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.Helium3Canister);
+                    this.tryFillContainerTracked(tank, liquid, slot, GSItems.Helium3Canister);
             	if(liquid.getFluid() == AsteroidsModule.fluidMethaneGas)
-            		this.tryFillContainer(tank, liquid, this.containingItems, slot, AsteroidsItems.methaneCanister);
+                    this.tryFillContainerTracked(tank, liquid, slot, AsteroidsItems.methaneCanister);
             
-            	this.tryFillContainer(tank, liquid, this.containingItems, slot, Items.bucket);
+                this.tryFillContainerTracked(tank, liquid, slot, Items.bucket);
             }
         }      
     }
@@ -211,35 +217,63 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
                 || FluidContainerRegistry.isContainer(stack));
     }
     
+    private void tryFillContainerTracked(FluidTank tank, FluidStack liquid, int slot, Item canisterType)
+    {
+        if (tank == null || liquid == null || this.containingItems == null
+                || slot < 0 || slot >= this.containingItems.length)
+        {
+            return;
+        }
+
+        tryFillContainer(tank, liquid, this.containingItems, slot, canisterType, this);
+    }
+
     public static void tryFillContainer(FluidTank tank, FluidStack liquid, ItemStack[] inventory, int slot, Item canisterType)
-	{
-		ItemStack slotItem = inventory[slot];
-		boolean isCanister = slotItem.getItem() instanceof ItemGSCanisterGeneric || slotItem.getItem() instanceof ItemCanisterGeneric;
-		final int amountToFill = Math.min(liquid.amount, isCanister ? slotItem.getItemDamage() - 1 : FluidContainerRegistry.BUCKET_VOLUME);
+    {
+        tryFillContainer(tank, liquid, inventory, slot, canisterType, null);
+    }
 
-		if (amountToFill <= 0 || (isCanister && slotItem.getItem() != canisterType && slotItem.getItemDamage() != ItemGSCanisterGeneric.EMPTY))
-			return;
-		
-		if (isCanister)
-		{
-			inventory[slot] = new ItemStack(canisterType, 1, slotItem.getItemDamage() - amountToFill);
-			tank.drain(amountToFill, true);
-		}
-		else if (amountToFill == FluidContainerRegistry.BUCKET_VOLUME)
-		{
-			inventory[slot] = FluidContainerRegistry.fillFluidContainer(liquid, inventory[slot]);
+    private static void tryFillContainer(FluidTank tank, FluidStack liquid, ItemStack[] inventory, int slot,
+            Item canisterType, TileEntityRecycler owner)
+    {
+        if (tank == null || liquid == null || inventory == null || slot < 0 || slot >= inventory.length
+                || inventory[slot] == null || liquid.amount <= 0)
+        {
+            return;
+        }
 
-			if (inventory[slot] == null)
-			{
-				//Failed to fill container: restore item that was there before
-				inventory[slot] = slotItem;
-			}
-			else
-			{
-				tank.drain(amountToFill, true);
-			}
-		}
-	}
+        ItemStack slotItem = inventory[slot];
+        boolean isCanister = slotItem.getItem() instanceof ItemGSCanisterGeneric
+                || slotItem.getItem() instanceof ItemCanisterGeneric;
+        final int amountToFill = Math.min(liquid.amount,
+                isCanister ? slotItem.getItemDamage() - 1 : FluidContainerRegistry.BUCKET_VOLUME);
+
+        if (amountToFill <= 0
+                || (isCanister && slotItem.getItem() != canisterType
+                        && slotItem.getItemDamage() != ItemGSCanisterGeneric.EMPTY))
+        {
+            return;
+        }
+
+        if (isCanister)
+        {
+            inventory[slot] = new ItemStack(canisterType, 1, slotItem.getItemDamage() - amountToFill);
+            FluidContainerTransferUtils.drainTank(tank, amountToFill, true, owner);
+        }
+        else if (amountToFill == FluidContainerRegistry.BUCKET_VOLUME)
+        {
+            inventory[slot] = FluidContainerRegistry.fillFluidContainer(liquid, inventory[slot]);
+            if (inventory[slot] == null)
+            {
+                // Failed to fill container: restore item that was there before.
+                inventory[slot] = slotItem;
+            }
+            else
+            {
+                FluidContainerTransferUtils.drainTank(tank, amountToFill, true, owner);
+            }
+        }
+    }
     
     /**
      * @return whether the current input can be processed without losing any output.
@@ -382,7 +416,7 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
 
         if (recipe.getFluidStack() != null)
         {
-            this.waterTank.fill(recipe.getFluidStack(), true);
+            FluidContainerTransferUtils.fillTank(this.waterTank, recipe.getFluidStack(), true, this);
         }
 
         this.markDirty();
@@ -410,10 +444,10 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
         FluidStack legacyFluid = this.waterTank1.getFluid();
         if (legacyFluid != null)
         {
-            int transferred = this.waterTank.fill(legacyFluid.copy(), true);
+            int transferred = FluidContainerTransferUtils.fillTank(this.waterTank, legacyFluid.copy(), true, this);
             if (transferred > 0)
             {
-                this.waterTank1.drain(transferred, true);
+                FluidContainerTransferUtils.drainTank(this.waterTank1, transferred, true, this);
             }
         }
     }
@@ -539,42 +573,68 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
         {
             return 0;
         }
-        return this.waterTank.fill(resource, doFill);
+        return FluidContainerTransferUtils.fillTank(this.waterTank, resource, doFill, this);
     }
 
     @Override
-	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) 
-	{
-        if (from == null || resource == null || resource.amount <= 0)
+    public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain)
+    {
+        if (from == null || resource == null || resource.getFluid() == null || resource.amount <= 0
+                || from.ordinal() != ((this.getBlockMetadata() + 2) ^ 1))
         {
             return null;
         }
 
-    	int metaside = this.getBlockMetadata() + 2;
-        int side = from.ordinal();
-        if (side == (metaside ^ 1) && resource.isFluidEqual(this.waterTank.getFluid()))
+        FluidTank[] tanks = new FluidTank[] { this.waterTank, this.waterTank1, this.waterTank2 };
+        FluidStack drained = null;
+        int remaining = resource.amount;
+        for (FluidTank tank : tanks)
         {
-            return this.waterTank.drain(resource.amount, doDrain);
-        }
-		return null;
-	}
+            FluidStack stored = tank.getFluid();
+            if (remaining <= 0)
+            {
+                break;
+            }
+            if (stored == null || !resource.isFluidEqual(stored))
+            {
+                continue;
+            }
 
-	@Override
-	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain)
-	{
-        if (from == null || maxDrain <= 0)
+            FluidStack part = FluidContainerTransferUtils.drainTank(tank, remaining, doDrain, this);
+            if (part != null && part.amount > 0)
+            {
+                if (drained == null)
+                {
+                    drained = part;
+                }
+                else
+                {
+                    drained.amount += part.amount;
+                }
+                remaining -= part.amount;
+            }
+        }
+        return drained;
+    }
+
+    @Override
+    public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain)
+    {
+        if (from == null || maxDrain <= 0 || from.ordinal() != ((this.getBlockMetadata() + 2) ^ 1))
         {
             return null;
         }
 
-		int metaside = this.getBlockMetadata() + 2;
-        int side = from.ordinal();
-        if (side == (metaside ^ 1))
+        FluidTank[] tanks = new FluidTank[] { this.waterTank, this.waterTank1, this.waterTank2 };
+        for (FluidTank tank : tanks)
         {
-            return this.waterTank.drain(maxDrain, doDrain);
+            if (tank.getFluid() != null && tank.getFluidAmount() > 0)
+            {
+                return FluidContainerTransferUtils.drainTank(tank, maxDrain, doDrain, this);
+            }
         }
-		return null;
-	}
+        return null;
+    }
 
 	@Override
     public boolean canFill(ForgeDirection from, Fluid fluid)
@@ -596,7 +656,14 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
             return false;
         }
 
-        FluidStack stored = this.waterTank.getFluid();
+        return this.hasDrainableFluid(this.waterTank, fluid)
+                || this.hasDrainableFluid(this.waterTank1, fluid)
+                || this.hasDrainableFluid(this.waterTank2, fluid);
+    }
+
+    private boolean hasDrainableFluid(FluidTank tank, Fluid fluid)
+    {
+        FluidStack stored = tank == null ? null : tank.getFluid();
         return stored != null && stored.amount > 0 && (fluid == null || stored.getFluid() == fluid);
     }
 
@@ -611,7 +678,20 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
         int outputSide = (this.getBlockMetadata() + 2) ^ 1;
         if (from.ordinal() == outputSide || from == ForgeDirection.UP)
         {
-            return new FluidTankInfo[] { new FluidTankInfo(this.waterTank) };
+            boolean hasLegacyTank1 = this.waterTank1.getFluid() != null;
+            boolean hasLegacyTank2 = this.waterTank2.getFluid() != null;
+            FluidTankInfo[] info = new FluidTankInfo[1 + (hasLegacyTank1 ? 1 : 0) + (hasLegacyTank2 ? 1 : 0)];
+            int index = 0;
+            info[index++] = new FluidTankInfo(this.waterTank);
+            if (hasLegacyTank1)
+            {
+                info[index++] = new FluidTankInfo(this.waterTank1);
+            }
+            if (hasLegacyTank2)
+            {
+                info[index] = new FluidTankInfo(this.waterTank2);
+            }
+            return info;
         }
 
         return new FluidTankInfo[0];

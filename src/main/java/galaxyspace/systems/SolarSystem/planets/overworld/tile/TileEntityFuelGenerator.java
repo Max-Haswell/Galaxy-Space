@@ -1,5 +1,7 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.tile;
 
+import galaxyspace.core.util.FluidContainerTransferUtils;
+
 import java.util.EnumSet;
 
 import cpw.mods.fml.relauncher.Side;
@@ -107,7 +109,7 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
                 else if (input.getItem() == GCItems.fuelCanister)
                 {
                     int originalDamage = input.getItemDamage();
-                    int used = this.fuelTank.fill(new FluidStack(GalacticraftCore.fluidFuel, ItemCanisterGeneric.EMPTY - originalDamage), true);
+                    int used = FluidContainerTransferUtils.fillTank(this.fuelTank, new FluidStack(GalacticraftCore.fluidFuel, ItemCanisterGeneric.EMPTY - originalDamage), true, this);
                     if (originalDamage + used == ItemCanisterGeneric.EMPTY)
                     {
                         this.containingItems[0] = new ItemStack(GCItems.oilCanister, 1, ItemCanisterGeneric.EMPTY);
@@ -141,14 +143,14 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
             return false;
         }
 
-        int filled = this.fuelTank.fill(fluid, true);
+        int filled = FluidContainerTransferUtils.fillTank(this.fuelTank, fluid, true, this);
         if (filled == fluid.amount)
         {
             return true;
         }
         if (filled > 0)
         {
-            this.fuelTank.drain(filled, true);
+            FluidContainerTransferUtils.drainTank(this.fuelTank, filled, true, this);
         }
         return false;
     }
@@ -170,36 +172,9 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
             return;
         }
 
-        boolean bucket = FluidContainerRegistry.isBucket(container)
-                && FluidContainerRegistry.isFilledContainer(container);
-        long amount = liquid.amount;
-        if (bucket)
-        {
-            amount += (long) (container.stackSize - 1) * FluidContainerRegistry.BUCKET_VOLUME;
-        }
-        if (amount <= 0 || amount > Integer.MAX_VALUE)
-        {
-            return;
-        }
-
         Fluid targetFluid = isLava ? FluidRegistry.LAVA : GalacticraftCore.fluidFuel;
-        if (!this.fillTankCompletely(new FluidStack(targetFluid, (int) amount)))
-        {
-            return;
-        }
-
-        if (bucket)
-        {
-            this.containingItems[0] = new ItemStack(Items.bucket, container.stackSize);
-        }
-        else
-        {
-            container.stackSize--;
-            if (container.stackSize <= 0)
-            {
-                this.containingItems[0] = null;
-            }
-        }
+        FluidContainerTransferUtils.transferToTank(
+                this.fuelTank, new FluidStack(targetFluid, liquid.amount), this.containingItems, 0, this);
     }
 
     public void smeltItem()
@@ -212,8 +187,8 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
 
             final int amountToDrain = Math.min(Math.min(lavaAmount, fuelSpace), 1);
 
-            if(this.fuelTank.getFluid().getFluid() == FluidRegistry.LAVA && this.ticks % 10 == 0) this.fuelTank.drain(2, true);
-            else if(this.ticks % 100 == 0) this.fuelTank.drain(1, true);
+            if(this.fuelTank.getFluid().getFluid() == FluidRegistry.LAVA && this.ticks % 10 == 0) FluidContainerTransferUtils.drainTank(this.fuelTank, 2, true, this);
+            else if(this.ticks % 100 == 0) FluidContainerTransferUtils.drainTank(this.fuelTank, 1, true, this);
             	
             
             
@@ -518,7 +493,7 @@ public class TileEntityFuelGenerator extends TileBaseUniversalElectricalSource i
         {
             return 0;
         }
-        return this.fuelTank.fill(resource, doFill);
+        return FluidContainerTransferUtils.fillTank(this.fuelTank, resource, doFill, this);
     }
 
 	@Override

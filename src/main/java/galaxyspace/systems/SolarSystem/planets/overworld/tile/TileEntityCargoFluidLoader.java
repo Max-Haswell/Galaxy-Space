@@ -1,5 +1,7 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.tile;
 
+import galaxyspace.core.util.FluidContainerTransferUtils;
+
 import cpw.mods.fml.relauncher.Side;
 import micdoodle8.mods.galacticraft.api.entity.ICargoEntity;
 import micdoodle8.mods.galacticraft.api.entity.ICargoEntity.EnumCargoLoadingState;
@@ -348,7 +350,7 @@ public class TileEntityCargoFluidLoader extends TileEntitySafeElectricBlockWithI
         {
             return 0;
         }
-        return this.waterTank.fill(resource, doFill);
+        return FluidContainerTransferUtils.fillTank(this.waterTank, resource, doFill, this);
 	}
 
 	@Override

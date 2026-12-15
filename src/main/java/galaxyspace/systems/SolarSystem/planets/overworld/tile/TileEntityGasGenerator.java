@@ -1,5 +1,7 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.tile;
 
+import galaxyspace.core.util.FluidContainerTransferUtils;
+
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.Iterator;
@@ -155,7 +157,7 @@ public class TileEntityGasGenerator extends TileBaseUniversalElectricalSource im
                 return;
             }
 
-            int transferred = this.fuelTank.fill(new FluidStack(containedFluid.getFluid(), amountToTransfer), true);
+            int transferred = FluidContainerTransferUtils.fillTank(this.fuelTank, new FluidStack(containedFluid.getFluid(), amountToTransfer), true, this);
             if (transferred > 0)
             {
                 int newDamage = container.getItemDamage() + transferred;
@@ -183,7 +185,7 @@ public class TileEntityGasGenerator extends TileBaseUniversalElectricalSource im
             FluidStack drained = ((IFluidContainerItem) container.getItem()).drain(container, amountToTransfer, true);
             if (drained != null && drained.amount > 0)
             {
-                this.fuelTank.fill(drained, true);
+                FluidContainerTransferUtils.fillTank(this.fuelTank, drained, true, this);
                 this.markDirty();
             }
             return;
@@ -196,7 +198,7 @@ public class TileEntityGasGenerator extends TileBaseUniversalElectricalSource im
             ItemStack emptyContainer = FluidContainerRegistry.drainFluidContainer(container);
             if (emptyContainer != null)
             {
-                this.fuelTank.fill(containedFluid, true);
+                FluidContainerTransferUtils.fillTank(this.fuelTank, containedFluid, true, this);
                 this.containingItems[0] = emptyContainer;
                 this.markDirty();
             }
@@ -245,7 +247,7 @@ public class TileEntityGasGenerator extends TileBaseUniversalElectricalSource im
         {
             if (this.ticks % this.currentFuel.burnTime == 0)
             {
-                this.fuelTank.drain(this.currentFuel.drainAmount, true);
+                FluidContainerTransferUtils.drainTank(this.fuelTank, this.currentFuel.drainAmount, true, this);
             }
 
             this.energyModifier = this.currentFuel.energyModifier;
@@ -508,7 +510,7 @@ public class TileEntityGasGenerator extends TileBaseUniversalElectricalSource im
             return 0;
         }
 
-        return this.fuelTank.fill(resource, doFill);
+        return FluidContainerTransferUtils.fillTank(this.fuelTank, resource, doFill, this);
     }
 
     @Override

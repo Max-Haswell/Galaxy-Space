@@ -1,5 +1,7 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.tile;
 
+import galaxyspace.core.util.FluidContainerTransferUtils;
+
 import cpw.mods.fml.relauncher.Side;
 import galaxyspace.core.registers.fluids.GSFluids;
 import galaxyspace.core.registers.items.GSItems;
@@ -209,12 +211,12 @@ public class TileEntityGasCollector extends TileEntitySafeElectricBlockWithInven
             return false;
         }
 
-        int filled = this.gasTank.fill(source, true);
+        int filled = FluidContainerTransferUtils.fillTank(this.gasTank, source, true, this);
         if (filled != SOURCE_FLUID_AMOUNT)
         {
             if (filled > 0)
             {
-                this.gasTank.drain(filled, true);
+                FluidContainerTransferUtils.drainTank(this.gasTank, filled, true, this);
             }
             this.worldObj.setBlock(x, y, z, block, metadata, 3);
             return false;
@@ -281,7 +283,7 @@ public class TileEntityGasCollector extends TileEntitySafeElectricBlockWithInven
                 container.setItemDamage(container.getItemDamage() - amountToFill);
             }
 
-            this.gasTank.drain(amountToFill, true);
+            FluidContainerTransferUtils.drainTank(this.gasTank, amountToFill, true, this);
             this.markDirty();
             return;
         }
@@ -298,7 +300,7 @@ public class TileEntityGasCollector extends TileEntitySafeElectricBlockWithInven
                 && containedFluid.isFluidEqual(fluid))
         {
             this.containingItems[1] = filledContainer;
-            this.gasTank.drain(containedFluid.amount, true);
+            FluidContainerTransferUtils.drainTank(this.gasTank, containedFluid.amount, true, this);
             this.markDirty();
         }
     }
@@ -478,11 +480,12 @@ public class TileEntityGasCollector extends TileEntitySafeElectricBlockWithInven
     @Override
     public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain)
     {
-        if (resource == null || !this.canDrain(from, resource.getFluid()))
+        if (resource == null || resource.getFluid() == null || resource.amount <= 0
+                || !this.canDrain(from, resource.getFluid()))
         {
             return null;
         }
-        return this.gasTank.drain(resource.amount, doDrain);
+        return FluidContainerTransferUtils.drainTank(this.gasTank, resource.amount, doDrain, this);
     }
 
     @Override
@@ -492,7 +495,7 @@ public class TileEntityGasCollector extends TileEntitySafeElectricBlockWithInven
         {
             return null;
         }
-        return this.gasTank.drain(maxDrain, doDrain);
+        return FluidContainerTransferUtils.drainTank(this.gasTank, maxDrain, doDrain, this);
     }
 
     @Override

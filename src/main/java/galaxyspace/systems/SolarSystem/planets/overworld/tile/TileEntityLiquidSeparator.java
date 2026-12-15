@@ -1,10 +1,11 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.tile;
 
+import galaxyspace.core.util.FluidContainerTransferUtils;
+
 import java.util.ArrayList;
 import java.util.List;
 
 import cpw.mods.fml.relauncher.Side;
-import galaxyspace.GalaxySpace;
 import galaxyspace.core.registers.fluids.GSFluids;
 import galaxyspace.core.registers.items.GSItems;
 import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
@@ -192,98 +193,37 @@ public class TileEntityLiquidSeparator extends TileEntitySafeElectricBlockWithIn
         
         if (!this.worldObj.isRemote)
         {   
-        	if(!this.getReverse())
-        	{
-	        	checkFluidTankTransfer(1, this.waterTank2);
-	        	checkFluidTankTransfer(3, this.waterTank1);
-	        	
-				if (this.containingItems[2] != null) {
-					FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[2]);
-					
-					if (liquid != null) {
-						
-						if (this.baseTank.getFluid() == null || this.baseTank.getFluid().amount + liquid.amount <= this.baseTank.getCapacity()) {
-							this.baseTank.fill(new FluidStack(liquid.getFluid(), liquid.amount), true);
+            if (!this.getReverse())
+            {
+                this.checkFluidTankTransfer(1, this.waterTank2);
+                this.checkFluidTankTransfer(3, this.waterTank1);
 
-							if (FluidContainerRegistry.isBucket(this.containingItems[2]) && FluidContainerRegistry.isFilledContainer(this.containingItems[2])) {
-								final int amount = this.containingItems[2].stackSize;
-								if (amount > 1)
-									this.baseTank.fill(new FluidStack(liquid.getFluid(), (amount - 1) * FluidContainerRegistry.BUCKET_VOLUME), true);
-								this.containingItems[2] = new ItemStack(Items.bucket, amount);
-							} else {
-								this.containingItems[2].stackSize--;
+                if (this.containingItems[2] != null)
+                {
+                    FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[2]);
+                    FluidContainerTransferUtils.transferToTank(
+                            this.baseTank, liquid, this.containingItems, 2, this);
+                }
+            }
+            else
+            {
+                this.checkFluidTankTransfer(2, this.baseTank);
 
-								if (this.containingItems[2].stackSize == 0) {
-									this.containingItems[2] = null;
-								}
-							}
+                if (this.containingItems[1] != null)
+                {
+                    FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[1]);
+                    FluidContainerTransferUtils.transferToTank(
+                            this.waterTank2, liquid, this.containingItems, 1, this);
+                }
 
-						}
-					}
-				}
-        	}
-        	else 
-        	{
-        		checkFluidTankTransfer(2, this.baseTank);
-        		
-        		if (this.containingItems[1] != null) {
-					FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[1]);
+                if (this.containingItems[3] != null)
+                {
+                    FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[3]);
+                    FluidContainerTransferUtils.transferToTank(
+                            this.waterTank1, liquid, this.containingItems, 3, this);
+                }
+            }
 
-					if (liquid != null) {
-
-						GalaxySpace.debug(liquid.getUnlocalizedName());
-						if (this.waterTank2.getFluid() == null
-								|| this.waterTank2.getFluid().amount + liquid.amount <= this.waterTank2.getCapacity()) {
-							this.waterTank2.fill(new FluidStack(liquid.getFluid(), liquid.amount), true);
-
-							if (FluidContainerRegistry.isBucket(this.containingItems[1])
-									&& FluidContainerRegistry.isFilledContainer(this.containingItems[1])) {
-								final int amount = this.containingItems[1].stackSize;
-								if (amount > 1)
-									this.waterTank2.fill(new FluidStack(liquid.getFluid(), (amount - 1) * FluidContainerRegistry.BUCKET_VOLUME), true);
-								this.containingItems[1] = new ItemStack(Items.bucket, amount);
-							} else {
-								this.containingItems[1].stackSize--;
-
-								if (this.containingItems[1].stackSize == 0) {
-									this.containingItems[1] = null;
-								}
-							}
-
-						}
-					}
-				}
-        		
-        		if (this.containingItems[3] != null) {
-					FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[3]);
-
-					if (liquid != null) {
-
-						if (this.waterTank1.getFluid() == null
-								|| this.waterTank1.getFluid().amount + liquid.amount <= this.waterTank1.getCapacity()) {
-							this.waterTank1.fill(new FluidStack(liquid.getFluid(), liquid.amount), true);
-
-							if (FluidContainerRegistry.isBucket(this.containingItems[3])
-									&& FluidContainerRegistry.isFilledContainer(this.containingItems[3])) {
-								final int amount = this.containingItems[3].stackSize;
-								if (amount > 1)
-									this.waterTank1.fill(new FluidStack(liquid.getFluid(),
-											(amount - 1) * FluidContainerRegistry.BUCKET_VOLUME), true);
-								this.containingItems[3] = new ItemStack(Items.bucket, amount);
-							} else {
-								this.containingItems[3].stackSize--;
-
-								if (this.containingItems[3].stackSize == 0) {
-									this.containingItems[3] = null;
-								}
-							}
-
-						}
-					}
-				}
-        	}
-        	
-        	
             if (this.canProcess())
             {
                if (this.hasEnoughEnergyToRun)
@@ -332,39 +272,54 @@ public class TileEntityLiquidSeparator extends TileEntitySafeElectricBlockWithIn
                 if ((liquid.getFluid() == FluidRegistry.WATER || liquid.getFluid() == FluidRegistry.LAVA)
                         && this.containingItems[slot].getItem() instanceof ItemBucket)
                 {
-                    FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, Items.bucket);
+                    this.tryFillContainer(tank, liquid, this.containingItems, slot, Items.bucket);
                 }
                 else if (liquid.getFluid().getName().contains("methane"))
                 {
-                    FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, AsteroidsItems.methaneCanister);
+                    this.tryFillContainer(tank, liquid, this.containingItems, slot, AsteroidsItems.methaneCanister);
                 }
                 else if (liquid.getFluid() == GSFluids.Helium3)
                 {
-                    FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.Helium3Canister);
+                    this.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.Helium3Canister);
                 }
                 else if (liquid.getFluid() == GSFluids.HeliumHydrogen
                         && !(this.containingItems[slot].getItem() instanceof ItemCanisterGeneric))
                 {
-                    FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.HeliumHydrogenBucket);
+                    this.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.HeliumHydrogenBucket);
                 }
                 else if (liquid.getFluid() == GSFluids.HeliumHydrogen
                         && this.containingItems[slot].getItem() instanceof ItemCanisterGeneric)
                 {
-                    FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.HeliumHydrogenCanister);
+                    this.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.HeliumHydrogenCanister);
                 }
                 else if (liquid.getFluid().getName().contains("hydrogen")
                         && liquid.getFluid() != GSFluids.HeliumHydrogen)
                 {
-                    FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.HydrogenCanister);
+                    this.tryFillContainer(tank, liquid, this.containingItems, slot, GSItems.HydrogenCanister);
                 }
                 else if (liquid.getFluid().getName().contains("liquidoxygen"))
                 {
-                    FluidUtil.tryFillContainer(tank, liquid, this.containingItems, slot, AsteroidsItems.canisterLOX);
+                    this.tryFillContainer(tank, liquid, this.containingItems, slot, AsteroidsItems.canisterLOX);
                 }
             }
         }      
     }
     
+    private void tryFillContainer(FluidTank tank, FluidStack liquid, ItemStack[] inventory, int slot, Item canisterType)
+    {
+        if (tank == null || liquid == null || inventory == null || slot < 0 || slot >= inventory.length)
+        {
+            return;
+        }
+
+        int amountBefore = tank.getFluidAmount();
+        FluidUtil.tryFillContainer(tank, liquid, inventory, slot, canisterType);
+        if (tank.getFluidAmount() != amountBefore)
+        {
+            this.markDirty();
+        }
+    }
+
     /**
      * @return Is this machine able to process its specific task?
      */
@@ -470,13 +425,13 @@ public class TileEntityLiquidSeparator extends TileEntitySafeElectricBlockWithIn
         	       	return;
         		
         		if(getRecipe.getFirstComponent() != null) {
-        			this.waterTank2.fill(getRecipe.getFirstComponent().copy(), true);  
+                    FluidContainerTransferUtils.fillTank(this.waterTank2, getRecipe.getFirstComponent().copy(), true, this);
         			
         			if(getRecipe.getSecondComponent() != null) {
         				
-        				this.waterTank1.fill(getRecipe.getSecondComponent().copy(), true);
+                        FluidContainerTransferUtils.fillTank(this.waterTank1, getRecipe.getSecondComponent().copy(), true, this);
         			}        		
-        			this.baseTank.drain(getRecipe.getFluid().amount, true);
+                    FluidContainerTransferUtils.drainTank(this.baseTank, getRecipe.getFluid().amount, true, this);
         		}
         	}
         	else
@@ -491,16 +446,16 @@ public class TileEntityLiquidSeparator extends TileEntitySafeElectricBlockWithIn
         			
         			if(this.waterTank1.getFluid().isFluidEqual(getRecipe.getFirstComponent()) && this.waterTank2.getFluid().isFluidEqual(getRecipe.getSecondComponent()))
         			{
-        				this.baseTank.fill(getRecipe.getFluid(), true);
-    			        this.waterTank1.drain(getRecipe.getFirstComponent().amount, true);
-    			        this.waterTank2.drain(getRecipe.getSecondComponent().amount, true);
+                        FluidContainerTransferUtils.fillTank(this.baseTank, getRecipe.getFluid(), true, this);
+                        FluidContainerTransferUtils.drainTank(this.waterTank1, getRecipe.getFirstComponent().amount, true, this);
+                        FluidContainerTransferUtils.drainTank(this.waterTank2, getRecipe.getSecondComponent().amount, true, this);
         			} 
         			else if(this.waterTank2.getFluid().isFluidEqual(getRecipe.getFirstComponent()) && this.waterTank1.getFluid().isFluidEqual(getRecipe.getSecondComponent()))
             		{
         				
-            			this.baseTank.fill(getRecipe.getFluid(), true);
-        			    this.waterTank2.drain(getRecipe.getFirstComponent().amount, true);
-        			    this.waterTank1.drain(getRecipe.getSecondComponent().amount, true);
+                        FluidContainerTransferUtils.fillTank(this.baseTank, getRecipe.getFluid(), true, this);
+                        FluidContainerTransferUtils.drainTank(this.waterTank2, getRecipe.getFirstComponent().amount, true, this);
+                        FluidContainerTransferUtils.drainTank(this.waterTank1, getRecipe.getSecondComponent().amount, true, this);
             		}  
         		}
         	}
@@ -703,7 +658,7 @@ public class TileEntityLiquidSeparator extends TileEntitySafeElectricBlockWithIn
         }
 
         FluidTank tank = this.getTankForFill(from);
-        return tank == null ? 0 : tank.fill(resource, doFill);
+        return FluidContainerTransferUtils.fillTank(tank, resource, doFill, this);
     }
 
     @Override
@@ -720,14 +675,14 @@ public class TileEntityLiquidSeparator extends TileEntitySafeElectricBlockWithIn
         {
             return null;
         }
-        return tank.drain(resource.amount, doDrain);
+        return FluidContainerTransferUtils.drainTank(tank, resource.amount, doDrain, this);
     }
 
     @Override
     public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain)
     {
         FluidTank tank = this.getTankForDrain(from);
-        return tank == null ? null : tank.drain(maxDrain, doDrain);
+        return FluidContainerTransferUtils.drainTank(tank, maxDrain, doDrain, this);
     }
 
     @Override

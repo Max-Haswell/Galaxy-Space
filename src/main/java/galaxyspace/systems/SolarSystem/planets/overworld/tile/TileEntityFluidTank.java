@@ -1,5 +1,7 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.tile;
 
+import galaxyspace.core.util.FluidContainerTransferUtils;
+
 import java.util.List;
 
 import cpw.mods.fml.relauncher.Side;
@@ -78,7 +80,7 @@ public class TileEntityFluidTank extends TileEntityAdvanced implements IFluidHan
         int transferred = target.fill(targetSide, transfer, true);
         if (transferred > 0)
         {
-            this.waterTank.drain(transferred, true);
+            FluidContainerTransferUtils.drainTank(this.waterTank, transferred, true, this);
         }
     }
 
@@ -245,7 +247,8 @@ public class TileEntityFluidTank extends TileEntityAdvanced implements IFluidHan
             return 0;
         }
 
-        return FluidRegistry.getFluidName(resource) == null ? 0 : this.waterTank.fill(resource, doFill);
+        return FluidRegistry.getFluidName(resource) == null ? 0
+                : FluidContainerTransferUtils.fillTank(this.waterTank, resource, doFill, this);
     }
 
     @Override
@@ -262,13 +265,14 @@ public class TileEntityFluidTank extends TileEntityAdvanced implements IFluidHan
             return null;
         }
 
-        return this.waterTank.drain(resource.amount, doDrain);
+        return FluidContainerTransferUtils.drainTank(this.waterTank, resource.amount, doDrain, this);
     }
 
     @Override
     public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain)
     {
-        return this.canDrainFrom(from) ? this.waterTank.drain(maxDrain, doDrain) : null;
+        return this.canDrainFrom(from)
+                ? FluidContainerTransferUtils.drainTank(this.waterTank, maxDrain, doDrain, this) : null;
     }
 
     @Override

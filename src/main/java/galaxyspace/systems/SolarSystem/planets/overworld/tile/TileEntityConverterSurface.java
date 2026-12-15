@@ -1,5 +1,7 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.tile;
 
+import galaxyspace.core.util.FluidContainerTransferUtils;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -171,38 +173,17 @@ public class TileEntityConverterSurface extends TileEntitySafeElectricBlockWithI
 
                 if (this.containingItems[1] != null)
                 {
-                	 FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[1]);
-                		
- 	                if (liquid != null)
- 	                {
- 	                	boolean isWater = FluidRegistry.getFluidName(liquid).startsWith("water");
- 		
- 		                if (isWater)
- 		                {
- 		                    if (this.waterTank.getFluid() == null || this.waterTank.getFluid().amount + liquid.amount <= this.waterTank.getCapacity())
- 		                    {
- 		                        this.waterTank.fill(new FluidStack(FluidRegistry.WATER, liquid.amount), true);
- 		
- 		                        if (FluidContainerRegistry.isBucket(this.containingItems[1]) && FluidContainerRegistry.isFilledContainer(this.containingItems[1]))
- 		                        {
- 		                            final int amount = this.containingItems[1].stackSize;
- 		                            if (amount > 1) this.waterTank.fill(new FluidStack(FluidRegistry.WATER, (amount - 1) * FluidContainerRegistry.BUCKET_VOLUME), true);
- 		                            this.containingItems[1] = new ItemStack(Items.bucket, amount);
- 		                        }
- 		                        else
- 		                        {
- 		                            this.containingItems[1].stackSize--;
- 		
- 		                            if (this.containingItems[1].stackSize == 0)
- 		                            {
- 		                                this.containingItems[1] = null;
- 		                            }
- 		                        }
- 		                    }
- 		                }
- 	                }
+                    FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[1]);
+                    String liquidName = liquid == null || liquid.getFluid() == null
+                            ? null : FluidRegistry.getFluidName(liquid);
+                    if (liquidName != null && liquidName.startsWith("water"))
+                    {
+                        FluidContainerTransferUtils.transferToTank(
+                                this.waterTank, new FluidStack(FluidRegistry.WATER, liquid.amount),
+                                this.containingItems, 1, this);
+                    }
                 }
-                
+
             if (this.canProcess())
             {
                if (this.hasEnoughEnergyToRun)
@@ -282,7 +263,7 @@ public class TileEntityConverterSurface extends TileEntitySafeElectricBlockWithI
             if (this.containingItems[5] == null) this.containingItems[5] = new ItemStack(Blocks.grass);
             else this.containingItems[5].stackSize++;  
             
-            this.waterTank.drain(100, true);
+            FluidContainerTransferUtils.drainTank(this.waterTank, 100, true, this);
             
             if (--this.containingItems[2].stackSize <= 0)
         	{
@@ -419,7 +400,7 @@ public class TileEntityConverterSurface extends TileEntitySafeElectricBlockWithI
 
         String liquidName = FluidRegistry.getFluidName(resource);
         return liquidName != null && liquidName.startsWith("water")
-                ? this.waterTank.fill(resource, doFill) : 0;
+                ? FluidContainerTransferUtils.fillTank(this.waterTank, resource, doFill, this) : 0;
     }
 
     @Override

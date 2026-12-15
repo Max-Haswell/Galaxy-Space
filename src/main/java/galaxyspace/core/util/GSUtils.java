@@ -264,6 +264,7 @@ public class GSUtils {
 	
 	public static boolean testFuel(String name)
     {
+		if (name == null) return false;
 		if (name.contains("heliumhydrogen")) return true;		
 		if (name.contains("fuel")) return true;		
 	

@@ -1,5 +1,7 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.tile;
 
+import galaxyspace.core.util.FluidContainerTransferUtils;
+
 import java.util.EnumSet;
 
 import cpw.mods.fml.relauncher.Side;
@@ -106,28 +108,41 @@ public class TileEntityPortableNuclearReactor extends TileBaseUniversalElectrica
         	for(int i = 0; i < 4; i++)
         		this.recharge(this.containingItems[2+i]);
         	
-        	if(this.containingItems[0] != null) {
-        		
-				if (this.containingItems[0].getItem() == Items.water_bucket) {
-					FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(this.containingItems[0]);
-					if (this.waterTank.getFluid() == null
-							|| this.waterTank.getFluid().amount + liquid.amount <= this.waterTank.getCapacity()) {
-						this.waterTank.fill(new FluidStack(FluidRegistry.WATER, 1000), true);
-						this.containingItems[0] = new ItemStack(Items.bucket);
-					}
-	
-				}
-				
-				else if (this.containingItems[0].getItem() == AsteroidsItems.canisterLN2)
-	            {
-	            	int originalDamage = this.containingItems[0].getItemDamage();
-	            	int used = this.waterTank.fill(new FluidStack(AsteroidsModule.fluidLiquidNitrogen, ItemCanisterGeneric.EMPTY - originalDamage), true);
-	            	if (originalDamage + used == ItemCanisterGeneric.EMPTY)
-	            		this.containingItems[0] = new ItemStack(GCItems.oilCanister, 1, ItemCanisterGeneric.EMPTY);
-	            	else
-	            		this.containingItems[0] = new ItemStack(AsteroidsItems.canisterLN2, 1, originalDamage + used);
-	            }
-        	}
+            if (this.containingItems[0] != null)
+            {
+                ItemStack container = this.containingItems[0];
+                if (container.getItem() == Items.water_bucket)
+                {
+                    FluidStack liquid = FluidContainerRegistry.getFluidForFilledItem(container);
+                    if (liquid != null && liquid.getFluid() == FluidRegistry.WATER)
+                    {
+                        FluidContainerTransferUtils.transferToTank(
+                                this.waterTank, liquid, this.containingItems, 0, this);
+                    }
+                }
+                else if (container.getItem() == AsteroidsItems.canisterLN2)
+                {
+                    int originalDamage = container.getItemDamage();
+                    int remaining = ItemCanisterGeneric.EMPTY - originalDamage;
+                    if (originalDamage >= 0 && remaining > 0)
+                    {
+                        FluidStack nitrogen = new FluidStack(AsteroidsModule.fluidLiquidNitrogen, remaining);
+                        int used = FluidContainerTransferUtils.fillTank(this.waterTank, nitrogen, true, this);
+                        if (used > 0)
+                        {
+                            if (originalDamage + used >= ItemCanisterGeneric.EMPTY)
+                            {
+                                this.containingItems[0] = new ItemStack(GCItems.oilCanister, 1, ItemCanisterGeneric.EMPTY);
+                            }
+                            else
+                            {
+                                container.setItemDamage(originalDamage + used);
+                            }
+                            this.markDirty();
+                        }
+                    }
+                }
+            }
 
             this.produce();
             this.smeltItem();
@@ -191,9 +206,18 @@ public class TileEntityPortableNuclearReactor extends TileBaseUniversalElectrica
             	worldObj.createExplosion(null, this.xCoord, this.yCoord + 1, this.zCoord, 0.5F, false);
             }
             
-            if(this.waterTank.getFluidAmount() > 0) {
-            	if(this.waterTank.getFluid().getFluid().getName().contains("nitrogen") && this.ticks % 20 == 0) this.waterTank.drain(1, true);
-            	if(this.waterTank.getFluid().getFluid().getName().contains("water") && this.ticks % 2 == 0) this.waterTank.drain(1, true);
+            FluidStack storedFluid = this.waterTank.getFluid();
+            if (storedFluid != null && storedFluid.amount > 0 && storedFluid.getFluid() != null)
+            {
+                String fluidName = storedFluid.getFluid().getName();
+                if (fluidName.contains("nitrogen") && this.ticks % 20 == 0)
+                {
+                    FluidContainerTransferUtils.drainTank(this.waterTank, 1, true, this);
+                }
+                else if (fluidName.contains("water") && this.ticks % 2 == 0)
+                {
+                    FluidContainerTransferUtils.drainTank(this.waterTank, 1, true, this);
+                }
             }
             
             this.heatGJperTick = Math.min(this.heatGJperTick + Math.max(this.heatGJperTick * 0.5F, TileEntityPortableNuclearReactor.BASE_ACCELERATION), TileEntityPortableNuclearReactor.MAX_GENERATE_GJ_PER_TICK  + 3 * this.heatTick);
@@ -504,7 +528,7 @@ public class TileEntityPortableNuclearReactor extends TileBaseUniversalElectrica
         {
             return 0;
         }
-        return this.waterTank.fill(resource, doFill);
+        return FluidContainerTransferUtils.fillTank(this.waterTank, resource, doFill, this);
     }
 
 	@Override
