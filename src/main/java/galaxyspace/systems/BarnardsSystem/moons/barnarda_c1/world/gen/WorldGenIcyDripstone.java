@@ -44,7 +44,10 @@ public class WorldGenIcyDripstone extends WorldGenerator {
 
     private int calculateLength(World world, int x, int y, int z, Random random, boolean upward) {
         int airSpace = 0;
-        while (airSpace < 15 && world.isAirBlock(x, y + (upward ? airSpace + 1 : -(airSpace + 1)), z)) {
+        // Match upstream's full-cavity length distribution without probing outside legacy world bounds.
+        int maxAirSpace = Math.max(0, upward ? world.getHeight() - y - 1 : y);
+        while (airSpace < maxAirSpace
+                && world.isAirBlock(x, y + (upward ? airSpace + 1 : -(airSpace + 1)), z)) {
             airSpace++;
         }
         return Math.min(15, Math.abs(airSpace - random.nextInt(airSpace + 1)));

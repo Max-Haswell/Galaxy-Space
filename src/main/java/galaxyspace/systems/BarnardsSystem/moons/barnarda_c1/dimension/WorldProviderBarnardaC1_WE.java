@@ -2,6 +2,7 @@ package galaxyspace.systems.BarnardsSystem.moons.barnarda_c1.dimension;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import galaxyspace.api.dimension.IProviderFreeze;
 import galaxyspace.core.world.worldengine.WE_Biome;
 import galaxyspace.core.world.worldengine.WE_ChunkProvider;
 import galaxyspace.core.world.worldengine.WE_WorldProvider;
@@ -30,7 +31,8 @@ import net.minecraft.world.biome.WorldChunkManager;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraftforge.client.IRenderHandler;
 
-public class WorldProviderBarnardaC1_WE extends WE_WorldProvider {
+/** Enables the legacy hard-mode freeze rules for Barnarda C1's cold environment. */
+public class WorldProviderBarnardaC1_WE extends WE_WorldProvider implements IProviderFreeze {
 
     private final WorldGenBarnardaC1Dungeon dungeonGenerator = new WorldGenBarnardaC1Dungeon();
 
