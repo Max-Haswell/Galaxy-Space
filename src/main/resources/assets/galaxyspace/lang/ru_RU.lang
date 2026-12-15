@@ -782,6 +782,7 @@ planet.barnarda_c=Барнарда C
 moon.barnarda_c1=Барнарда C1
 planet.barnarda_e=Барнарда Е
 gc.configgui.dimensionIDBarnardaC1=ID измерения Барнарды C1
+gc.configgui.enableGreenBarnardaC=Использовать зеленый цвет травы на Барнарде C
 gc.configgui.enableBarnardaC1=Включить Барнарду C1
 gc.configgui.enableJupiter=Показывать Юпитер и его спутники на карте небесных тел
 gc.configgui.enableSaturn=Показывать Сатурн и его спутники на карте небесных тел

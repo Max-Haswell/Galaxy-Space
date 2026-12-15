@@ -778,6 +778,7 @@ planet.barnarda_c=Barnard C
 moon.barnarda_c1=Barnard C1
 planet.barnarda_e=Barnard E
 gc.configgui.dimensionIDBarnardaC1=Dimension ID for Barnard C1
+gc.configgui.enableGreenBarnardaC=Use green grass colors on Barnard C
 gc.configgui.enableBarnardaC1=Enable Barnard C1
 gc.configgui.enableJupiter=Enable Jupiter and its moons on the celestial map
 gc.configgui.enableSaturn=Enable Saturn and its moons on the celestial map

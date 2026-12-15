@@ -1,5 +1,6 @@
 package galaxyspace.systems.BarnardsSystem.planets.barnardaC.world.gen.we;
 
+import galaxyspace.core.configs.GSConfigCore;
 import galaxyspace.core.world.worldengine.WE_Biome;
 import galaxyspace.core.world.worldengine.standardcustomgen.WE_BiomeLayer;
 import galaxyspace.core.world.worldengine.standardcustomgen.WE_SnowGen;
@@ -27,7 +28,7 @@ public class Barnarda_C_Mountains extends WE_Biome {
 		biomeSurfaceHeight      =       height;
 		biomeInterpolateQuality =       35;
 		
-		biomeGrassColor = 0x890076;
+		biomeGrassColor = GSConfigCore.enableGreenBarnardaC ? 0x89AC76 : 0x890076;
 		//-//
 		decorateChunkGen_List.clear();		
 		createChunkGen_InXZ_List.clear();

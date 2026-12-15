@@ -1,5 +1,6 @@
 package galaxyspace.systems.BarnardsSystem.planets.barnardaC.world.gen.we;
 
+import galaxyspace.core.configs.GSConfigCore;
 import galaxyspace.core.world.worldengine.WE_Biome;
 import galaxyspace.core.world.worldengine.standardcustomgen.WE_BiomeLayer;
 import galaxyspace.systems.BarnardsSystem.core.registers.blocks.BRBlocks;
@@ -26,7 +27,7 @@ public class Barnarda_C_Plains extends WE_Biome {
 		biomeSurfaceHeight      =     69;
 		biomeInterpolateQuality =     25;
 		
-		biomeGrassColor = 0x89AC00;
+		biomeGrassColor = GSConfigCore.enableGreenBarnardaC ? 0x88BB44 : 0x89AC00;
 		//-//
 		decorateChunkGen_List.clear();		
 		createChunkGen_InXZ_List.clear();

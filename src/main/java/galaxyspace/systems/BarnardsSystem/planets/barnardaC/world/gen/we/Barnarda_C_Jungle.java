@@ -1,5 +1,6 @@
 package galaxyspace.systems.BarnardsSystem.planets.barnardaC.world.gen.we;
 
+import galaxyspace.core.configs.GSConfigCore;
 import galaxyspace.core.world.worldengine.WE_Biome;
 import galaxyspace.core.world.worldengine.standardcustomgen.WE_BiomeLayer;
 import galaxyspace.core.world.worldengine.standardcustomgen.WE_LakeGen;
@@ -31,7 +32,7 @@ public class Barnarda_C_Jungle extends WE_Biome {
 		biomeInterpolateQuality =     30;
 		
 		//biomeGrassColor = 0x89AC76;
-		biomeGrassColor = 0x89FC56;
+		biomeGrassColor = GSConfigCore.enableGreenBarnardaC ? 0x45AC33 : 0x89FC56;
 		//-//
 		decorateChunkGen_List.clear();		
 		createChunkGen_InXZ_List.clear();

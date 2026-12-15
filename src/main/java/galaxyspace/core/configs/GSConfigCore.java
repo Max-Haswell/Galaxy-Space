@@ -67,6 +67,7 @@ public class GSConfigCore
     public static boolean enableRenderImgOnSky;
     public static boolean enableNewTierSystem;
     public static boolean enableWeatherDamage = true;
+    public static boolean enableGreenBarnardaC;
     public static float toxicRainDamageRate = 1.0F;
     public static boolean enableZeroGravityOnAsteroids = true;
     public static boolean enableRadiationEffectForAndroid;
@@ -96,6 +97,7 @@ public class GSConfigCore
     public static void syncConfig(boolean load)
     {
         List<String> propOrder = new ArrayList<String>();
+        List<String> clientPropOrder = new ArrayList<String>();
 
         try
         {
@@ -108,6 +110,12 @@ public class GSConfigCore
                     config.load();
                 }
             }
+
+            prop = config.get(Configuration.CATEGORY_CLIENT, "enableGreenBarnardaC", false);
+            prop.comment = "Use green grass colors instead of Barnarda C's current biome colors.";
+            prop.setLanguageKey("gc.configgui.enableGreenBarnardaC").setRequiresMcRestart(true);
+            enableGreenBarnardaC = prop.getBoolean(false);
+            clientPropOrder.add(prop.getName());
 
             List<String> itemPropOrder = new ArrayList<String>();
             Property itemProp = config.get(CATEGORY_ITEMS, "storageOxygenTankTier4", storageOxygenTankTier4);
@@ -472,6 +480,7 @@ public class GSConfigCore
             propOrder.add(prop.getName());  
             
             config.setCategoryPropertyOrder(CATEGORY_GENERAL, propOrder);
+            config.setCategoryPropertyOrder(Configuration.CATEGORY_CLIENT, clientPropOrder);
 
             if (config.hasChanged())
             {
