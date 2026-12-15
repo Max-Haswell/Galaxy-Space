@@ -66,31 +66,24 @@ public class ItemJetPack extends ItemElectricArmor implements IJetpack {
 	
 	@Override
 	public int getFuel(ItemStack stack) {
-		return stack.getTagCompound().getInteger(TAG_FUEL);
+		return stack != null && stack.hasTagCompound() ? stack.getTagCompound().getInteger(TAG_FUEL) : 0;
 	}
 	
 	@Override
 	public boolean canFly(ItemStack stack, EntityPlayer player) {
-		
-		if(stack.hasTagCompound())
-    	{
-    		if(stack.getItemDamage() < stack.getMaxDamage())
-    		{
-    			return true;
-    		}
-    	}   	
-    	
-		return false;
+		return stack != null && stack.hasTagCompound() && stack.getItemDamage() < stack.getMaxDamage();
 	}
 	
 	@Override
 	public boolean isActivated(ItemStack stack) {
-		return stack.getTagCompound().getBoolean(TAG_ACT);
+		return stack != null && stack.hasTagCompound() && stack.getTagCompound().getBoolean(TAG_ACT);
 	}
 	
 	@Override
 	public void switchState(ItemStack stack, boolean state) {
-		stack.getTagCompound().setBoolean(TAG_ACT, state);
+		if (stack != null && stack.hasTagCompound()) {
+			stack.getTagCompound().setBoolean(TAG_ACT, state);
+		}
 	}
 	
 	@Override

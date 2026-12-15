@@ -48,7 +48,7 @@ public class OverlaySpaceSuit extends Overlay {
 				{
 					if(((IModificationItem)stack.getItem()).getType(stack) != Module_Type.SPACESUIT) continue;
 					
-					if(stack.getTagCompound().hasKey(modules.getName()) && modules.isActiveModule()) {
+					if(stack.hasTagCompound() && stack.getTagCompound().hasKey(modules.getName()) && modules.isActiveModule()) {
 						hasModule = stack.getTagCompound().getBoolean(modules.getName());	
 						module = modules.getIcon();
 					}
@@ -59,21 +59,23 @@ public class OverlaySpaceSuit extends Overlay {
 				GL11.glPushMatrix();
 				
 				boolean enable = false;
-				if(player.inventory.armorItemInSlot(3) != null && player.inventory.armorItemInSlot(3).isItemEqual(stack)) {
-					if(stack.getTagCompound().getBoolean(ItemSpaceArmors.suit_buttons[0])) { enable = true;}
-				};
-				
-				if(player.inventory.armorItemInSlot(2) != null && player.inventory.armorItemInSlot(2).isItemEqual(stack)) {
-					if(stack.getTagCompound().getBoolean(ItemSpaceArmors.suit_buttons[1])) { enable = true;}
-				};
-				
-				if(player.inventory.armorItemInSlot(1) != null && player.inventory.armorItemInSlot(1).isItemEqual(stack)) {
-					if(stack.getTagCompound().getBoolean(ItemSpaceArmors.suit_buttons[2])) { enable = true;}
-				};
-				
-				if(player.inventory.armorItemInSlot(0) != null && player.inventory.armorItemInSlot(0).isItemEqual(stack)) {
-					if(stack.getTagCompound().getBoolean(ItemSpaceArmors.suit_buttons[3])) { enable = true;}
-				};
+				if(stack.hasTagCompound()) {
+					if(player.inventory.armorItemInSlot(3) != null && player.inventory.armorItemInSlot(3).isItemEqual(stack)) {
+						if(stack.getTagCompound().getBoolean(ItemSpaceArmors.suit_buttons[0])) { enable = true;}
+					};
+
+					if(player.inventory.armorItemInSlot(2) != null && player.inventory.armorItemInSlot(2).isItemEqual(stack)) {
+						if(stack.getTagCompound().getBoolean(ItemSpaceArmors.suit_buttons[1])) { enable = true;}
+					};
+
+					if(player.inventory.armorItemInSlot(1) != null && player.inventory.armorItemInSlot(1).isItemEqual(stack)) {
+						if(stack.getTagCompound().getBoolean(ItemSpaceArmors.suit_buttons[2])) { enable = true;}
+					};
+
+					if(player.inventory.armorItemInSlot(0) != null && player.inventory.armorItemInSlot(0).isItemEqual(stack)) {
+						if(stack.getTagCompound().getBoolean(ItemSpaceArmors.suit_buttons[3])) { enable = true;}
+					};
+				}
 								
 				int xOffset = 5, yOffset = 0;
 				

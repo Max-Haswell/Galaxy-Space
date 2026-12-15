@@ -21,7 +21,6 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.stats.StatBase;
-import net.minecraft.util.EntityDamageSource;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
@@ -195,10 +194,12 @@ public class AchEvent {
 	@SubscribeEvent
     public void onEntityKillByPlayer(LivingDeathEvent event)
 	{
-		if (event.source.getDamageType().equals("player")) //fall - �������, mob - ������
+		if ("player".equals(event.source.getDamageType())) //fall - �������, mob - ������
 		{
-			if (event.entityLiving instanceof EntitySkeletonBoss)
-				((EntityPlayer)((EntityDamageSource)event.source).getEntity()).triggerAchievement(AchievementList.BossMoonGC);
+			if (event.entityLiving instanceof EntitySkeletonBoss && event.source.getEntity() instanceof EntityPlayer)
+			{
+				((EntityPlayer) event.source.getEntity()).triggerAchievement(AchievementList.BossMoonGC);
+			}
 		}
 	
 	}

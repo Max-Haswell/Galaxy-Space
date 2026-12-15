@@ -100,6 +100,10 @@ public class ItemGasExtractor extends ItemElectricBase implements IModificationI
         {
             stack.setTagCompound(new NBTTagCompound());
         }
+        if (!stack.getTagCompound().hasKey(ItemSpaceArmors.mod_count))
+        {
+            stack.getTagCompound().setInteger(ItemSpaceArmors.mod_count, this.getModificationCount(stack));
+        }
 
         tooltip.add(GCCoreUtil.translate("gui.gas_extractor.desc"));
         tooltip.add("");

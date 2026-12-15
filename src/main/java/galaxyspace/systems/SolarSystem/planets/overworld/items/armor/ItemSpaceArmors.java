@@ -133,7 +133,8 @@ IVisDiscountGear {
 
     @Override
     public boolean canFly(ItemStack stack, EntityPlayer player) {
-        return stack.hasTagCompound() && stack.stackTagCompound.getBoolean("jetpack") && stack.getTagCompound().getBoolean(suit_buttons[1]) && stack.getItemDamage() < stack.getMaxDamage();
+        return stack != null && stack.hasTagCompound() && stack.stackTagCompound.getBoolean("jetpack")
+                && stack.getTagCompound().getBoolean(suit_buttons[1]) && stack.getItemDamage() < stack.getMaxDamage();
     }
 
     public void needText(EntityPlayer player, String text) {
@@ -237,6 +238,9 @@ IVisDiscountGear {
         color = joules <= this.getMaxElectricityStored(par1ItemStack) / 3.0f ? color + EnumChatFormatting.DARK_RED : (joules > this.getMaxElectricityStored(par1ItemStack) * 2.0f / 3.0f ? color + EnumChatFormatting.DARK_GREEN : color + EnumChatFormatting.GOLD);
         par2List.add("");
         par2List.add(EnumChatFormatting.DARK_GREEN + GCCoreUtil.translate((String)"gui.module.caninstall"));
+        if (!par1ItemStack.getTagCompound().hasKey(mod_count)) {
+            par1ItemStack.getTagCompound().setInteger(mod_count, 1 + this.tier);
+        }
         par2List.add(EnumChatFormatting.GRAY + GCCoreUtil.translate((String)"gui.module.available_modules") + " " + par1ItemStack.getTagCompound().getInteger(mod_count));
         par2List.add("");
         par2List.add(EnumChatFormatting.AQUA + GCCoreUtil.translate((String)"gui.module.list"));
@@ -400,17 +404,17 @@ IVisDiscountGear {
 
     @Override
     public int getFuel(ItemStack stack) {
-        return stack.getTagCompound().getInteger("jetpack:fuel");
+        return stack != null && stack.hasTagCompound() ? stack.getTagCompound().getInteger("jetpack:fuel") : 0;
     }
 
     @Override
     public boolean isActivated(ItemStack stack) {
-        return stack.getTagCompound().getBoolean("jetpack:activated");
+        return stack != null && stack.hasTagCompound() && stack.getTagCompound().getBoolean("jetpack:activated");
     }
 
     @Override
     public void switchState(ItemStack stack, boolean state) {
-        if (stack != null) {
+        if (stack != null && stack.hasTagCompound()) {
             stack.getTagCompound().setBoolean("jetpack:activated", state);
         }
     }

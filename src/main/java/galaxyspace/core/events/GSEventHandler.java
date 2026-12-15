@@ -89,6 +89,7 @@ import net.minecraft.block.BlockLeavesBase;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.BlockSapling;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
@@ -255,10 +256,10 @@ public class GSEventHandler {
 		if(i != null && (event.action == event.action.RIGHT_CLICK_BLOCK || event.action == event.action.RIGHT_CLICK_AIR) && !event.world.isRemote) 
 			GalaxySpace.debug("" + GameData.getItemRegistry().getNameForObject(i.getItem()));
 
-		if(!event.world.isRemote)
+		if (!event.world.isRemote && event.entityPlayer instanceof EntityPlayerMP)
 		{
-			EntityPlayerMP player = (EntityPlayerMP)event.entityPlayer;			
-			final GCPlayerStats GCPlayer = GCPlayerStats.get(player);	
+			EntityPlayerMP player = (EntityPlayerMP) event.entityPlayer;
+			final GCPlayerStats GCPlayer = GCPlayerStats.get(player);
 			
 			if(GCPlayer.spaceshipTier >= 5 && event.action == Action.RIGHT_CLICK_BLOCK)
 			{
@@ -522,54 +523,82 @@ public class GSEventHandler {
 	@SubscribeEvent
 	public void onEntityAttack(LivingHurtEvent event)
 	{
-		if(event.entityLiving instanceof EntityPlayer)
+		if (event.entityLiving.worldObj.isRemote)
 		{
-			EntityPlayer player = (EntityPlayer) event.entityLiving;
-			ItemStack stack = player.getHeldItem();
-			
-			if(stack != null && stack.getItem() == GSItems.AncientSword && stack.hasTagCompound() && stack.getTagCompound().getBoolean(ItemAncientSword.charge))
+			return;
+		}
+
+		Entity sourceEntity = event.source.getEntity();
+		if ("player".equals(event.source.getDamageType()) && sourceEntity instanceof EntityPlayer)
+		{
+			ItemStack weapon = ((EntityPlayer) sourceEntity).getHeldItem();
+			if (weapon != null && weapon.getItem() == GSItems.AncientSword && ItemAncientSword.isCharged(weapon))
 			{
-				if(player.isUsingItem())
-				{
-					EntityLivingBase base = (EntityLivingBase) event.source.getEntity();
-					
-					
-					int i = 5;
-					base.addVelocity((double)(-MathHelper.sin(player.rotationYaw * (float)Math.PI / 180.0F) * (float)i * 0.5F), 0.1D, (double)(MathHelper.cos(player.rotationYaw * (float)Math.PI / 180.0F) * (float)i * 0.5F));
-                    
-					double x = base.posX;
-					double y = base.posY;
-					double z = base.posZ;
-					
-					
-					for(int k = 0; k < 10; k++)						
-						GalaxySpace.proxy.spawnParticle("waterbubbles", new Vector3(x + base.worldObj.rand.nextDouble(), y + base.worldObj.rand.nextDouble(), z + base.worldObj.rand.nextDouble()), new Vector3(0.0D - 0.03D, 0.0D, 0.0D - 0.03D), new Object [] { 10, (int)(Math.random() * 8.0D), false, new Vector3(0.8F, 0.0F, 0.0F), 1.0D } );
-					   
-					stack.getTagCompound().setBoolean(ItemAncientSword.charge, false);
-				}
+				// The legacy Item attribute API is not ItemStack-aware; apply the charged bonus using this stack's NBT.
+				event.ammount *= 1.9F;
 			}
 		}
+
+		if (!(event.entityLiving instanceof EntityPlayer))
+		{
+			return;
+		}
+
+		EntityPlayer player = (EntityPlayer) event.entityLiving;
+		ItemStack stack = player.getHeldItem();
+		if (stack == null || stack.getItem() != GSItems.AncientSword || !ItemAncientSword.isCharged(stack)
+				|| !player.isUsingItem() || !(sourceEntity instanceof EntityLivingBase))
+		{
+			return;
+		}
+
+		EntityLivingBase base = (EntityLivingBase) sourceEntity;
+		int knockback = 5;
+		base.addVelocity((double) (-MathHelper.sin(player.rotationYaw * (float) Math.PI / 180.0F) * (float) knockback * 0.5F),
+				0.1D, (double) (MathHelper.cos(player.rotationYaw * (float) Math.PI / 180.0F) * (float) knockback * 0.5F));
+
+		double x = base.posX;
+		double y = base.posY;
+		double z = base.posZ;
+		for (int k = 0; k < 10; k++)
+		{
+			GalaxySpace.proxy.spawnParticle("waterbubbles",
+					new Vector3(x + base.worldObj.rand.nextDouble(), y + base.worldObj.rand.nextDouble(), z + base.worldObj.rand.nextDouble()),
+					new Vector3(-0.03D, 0.0D, -0.03D),
+					new Object[] { 10, (int) (Math.random() * 8.0D), false, new Vector3(0.8F, 0.0F, 0.0F), 1.0D });
+		}
+
+		stack.getTagCompound().setBoolean(ItemAncientSword.charge, false);
 	}
 	
 	@SubscribeEvent
 	public void onEntityInteract(EntityInteractEvent event)
 	{
-		if(!event.entityPlayer.getEntityWorld().isRemote)
-			if(event.target instanceof EntityAlienVillager && GSConfigCore.enableAlienTradeSystem)
-			{
-				EntityAlienVillager villager = (EntityAlienVillager) event.target;
-				if(!villager.isChild())
-				{
-					EntityPlayerMP player = (EntityPlayerMP) event.entityPlayer;
-					GCPlayerStats stats = GCPlayerStats.get(player);
-					
-					if(stats.frequencyModuleInSlot == null && !player.capabilities.isCreativeMode)
-					{
-						player.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.DARK_RED + StatCollector.translateToLocal("gui.message.needfrequencyModule")));				   
-					}
-					else event.entityPlayer.openGui(GalaxySpace.MODID, 10, event.entityPlayer.getEntityWorld(), 0, 0, 0);
-				}
-			}
+		if (event.entityPlayer == null || event.entityPlayer.getEntityWorld().isRemote
+				|| !(event.entityPlayer instanceof EntityPlayerMP)
+				|| !(event.target instanceof EntityAlienVillager)
+				|| !GSConfigCore.enableAlienTradeSystem)
+		{
+			return;
+		}
+
+		EntityAlienVillager villager = (EntityAlienVillager) event.target;
+		if (villager.isChild())
+		{
+			return;
+		}
+
+		EntityPlayerMP player = (EntityPlayerMP) event.entityPlayer;
+		GCPlayerStats stats = GCPlayerStats.get(player);
+		if (stats.frequencyModuleInSlot == null && !player.capabilities.isCreativeMode)
+		{
+			player.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.DARK_RED
+					+ StatCollector.translateToLocal("gui.message.needfrequencyModule")));
+		}
+		else
+		{
+			player.openGui(GalaxySpace.MODID, 10, player.getEntityWorld(), 0, 0, 0);
+		}
 	}
 
 	@SubscribeEvent
@@ -1334,14 +1363,25 @@ public class GSEventHandler {
 	 }
 	
 	public static void enableFlight(EntityPlayer player, boolean state) {
-		ItemStack chest = player.getCurrentArmor(2);
-		if (chest != null && chest.getItem() instanceof IJetpack) {
-			((IJetpack) chest.getItem()).switchState(chest, state);
-			/*if (((IJetpack) chest.getItem()).isActivated(chest)) {
-				player.worldObj.playSoundAtEntity(player, "jetpack:launch", 1, 1);
-				JetCore.network.sendToAllAround(new SoundMessage(Item.getIdFromItem(chest.getItem()), player.getCommandSenderName()), new TargetPoint(player.dimension, player.posX, player.posY, player.posZ, 64));
-			}*/
+		if (player == null || player.worldObj == null || player.worldObj.isRemote) {
+			return;
 		}
+
+		ItemStack chest = player.getCurrentArmor(2);
+		if (chest == null || !chest.hasTagCompound() || !(chest.getItem() instanceof IJetpack)) {
+			return;
+		}
+
+		IJetpack jetpack = (IJetpack) chest.getItem();
+		if (state ? !jetpack.canFly(chest, player) : !jetpack.isActivated(chest)) {
+			return;
+		}
+
+		jetpack.switchState(chest, state);
+		/*if (jetpack.isActivated(chest)) {
+			player.worldObj.playSoundAtEntity(player, "jetpack:launch", 1, 1);
+			JetCore.network.sendToAllAround(new SoundMessage(Item.getIdFromItem(chest.getItem()), player.getCommandSenderName()), new TargetPoint(player.dimension, player.posX, player.posY, player.posZ, 64));
+		}*/
 	}
 	
 	public static boolean inGravityZone(World world, EntityLivingBase entity, boolean checkPressureModule)

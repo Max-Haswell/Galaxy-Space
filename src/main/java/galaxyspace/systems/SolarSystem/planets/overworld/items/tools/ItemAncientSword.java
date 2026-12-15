@@ -30,6 +30,8 @@ public class ItemAncientSword extends ItemSwordGS{
 	protected IIcon[] icons = new IIcon[2];
 	private String name;
 	private final Item.ToolMaterial material;
+	/** @deprecated Charge state belongs to each ItemStack; kept for binary compatibility only. */
+	@Deprecated
 	public static boolean mode;
 	private float damage;
 	
@@ -89,16 +91,20 @@ public class ItemAncientSword extends ItemSwordGS{
 				stack.stackTagCompound.setBoolean(charge, false);
 				player.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.DARK_RED + StatCollector.translateToLocal("gui.sword.chargeoff")));     			   
 			}
-			
-			this.mode = stack.stackTagCompound.getBoolean(charge);
+			mode = stack.stackTagCompound.getBoolean(charge);
 		}
 		return super.onItemRightClick(stack, world, player);
+	}
+
+	public static boolean isCharged(ItemStack stack)
+	{
+		return stack != null && stack.hasTagCompound() && stack.getTagCompound().getBoolean(charge);
 	}
 	
 	@Override
 	public boolean hitEntity(ItemStack stack, EntityLivingBase victim, EntityLivingBase attacker)
     {
-		if(!mode) {
+		if (!isCharged(stack)) {
 			if(attacker.worldObj.rand.nextInt(5) == 0) 
 				stack.damageItem(1, attacker);			
 		}
@@ -112,12 +118,8 @@ public class ItemAncientSword extends ItemSwordGS{
 	@Override
 	public Multimap getItemAttributeModifiers()
     {
-		float damage = this.damage;
-		if(this.mode) 
-			damage += damage * 0.9F;
-		
         Multimap multimap = HashMultimap.create();
-        multimap.put(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(field_111210_e, "Weapon modifier", (double)damage, 0));
+        multimap.put(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(field_111210_e, "Weapon modifier", (double)this.damage, 0));
         return multimap;
     }
 }
