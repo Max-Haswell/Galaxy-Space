@@ -408,28 +408,28 @@ public class GSConfigDimensions
             enableNeptune = prop.getBoolean(true);
             propOrder.add(prop.getName());
 
-            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableJupiterMoons", true);
-            prop.comment = "Allow Jupiter moons to be displayed when Jupiter itself is disabled.";
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableJupiterMoons", false);
+            prop.comment = "Force-enable Jupiter moons when Jupiter is disabled (for modpack use).";
             prop.setLanguageKey("gc.configgui.enableJupiterMoons").setRequiresMcRestart(true);
-            enableJupiterMoons = prop.getBoolean(true);
+            enableJupiterMoons = prop.getBoolean(false);
             propOrder.add(prop.getName());
 
-            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableSaturnMoons", true);
-            prop.comment = "Allow Saturn moons to be displayed when Saturn itself is disabled.";
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableSaturnMoons", false);
+            prop.comment = "Force-enable Saturn moons when Saturn is disabled (for modpack use).";
             prop.setLanguageKey("gc.configgui.enableSaturnMoons").setRequiresMcRestart(true);
-            enableSaturnMoons = prop.getBoolean(true);
+            enableSaturnMoons = prop.getBoolean(false);
             propOrder.add(prop.getName());
 
-            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableUranusMoons", true);
-            prop.comment = "Allow Uranus moons to be displayed when Uranus itself is disabled.";
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableUranusMoons", false);
+            prop.comment = "Force-enable Uranus moons when Uranus is disabled (for modpack use).";
             prop.setLanguageKey("gc.configgui.enableUranusMoons").setRequiresMcRestart(true);
-            enableUranusMoons = prop.getBoolean(true);
+            enableUranusMoons = prop.getBoolean(false);
             propOrder.add(prop.getName());
 
-            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableNeptuneMoons", true);
-            prop.comment = "Allow Neptune moons to be displayed when Neptune itself is disabled.";
+            prop = config.get(Constants.CONFIG_CATEGORY_GENERAL, "enableNeptuneMoons", false);
+            prop.comment = "Force-enable Neptune moons when Neptune is disabled (for modpack use).";
             prop.setLanguageKey("gc.configgui.enableNeptuneMoons").setRequiresMcRestart(true);
-            enableNeptuneMoons = prop.getBoolean(true);
+            enableNeptuneMoons = prop.getBoolean(false);
             propOrder.add(prop.getName());
 
             // Space Stations -----------------------------------------------------------------
