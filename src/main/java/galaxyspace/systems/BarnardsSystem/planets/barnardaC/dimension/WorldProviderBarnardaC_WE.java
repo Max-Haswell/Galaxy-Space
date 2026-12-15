@@ -129,6 +129,12 @@ public class WorldProviderBarnardaC_WE extends WE_WorldProvider{
 	public boolean hasSunset() {
 		return true;
 	}
+
+	@Override
+	public float getWindLevel() {
+		float windLevel = super.getWindLevel();
+		return this.worldObj != null && this.worldObj.isThundering() ? windLevel * 2.0F : windLevel;
+	}
 	
 	@Override 
     @SideOnly(Side.CLIENT)
