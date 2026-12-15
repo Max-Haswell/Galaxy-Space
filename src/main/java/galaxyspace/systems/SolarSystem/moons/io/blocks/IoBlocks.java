@@ -49,6 +49,7 @@ public class IoBlocks extends Block implements ITerraformableBlock, IDetectableR
         this.setStepSound(soundTypeStone);
         this.setHarvestLevel("pickaxe", 1);
         this.setBlockTextureName("dirt");
+        this.setTickRandomly(true);
         //this.setBlockTextureName(GalaxySpace.ASSET_PREFIX + ":" + "io/iogrunt");
     }
   
@@ -84,12 +85,14 @@ public class IoBlocks extends Block implements ITerraformableBlock, IDetectableR
 		if (world == null)
 			return;
 
+		int meta = world.getBlockMetadata(x, y, z);
+		if (world.getBlock(x, y, z) != this || (meta != 7 && meta != 8))
+			return;
+
 		// The geyser only reads its own block plus the blocks directly above and below it.
 		// Do not require a 33-block loaded area: that can suppress geyser updates near chunk edges.
 		if (!world.checkChunksExist(x, y - 1, z, x, y + 1, z))
 			return;
-
-		int meta = world.getBlockMetadata(x, y, z);
     	
 	    if(world.getBlock(x, y, z) == this)
 	    {

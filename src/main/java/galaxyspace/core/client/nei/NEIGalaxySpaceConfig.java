@@ -101,8 +101,11 @@ implements IConfigureNEI {
         API.registerUsageHandler((IUsageHandler)new RecyclerRecipeHandler());
         API.registerRecipeHandler((ICraftingHandler)new GSCircuitFabricatorRecipeHandler());
         API.registerUsageHandler((IUsageHandler)new GSCircuitFabricatorRecipeHandler());
-        API.registerRecipeHandler((ICraftingHandler)new RocketT2RecipeHandler());
-        API.registerUsageHandler((IUsageHandler)new RocketT2RecipeHandler());
+        if (GSConfigCore.enableAdvancedRocketCraft)
+        {
+            API.registerRecipeHandler((ICraftingHandler)new RocketT2RecipeHandler());
+            API.registerUsageHandler((IUsageHandler)new RocketT2RecipeHandler());
+        }
         API.hideItem((ItemStack)new ItemStack(GSBlocks.AdvLandingPadFull));
 
         // The compat layer returns exact metadata stacks only after a full
@@ -222,7 +225,10 @@ implements IConfigureNEI {
         this.addOxTankRecipes();
         this.addPortNuclearRecipes();
         this.addRocketT1Recipes();
-        this.addRocketT2Recipes();
+        if (GSConfigCore.enableAdvancedRocketCraft)
+        {
+            this.addRocketT2Recipes();
+        }
         HashMap<Integer, PositionedStack> input1 = new HashMap<Integer, PositionedStack>();
         input1 = new HashMap();
         input1.put(0, new PositionedStack((Object)new ItemStack(Items.diamond), 10, 22));

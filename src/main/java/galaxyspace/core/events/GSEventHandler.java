@@ -301,15 +301,18 @@ public class GSEventHandler {
 				{
 					AxisAlignedBB bb = AxisAlignedBB.getBoundingBox(event.x-1,event.y,event.z-1, event.x+1,event.y+2,event.z+1);
 					
+					// Apply thermal protection in both hot and cold dimensions, matching block-update checks.
+					float thermal = ((IGalacticraftWorldProvider)event.world.provider).getThermalLevelModifier();
+					boolean checkThermal = thermal > 1.0F || thermal < -1.0F;
 					for(ItemStack stack : OreDictionary.getOres("treeLeaves"))
 						if(i != null && i.getItem().equals(stack.getItem()))
 						{
-							if(((IGalacticraftWorldProvider)event.world.provider).getThermalLevelModifier() < -1.0F && !OxygenUtil.isAABBInBreathableAirBlock(event.world, bb, true))
+							if(checkThermal && !OxygenUtil.isAABBInBreathableAirBlock(event.world, bb, true))
 							{
 								event.entityPlayer.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.DARK_RED + StatCollector.translateToLocal("gui.message.needoxygenthermal")));				   
 								event.setCanceled(true);
 							}
-							else if(((IGalacticraftWorldProvider)event.world.provider).getThermalLevelModifier() >= -1.0F && !OxygenUtil.isAABBInBreathableAirBlock(event.world, bb, false))
+							else if(!checkThermal && !OxygenUtil.isAABBInBreathableAirBlock(event.world, bb, false))
 							{
 								event.entityPlayer.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.DARK_RED + StatCollector.translateToLocal("gui.message.needoxygen")));				   
 								event.setCanceled(true);
@@ -319,12 +322,12 @@ public class GSEventHandler {
 					for(ItemStack stack : OreDictionary.getOres("treeSapling"))
 						if(i != null && i.getItem().equals(stack.getItem()))
 						{
-							if(((IGalacticraftWorldProvider)event.world.provider).getThermalLevelModifier() < -1.0F && !OxygenUtil.isAABBInBreathableAirBlock(event.world, bb, true))
+							if(checkThermal && !OxygenUtil.isAABBInBreathableAirBlock(event.world, bb, true))
 							{
 								event.entityPlayer.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.DARK_RED + StatCollector.translateToLocal("gui.message.needoxygenthermal")));				   
 								event.setCanceled(true);
 							}
-							else if(((IGalacticraftWorldProvider)event.world.provider).getThermalLevelModifier() >= -1.0F && !OxygenUtil.isAABBInBreathableAirBlock(event.world, bb, false))
+							else if(!checkThermal && !OxygenUtil.isAABBInBreathableAirBlock(event.world, bb, false))
 							{
 								event.entityPlayer.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.DARK_RED + StatCollector.translateToLocal("gui.message.needoxygen")));				   
 								event.setCanceled(true);

@@ -343,7 +343,10 @@ public class SolarSystemBodies implements IBodiesHandler{
     	SchematicOxTankRecipe.registerRecipeWorkBench();
     	SchematicPortableNuclearRecipe.registerRecipeWorkBench();
 		SchematicTier1Recipe.registerRecipeWorkBench();
-    	SchematicTier2Recipe.registerRecipeWorkBench();
+		if (GSConfigCore.enableAdvancedRocketCraft)
+		{
+			SchematicTier2Recipe.registerRecipeWorkBench();
+		}
 
     }
 	
@@ -400,7 +403,8 @@ public class SolarSystemBodies implements IBodiesHandler{
 		BodiesData data = new BodiesData(BodiesHelper.yellow + " " + BodiesHelper.dwarf, 28.088F, 0, 999, 0, 0, false, false);
 		BodiesHelper.registerBodyWithClass(GalacticraftCore.solarSystemSol.getMainStar(), data);
 		
-		data = new BodiesData(null, BodiesHelper.calculateGravity(3.8F), 0, 6, 0.0F, 176000, false, true);
+		// The legacy providers use these directly as thermal-level modifiers.
+		data = new BodiesData(null, BodiesHelper.calculateGravity(3.8F), 0, 4.0F, 0.0F, 176000, false, true);
 		data.addItemStack(new ItemStack(GSItems.SpacesuitHelmet, 1, OreDictionary.WILDCARD_VALUE));
 		data.addItemStack(new ItemStack(GSItems.SpacesuitPlate, 1, OreDictionary.WILDCARD_VALUE));
 		data.addItemStack(new ItemStack(GSItems.SpacesuitLeg, 1, OreDictionary.WILDCARD_VALUE));
@@ -424,7 +428,7 @@ public class SolarSystemBodies implements IBodiesHandler{
 		data.addItemStack(new ItemStack(GSItems.SpacesuitBoots, 1, OreDictionary.WILDCARD_VALUE));
 		BodiesHelper.registerBody(GalacticraftCore.moonMoon, data, false);
 		
-		data = new BodiesData(null, BodiesHelper.calculateGravity(2.37F), 0, -1.5F, 0, 10000, false, true);
+		data = new BodiesData(null, BodiesHelper.calculateGravity(2.37F), 0, -4.0F, 0, 10000, false, true);
 		data.addItemStack(new ItemStack(GSItems.SpacesuitHelmet, 1, OreDictionary.WILDCARD_VALUE));
 		data.addItemStack(new ItemStack(GSItems.SpacesuitPlate, 1, OreDictionary.WILDCARD_VALUE));
 		data.addItemStack(new ItemStack(GSItems.SpacesuitLeg, 1, OreDictionary.WILDCARD_VALUE));
@@ -446,14 +450,14 @@ public class SolarSystemBodies implements IBodiesHandler{
 		data = new BodiesData(null, BodiesHelper.calculateGravity(8.547F), 100, -8, 10, 18000, false, false);		
 		registerGasGiantForMap(planetNeptune, data, GSConfigDimensions.enableNeptune, GSConfigDimensions.enableNeptuneMoons);
 	  
-	   	data = new BodiesData(null, BodiesHelper.calculateGravity(2.62F), 0, -5, 0, 98000, false, true);
+		data = new BodiesData(null, BodiesHelper.calculateGravity(2.62F), 0, -7.8F, 0, 98000, false, true);
 	   	data.addItemStack(new ItemStack(GSItems.SpacesuitHelmet, 1, OreDictionary.WILDCARD_VALUE));
 		data.addItemStack(new ItemStack(GSItems.SpacesuitPlate, 1, OreDictionary.WILDCARD_VALUE));
 		data.addItemStack(new ItemStack(GSItems.SpacesuitLeg, 1, OreDictionary.WILDCARD_VALUE));
 		data.addItemStack(new ItemStack(GSItems.SpacesuitBoots, 1, OreDictionary.WILDCARD_VALUE));
 	   	BodiesHelper.registerBody(planetPluto, data, GSConfigDimensions.enablePluto);
 	   	
-	   	data = new BodiesData(null, 0F, 0, -6, 0, 0, false, true);	
+		data = new BodiesData(null, 0F, 0, -8.2F, 0, 0, false, true);
 	   	data.addItemStack(new ItemStack(GSItems.SpacesuitHelmet, 1, OreDictionary.WILDCARD_VALUE));
 		data.addItemStack(new ItemStack(GSItems.SpacesuitPlate, 1, OreDictionary.WILDCARD_VALUE));
 		data.addItemStack(new ItemStack(GSItems.SpacesuitLeg, 1, OreDictionary.WILDCARD_VALUE));
@@ -462,34 +466,34 @@ public class SolarSystemBodies implements IBodiesHandler{
 		data.addItemStack(new ItemStack(Items.string, 16, 0));
 	   	BodiesHelper.registerBody(planetKuiperBelt, data, GSConfigDimensions.enableKuiperBelt);
 	   	
-		data = new BodiesData(null, 0.068F, 0, -1, 0, 12000, false, false);   	
+		data = new BodiesData(null, 0.068F, 0, -1.6F, 0, 12000, false, false);
 		BodiesHelper.registerBody(phobosMars, data, GSConfigDimensions.enablePhobos);
 		
 		data = new BodiesData(null, 0.064F, 0, -1, 0, 24000, false, false); 
 		BodiesHelper.registerBody(deimosMars, data, GSConfigDimensions.enableDeimos);
 		
-		data = new BodiesData(null, 0.052F, 0, 2, 0, 42000, false, true); 
+		data = new BodiesData(null, 0.052F, 0, -5.8F, 0, 42000, false, true);
 		BodiesHelper.registerBody(ioJupiter, data, shouldRegisterGasGiantMoon(GSConfigDimensions.enableJupiter, GSConfigDimensions.enableJupiterMoons, GSConfigDimensions.enableIo));
 		
-		data = new BodiesData(null, 0.062F, 0, -3, 0, 58000, false, true);		
+		data = new BodiesData(null, 0.062F, 0, -5.8F, 0, 58000, false, true);
 		BodiesHelper.registerBody(europaJupiter, data, shouldRegisterGasGiantMoon(GSConfigDimensions.enableJupiter, GSConfigDimensions.enableJupiterMoons, GSConfigDimensions.enableEuropa));
 		
-		data = new BodiesData(null, 0.057F, 0, -2, 0, 102000, false, false);		
+		data = new BodiesData(null, 0.057F, 0, -5.8F, 0, 102000, false, false);
 		BodiesHelper.registerBody(ganymedeJupiter, data, shouldRegisterGasGiantMoon(GSConfigDimensions.enableJupiter, GSConfigDimensions.enableJupiterMoons, GSConfigDimensions.enableGanymede));
 		
-		data = new BodiesData(null, 0.054F, 0, -3, 0, 154000, false, true);		
+		data = new BodiesData(null, 0.054F, 0, -5.8F, 0, 154000, false, true);
 		BodiesHelper.registerBody(callistoJupiter, data, shouldRegisterGasGiantMoon(GSConfigDimensions.enableJupiter, GSConfigDimensions.enableJupiterMoons, GSConfigDimensions.enableCallisto));
 		
-		data = new BodiesData(null, 0.058F, 0, -3, 0, 32000, false, true);		
+		data = new BodiesData(null, 0.058F, 0, -8.0F, 0, 32000, false, true);
 		BodiesHelper.registerBody(enceladusSaturn, data, shouldRegisterGasGiantMoon(GSConfigDimensions.enableSaturn, GSConfigDimensions.enableSaturnMoons, GSConfigDimensions.enableEnceladus));
 		
-		data = new BodiesData(null, 0.058F, 5, -3, 0, 105500, false, false);			
+		data = new BodiesData(null, 0.058F, 5, -5.9F, 0, 105500, false, false);
 		BodiesHelper.registerBody(titanSaturn, data, shouldRegisterGasGiantMoon(GSConfigDimensions.enableSaturn, GSConfigDimensions.enableSaturnMoons, GSConfigDimensions.enableTitan));
 		
-		data = new BodiesData(null, 0.057F, 0, -4, 0, 33500, false, true);
+		data = new BodiesData(null, 0.057F, 0, -7.2F, 0, 33500, false, true);
 		BodiesHelper.registerBody(mirandaUranus, data, shouldRegisterGasGiantMoon(GSConfigDimensions.enableUranus, GSConfigDimensions.enableUranusMoons, GSConfigDimensions.enableMiranda));
 		
-		data = new BodiesData(null, 0.052F, 0, -4, 0, 28500, false, false);
+		data = new BodiesData(null, 0.052F, 0, -7.9F, 0, 28500, false, false);
 		BodiesHelper.registerBody(tritonNeptune, data, shouldRegisterGasGiantMoon(GSConfigDimensions.enableNeptune, GSConfigDimensions.enableNeptuneMoons, GSConfigDimensions.enableTriton));
 		
 		BodiesData unreachableData = new BodiesData(null, 0F, 0, 0, 0, 0, false, false);	
