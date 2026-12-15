@@ -304,7 +304,7 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
             return result.stackSize <= this.getInventoryStackLimit() && result.stackSize <= result.getMaxStackSize();
         }
 
-        if (!existing.isItemEqual(result))
+        if (!existing.isItemEqual(result) || !ItemStack.areItemStackTagsEqual(existing, result))
         {
             return false;
         }
@@ -404,7 +404,18 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
         
         if (par1NBTTagCompound.hasKey("waterTank2"))        
         	this.waterTank2.readFromNBT(par1NBTTagCompound.getCompoundTag("waterTank2"));
-        
+
+        // Older builds accepted fluid into waterTank1, but it was never processed or drained.
+        // Move compatible legacy contents into the visible recycler tank when loading.
+        FluidStack legacyFluid = this.waterTank1.getFluid();
+        if (legacyFluid != null)
+        {
+            int transferred = this.waterTank.fill(legacyFluid.copy(), true);
+            if (transferred > 0)
+            {
+                this.waterTank1.drain(transferred, true);
+            }
+        }
     }
 
     @Override
@@ -528,18 +539,22 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
         {
             return 0;
         }
-        return this.waterTank1.fill(resource, doFill);
+        return this.waterTank.fill(resource, doFill);
     }
 
     @Override
 	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) 
 	{
+        if (from == null || resource == null || resource.amount <= 0)
+        {
+            return null;
+        }
+
     	int metaside = this.getBlockMetadata() + 2;
         int side = from.ordinal();
-        if (side == (metaside ^ 1))
+        if (side == (metaside ^ 1) && resource.isFluidEqual(this.waterTank.getFluid()))
         {
-            if (resource != null && resource.isFluidEqual(this.waterTank.getFluid()))
-                return this.waterTank.drain(resource.amount, doDrain);
+            return this.waterTank.drain(resource.amount, doDrain);
         }
 		return null;
 	}
@@ -547,6 +562,11 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
 	@Override
 	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain)
 	{
+        if (from == null || maxDrain <= 0)
+        {
+            return null;
+        }
+
 		int metaside = this.getBlockMetadata() + 2;
         int side = from.ordinal();
         if (side == (metaside ^ 1))
@@ -559,8 +579,13 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
 	@Override
     public boolean canFill(ForgeDirection from, Fluid fluid)
     {
-       // return this.waterTank1.getFluid() == null || this.waterTank1.getFluidAmount() < this.waterTank1.getCapacity();
-		return false;
+        if (from != ForgeDirection.UP || fluid == null)
+        {
+            return false;
+        }
+
+        FluidStack probe = new FluidStack(fluid, 1);
+        return FluidRegistry.getFluidName(probe) != null && this.waterTank.fill(probe, false) > 0;
     }
 
     @Override
@@ -578,17 +603,18 @@ public class TileEntityRecycler extends TileEntitySafeElectricBlockWithInventory
 	@Override
     public FluidTankInfo[] getTankInfo(ForgeDirection from)
     {
-		FluidTankInfo[] tankInfo = new FluidTankInfo[] {};
-		int metaside = this.getBlockMetadata() + 2;
-	    int side = from.ordinal();
-	    
-	    if (side == (metaside ^ 1))
-	    	tankInfo = new FluidTankInfo[] { new FluidTankInfo(this.waterTank) };
-	    
-	    else if (from.equals(ForgeDirection.UP))
-	    	tankInfo = new FluidTankInfo[] { new FluidTankInfo(this.waterTank1) };
-	    
-        return tankInfo;
+        if (from == null)
+        {
+            return new FluidTankInfo[0];
+        }
+
+        int outputSide = (this.getBlockMetadata() + 2) ^ 1;
+        if (from.ordinal() == outputSide || from == ForgeDirection.UP)
+        {
+            return new FluidTankInfo[] { new FluidTankInfo(this.waterTank) };
+        }
+
+        return new FluidTankInfo[0];
     }
 	
     public int getScaledFuelLevel(int i)

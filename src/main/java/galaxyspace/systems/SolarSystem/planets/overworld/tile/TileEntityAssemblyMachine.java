@@ -3,8 +3,6 @@ package galaxyspace.systems.SolarSystem.planets.overworld.tile;
 import cpw.mods.fml.relauncher.Side;
 import galaxyspace.systems.SolarSystem.planets.overworld.recipe.AssemberRecipes;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Random;
 import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
 import micdoodle8.mods.galacticraft.core.energy.tile.TileBaseElectricBlock;
 import micdoodle8.mods.galacticraft.core.inventory.PersistantInventoryCrafting;
@@ -36,7 +34,6 @@ public class TileEntityAssemblyMachine extends TileBaseElectricBlock implements 
    )
    public int processTicks = 0;
    private ItemStack producingStack = null;
-   private static Random randnum = new Random();
    private ItemStack[] containingItems = new ItemStack[2];
    public PersistantInventoryCrafting testCraftMatrix = new PersistantInventoryCrafting();
 
@@ -83,17 +80,24 @@ public class TileEntityAssemblyMachine extends TileBaseElectricBlock implements 
    }
 
    private boolean canCompress() {
-      ItemStack itemstack = this.producingStack;
-      if (itemstack == null) {
+      ItemStack result = this.producingStack;
+      if (result == null || result.stackSize <= 0
+            || result.stackSize > this.getInventoryStackLimit()
+            || result.stackSize > result.getMaxStackSize()) {
          return false;
-      } else if (this.containingItems[1] == null) {
-         return true;
-      } else if (this.containingItems[1] != null && !this.containingItems[1].isItemEqual(itemstack)) {
-         return false;
-      } else {
-         int result = this.containingItems[1] == null ? 0 : this.containingItems[1].stackSize + itemstack.stackSize;
-         return result <= this.getInventoryStackLimit() && result <= itemstack.getMaxStackSize();
       }
+
+      ItemStack existing = this.containingItems[1];
+      if (existing == null) {
+         return true;
+      }
+      if (!existing.isItemEqual(result) || !ItemStack.areItemStackTagsEqual(existing, result)) {
+         return false;
+      }
+
+      int combinedSize = existing.stackSize + result.stackSize;
+      return combinedSize <= this.getInventoryStackLimit()
+            && combinedSize <= existing.getMaxStackSize();
    }
 
 
@@ -423,59 +427,37 @@ public class TileEntityAssemblyMachine extends TileBaseElectricBlock implements 
    }
 
    public static boolean isItemCompressorInput(ItemStack stack) {
-      Iterator var1 = AssemberRecipes.instance.getRecipeList().iterator();
+      if (stack == null) {
+         return false;
+      }
 
-      while(true) {
-         while(var1.hasNext()) {
-            IRecipe recipe = (IRecipe)var1.next();
-            int match;
-            if (recipe instanceof ShapedRecipes) {
-               ItemStack[] var8 = ((ShapedRecipes)recipe).recipeItems;
-               int var9 = var8.length;
-
-               for(match = 0; match < var9; ++match) {
-                  ItemStack itemstack1 = var8[match];
-                  if (stack.getItem() == itemstack1.getItem() && (itemstack1.getItemDamage() == 32767 || stack.getItemDamage() == itemstack1.getItemDamage())) {
-                     return true;
-                  }
+      for (IRecipe recipe : AssemberRecipes.instance.getRecipeList()) {
+         if (recipe instanceof ShapedRecipes) {
+            for (ItemStack ingredient : ((ShapedRecipes)recipe).recipeItems) {
+               if (ingredient != null && stack.getItem() == ingredient.getItem()
+                     && (ingredient.getItemDamage() == 32767
+                     || stack.getItemDamage() == ingredient.getItemDamage())) {
+                  return true;
                }
-            } else if (recipe instanceof ShapelessOreRecipe) {
-               ArrayList<Object> required = new ArrayList(((ShapelessOreRecipe)recipe).getInput());
-               Iterator<Object> req = required.iterator();
-               match = 0;
-
-               while(true) {
-                  while(req.hasNext()) {
-                     Object next = req.next();
-                     if (next instanceof ItemStack) {
-                        if (OreDictionary.itemMatches((ItemStack)next, stack, false)) {
-                           ++match;
-                        }
-                     } else if (next instanceof ArrayList) {
-                        Iterator itr = ((ArrayList)next).iterator();
-
-                        while(itr.hasNext()) {
-                           if (OreDictionary.itemMatches((ItemStack)itr.next(), stack, false)) {
-                              ++match;
-                              break;
-                           }
-                        }
-                     }
-                  }
-
-                  if (match != 0) {
-                     if (match == 1) {
+            }
+         } else if (recipe instanceof ShapelessOreRecipe) {
+            for (Object ingredient : ((ShapelessOreRecipe)recipe).getInput()) {
+               if (ingredient instanceof ItemStack
+                     && OreDictionary.itemMatches((ItemStack)ingredient, stack, false)) {
+                  return true;
+               }
+               if (ingredient instanceof ArrayList) {
+                  for (Object alternative : (ArrayList<?>)ingredient) {
+                     if (alternative instanceof ItemStack
+                           && OreDictionary.itemMatches((ItemStack)alternative, stack, false)) {
                         return true;
                      }
-
-                     return randnum.nextInt(match) == 0;
                   }
-                  break;
                }
             }
          }
-
-         return false;
       }
+
+      return false;
    }
 }

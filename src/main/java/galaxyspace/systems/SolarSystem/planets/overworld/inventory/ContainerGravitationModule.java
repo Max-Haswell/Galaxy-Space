@@ -2,7 +2,6 @@ package galaxyspace.systems.SolarSystem.planets.overworld.inventory;
 
 import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGravitationModule;
-import micdoodle8.mods.galacticraft.api.item.IItemElectric;
 import micdoodle8.mods.galacticraft.core.energy.item.ItemElectricBase;
 import micdoodle8.mods.galacticraft.core.inventory.SlotSpecific;
 import net.minecraft.entity.player.EntityPlayer;
@@ -78,34 +77,42 @@ public class ContainerGravitationModule extends Container
             ItemStack var4 = var3.getStack();
             var2 = var4.copy();
 
-            if (par1 <= 2)
+            if (par1 < 2)
             {
-                if (!this.mergeItemStack(var4, 3, 35, true))
+                if (!this.mergeItemStack(var4, 2, this.inventorySlots.size(), true))
                 {
                     return null;
                 }
 
                 if (par1 == 1)
                 {
-                	var3.onSlotChange(var4, var2);
+                    var3.onSlotChange(var4, var2);
                 }
             }
-            else
+            else if (var4.getItem() instanceof ItemElectricBase)
             {
-                if (var4.getItem() instanceof IItemElectric)
+                if (!this.mergeItemStack(var4, 0, 1, false))
                 {
-                    if (!this.mergeItemStack(var4, 0, 1, false))
-                    {
-                        return null;
-                    }
+                    return null;
                 }
-                else if (var4.getItem() == GSItems.BasicItems && var4.getItemDamage() == 15)
+            }
+            else if (var4.getItem() == GSItems.BasicItems && var4.getItemDamage() == 15)
+            {
+                if (!this.mergeItemStack(var4, 1, 2, false))
                 {
-                    if (!this.mergeItemStack(var4, 1, 2, false))
-                    {
-                        return null;
-                    }
+                    return null;
                 }
+            }
+            else if (par1 < this.inventorySlots.size() - 9)
+            {
+                if (!this.mergeItemStack(var4, this.inventorySlots.size() - 9, this.inventorySlots.size(), false))
+                {
+                    return null;
+                }
+            }
+            else if (!this.mergeItemStack(var4, 2, this.inventorySlots.size() - 9, false))
+            {
+                return null;
             }
 
             if (var4.stackSize == 0)

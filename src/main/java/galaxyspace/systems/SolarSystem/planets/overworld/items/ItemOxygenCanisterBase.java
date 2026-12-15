@@ -75,19 +75,27 @@ public class ItemOxygenCanisterBase extends Item implements IItemOxygenSupply{
 	@Override
 	public float discharge(ItemStack itemStack, float amount)
 	{
-		
-		if(itemStack.getItemDamage() < itemStack.getMaxDamage()) {
-			itemStack.setItemDamage(itemStack.getItemDamage() + 1);
-			return this.ox_storage;
+		if (itemStack == null || itemStack.getItem() != this || Float.isNaN(amount)
+				|| amount < this.ox_storage || this.ox_storage <= 0
+				|| itemStack.getItemDamage() >= itemStack.getMaxDamage())
+		{
+			return 0.0F;
 		}
-		
-		return 0.0F;
+
+		itemStack.setItemDamage(itemStack.getItemDamage() + 1);
+		return this.ox_storage;
 	}
 
 	@Override
-	public int getOxygenStored(ItemStack par1ItemStack)
+	public int getOxygenStored(ItemStack itemStack)
 	{
-		return par1ItemStack.getMaxDamage();
+		if (itemStack == null || itemStack.getItem() != this)
+		{
+			return 0;
+		}
+
+		int damage = Math.max(0, Math.min(itemStack.getItemDamage(), itemStack.getMaxDamage()));
+		return (itemStack.getMaxDamage() - damage) * this.ox_storage;
 	}
 	
 	@SuppressWarnings({ "unchecked", "rawtypes" })

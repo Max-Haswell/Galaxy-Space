@@ -53,30 +53,39 @@ public class TileEntityOxygenFiller extends TileEntityOxygen implements IInvento
         if (!this.worldObj.isRemote)
         {
 	    	this.usingEnergy = false;
-            if (this.storedOxygen > 0 && this.hasEnoughEnergyToRun)
+            if (this.hasEnoughEnergyToRun)
             {
-            	for(int i = 1; i <= 3; i++) {
-                ItemStack tank0 = this.containingItems[i];
+                for (int i = 1; i <= 3; i++)
+                {
+                    ItemStack tank = this.containingItems[i];
+                    if (tank == null || tank.getItemDamage() <= 0)
+                    {
+                        continue;
+                    }
 
-	                if (tank0 != null)
-	                {
-	                    if (tank0.getItem() instanceof ItemOxygenCanisterBase && tank0.getItemDamage() > 0)
-	                    {
-	                    	
-	                        tank0.setItemDamage(tank0.getItemDamage() - 1);
-	                        this.storedOxygen -= ((ItemOxygenCanisterBase)tank0.getItem()).recharge(tank0);
-	                        this.usingEnergy = true;
-	                    }
-	                    
-	                    else if (tank0.getItem() instanceof ItemOxygenTank && tank0.getItemDamage() > 0)
-	                    {
-	                    	
-	                        tank0.setItemDamage(tank0.getItemDamage() - 1);
-	                        this.storedOxygen -= TANK_TRANSFER_SPEED;
-	                        this.usingEnergy = true;
-	                    }
-	                }
-            	}
+                    float oxygenUsed;
+                    if (tank.getItem() instanceof ItemOxygenCanisterBase)
+                    {
+                        oxygenUsed = ((ItemOxygenCanisterBase) tank.getItem()).recharge(tank);
+                    }
+                    else if (tank.getItem() instanceof ItemOxygenTank)
+                    {
+                        oxygenUsed = TANK_TRANSFER_SPEED;
+                    }
+                    else
+                    {
+                        continue;
+                    }
+
+                    if (oxygenUsed <= 0 || this.storedOxygen < oxygenUsed)
+                    {
+                        continue;
+                    }
+
+                    tank.setItemDamage(tank.getItemDamage() - 1);
+                    this.storedOxygen = Math.max(0, this.storedOxygen - oxygenUsed);
+                    this.usingEnergy = true;
+                }
             }
         }
     }
@@ -255,9 +264,9 @@ public class TileEntityOxygenFiller extends TileEntityOxygen implements IInvento
             switch (slotID)
             {
 	            case 1:
-	            case 2:
-	            case 3:
-            		return itemstack.getItemDamage() > 1;
+            case 2:
+            case 3:
+                return itemstack.getItemDamage() > 0;
             	case 0:
             		return !ItemElectricBase.isElectricItemEmpty(itemstack);            
             	default:
@@ -301,7 +310,8 @@ public class TileEntityOxygenFiller extends TileEntityOxygen implements IInvento
         case 1:
         case 2:
         case 3:
-        	return itemstack.getItem() instanceof IItemOxygenSupply;
+            return itemstack.getItem() instanceof ItemOxygenCanisterBase
+                    || itemstack.getItem() instanceof ItemOxygenTank;
         }
 
         return false;

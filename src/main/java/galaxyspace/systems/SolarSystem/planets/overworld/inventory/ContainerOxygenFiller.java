@@ -1,9 +1,8 @@
 package galaxyspace.systems.SolarSystem.planets.overworld.inventory;
 
+import galaxyspace.systems.SolarSystem.planets.overworld.items.ItemOxygenCanisterBase;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityOxygenFiller;
-import micdoodle8.mods.galacticraft.api.item.IItemElectric;
 import micdoodle8.mods.galacticraft.api.item.IItemElectricBase;
-import micdoodle8.mods.galacticraft.api.item.IItemOxygenSupply;
 import micdoodle8.mods.galacticraft.core.inventory.SlotSpecific;
 import micdoodle8.mods.galacticraft.core.items.ItemOxygenTank;
 import net.minecraft.entity.player.EntityPlayer;
@@ -24,7 +23,11 @@ public class ContainerOxygenFiller extends Container
 
         for (var3 = 0; var3 < 3; ++var3)
         {
-        	this.addSlotToContainer(new SlotSpecific(compressor, 1 + var3, var3 * 35 + 45, 35, IItemOxygenSupply.class, ItemOxygenTank.class));
+            this.addSlotToContainer(new SlotSpecific(compressor, 1 + var3, var3 * 35 + 45, 35, ItemOxygenCanisterBase.class, ItemOxygenTank.class));
+        }
+
+        for (var3 = 0; var3 < 3; ++var3)
+        {
             for (int var4 = 0; var4 < 9; ++var4)
             {
                 this.addSlotToContainer(new Slot(par1InventoryPlayer, var4 + var3 * 9 + 9, 8 + var4 * 18, 127 + var3 * 18));
@@ -62,7 +65,7 @@ public class ContainerOxygenFiller extends Container
             final ItemStack stack = slot.getStack();
             var2 = stack.copy();
 
-            if (par1 < 3)
+            if (par1 < 4)
             {
                 if (!this.mergeItemStack(stack, b - 36, b, true))
                 {
@@ -78,7 +81,8 @@ public class ContainerOxygenFiller extends Container
                         return null;
                     }
                 }
-                else if ((stack.getItem() instanceof IItemOxygenSupply && stack.getItemDamage() > 0) || (stack.getItem() instanceof ItemOxygenTank && stack.getItemDamage() > 0))
+                else if ((stack.getItem() instanceof ItemOxygenCanisterBase || stack.getItem() instanceof ItemOxygenTank)
+                        && stack.getItemDamage() > 0)
                 {
                     if (!this.mergeItemStack(stack, 1, 4, false))
                     {

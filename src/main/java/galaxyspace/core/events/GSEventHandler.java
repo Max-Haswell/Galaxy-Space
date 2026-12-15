@@ -822,9 +822,9 @@ public class GSEventHandler {
 				
 				for(int i = 2; i <= 3; i++)
 				{
+					IAttribute tank = i == 2 ? GSAttributePlayer.OXTANKS_LEFT : GSAttributePlayer.OXTANKS_RIGHT;
 					if(inv.getStackInSlot(i) != null)
 					{
-						IAttribute tank = i == 2 ? GSAttributePlayer.OXTANKS_LEFT : GSAttributePlayer.OXTANKS_RIGHT; 
 						
 						if(inv.getStackInSlot(i).getItem() instanceof ItemGSOxygenTank)
 						{		
@@ -842,9 +842,13 @@ public class GSEventHandler {
 							}
 						}
 						else player.getEntityAttribute(tank).setBaseValue(0);
+						}
+						else
+						{
+							player.getEntityAttribute(tank).setBaseValue(0);
+						}
 					}
-				}
-				/*
+					/*
 				//-----------------------------------------------------------------------------------------------
 				if(inv.getStackInSlot(2) != null)
 				{
