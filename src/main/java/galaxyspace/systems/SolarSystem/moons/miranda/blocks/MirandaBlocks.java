@@ -15,6 +15,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
@@ -28,8 +29,17 @@ public class MirandaBlocks extends Block implements ITerraformableBlock, IDetect
 		"MirandaStone",
 		"MirandaIronOre",
 		"MirandaDolomiteOre",
+		"MirandaDiamondOre",
+		"MirandaQuartzOre",
 		"MirandaCobaltOre",
-		"MirandaNickelOre"
+		"MirandaNickelOre",
+		"MirandaGrunt2",
+		"MirandaGrunt3",
+		"MirandaSubGrunt2",
+		"MirandaSubGrunt3",
+		"MirandaStone2",
+		"MirandaStone3",
+		"MirandaIce"
 	};
 
 	private static final String[] textureNames = new String[] {
@@ -38,8 +48,17 @@ public class MirandaBlocks extends Block implements ITerraformableBlock, IDetect
 		"mirandastone",
 		"mirandaironore",
 		"mirandadolomiteore",
+		"miranda_diamond_ore",
+		"miranda_quartz_ore",
 		"miranda_cobalt_ore",
-		"miranda_nickel_ore"
+		"miranda_nickel_ore",
+		"miranda_grunt_2",
+		"miranda_grunt_3",
+		"miranda_subgrunt_2",
+		"miranda_subgrunt_3",
+		"miranda_stone_2",
+		"miranda_stone_3",
+		"miranda_ice"
 	};
 	
 	protected IIcon[] textures = new IIcon[this.metadata.length];
@@ -69,7 +88,7 @@ public class MirandaBlocks extends Block implements ITerraformableBlock, IDetect
     
     @Override
     public int damageDropped(int metadata) {
-        return metadata;
+        return metadata == 5 || metadata == 6 ? 0 : metadata;
     }
     
     @Override
@@ -117,20 +136,31 @@ public class MirandaBlocks extends Block implements ITerraformableBlock, IDetect
 	}
     
     @Override
-    public Item getItemDropped(int meta, Random random, int par3)
+    public Item getItemDropped(int meta, Random random, int fortune)
     {
-    	return meta == 4 ? GSItems.BasicItems : Item.getItemFromBlock(this);
+        switch (meta)
+        {
+            case 4:
+                return GSItems.BasicItems;
+            case 5:
+                return Items.diamond;
+            case 6:
+                return Items.quartz;
+            case 15:
+                return null;
+            default:
+                return Item.getItemFromBlock(this);
+        }
     }
 
     @Override
     public int quantityDropped(int meta, int fortune, Random random)
     {
-        return  meta == 4 ? 1 + random.nextInt(2) : 1;
+        return meta == 4 ? 1 + random.nextInt(2) : 1;
     }
 
 	@Override
 	public boolean isValueable(int metadata) {
-		if(metadata == 3 || metadata == 4 || metadata == 5 || metadata == 6) return true;
-		return false;
+		return metadata >= 3 && metadata <= 8;
 	}
 }

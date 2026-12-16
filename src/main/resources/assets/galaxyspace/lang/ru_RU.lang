@@ -184,8 +184,17 @@ tile.MirandaSubGrunt.name=Подповерхностный Грунт Миран
 tile.MirandaStone.name=Камень Миранды
 tile.MirandaIronOre.name=Железная Руда
 tile.MirandaDolomiteOre.name=Доломитовая Руда
+tile.MirandaDiamondOre.name=Алмазная руда Миранды
+tile.MirandaQuartzOre.name=Кварцевая руда Миранды
 tile.MirandaCobaltOre.name=Кобальтовая руда Миранды
 tile.MirandaNickelOre.name=Никелевая руда Миранды
+tile.MirandaGrunt2.name=Поверхностный грунт Миранды 2
+tile.MirandaGrunt3.name=Поверхностный грунт Миранды 3
+tile.MirandaSubGrunt2.name=Подповерхностный грунт Миранды 2
+tile.MirandaSubGrunt3.name=Подповерхностный грунт Миранды 3
+tile.MirandaStone2.name=Камень Миранды 2
+tile.MirandaStone3.name=Камень Миранды 3
+tile.MirandaIce.name=Лёд Миранды
 
 tile.TritonGrunt.name=Поверхностный Грунт Тритона
 tile.TritonGrunt_1.name=Поверхностный Грунт Тритона

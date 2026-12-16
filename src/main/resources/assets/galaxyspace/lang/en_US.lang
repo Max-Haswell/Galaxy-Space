@@ -184,8 +184,17 @@ tile.MirandaSubGrunt.name=Miranda Subsurface Grunt
 tile.MirandaStone.name=Miranda Stone
 tile.MirandaIronOre.name=Iron Ore
 tile.MirandaDolomiteOre.name=Dolomite Ore
+tile.MirandaDiamondOre.name=Miranda Diamond Ore
+tile.MirandaQuartzOre.name=Miranda Quartz Ore
 tile.MirandaCobaltOre.name=Miranda Cobalt Ore
 tile.MirandaNickelOre.name=Miranda Nickel Ore
+tile.MirandaGrunt2.name=Miranda Surface Grunt 2
+tile.MirandaGrunt3.name=Miranda Surface Grunt 3
+tile.MirandaSubGrunt2.name=Miranda Subsurface Grunt 2
+tile.MirandaSubGrunt3.name=Miranda Subsurface Grunt 3
+tile.MirandaStone2.name=Miranda Stone 2
+tile.MirandaStone3.name=Miranda Stone 3
+tile.MirandaIce.name=Miranda Ice
 
 tile.TritonGrunt.name=Triton Surface Grunt
 tile.TritonGrunt_1.name=Triton Surface Grunt
