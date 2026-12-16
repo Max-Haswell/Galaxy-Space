@@ -565,7 +565,7 @@ gui.message.needoxygenthermal=Oxygen and thermal control is necessary to perform
 gui.message.needoxygen.food=Oxygen is required to use traditional food. You can use canned food instead.
 gui.message.needoxygenandthermal.food=Oxygen and thermal control is necessary to use earth food!
 
-gui.message.younothaveradiation=You not have Solar Radiaton!
+gui.message.younothaveradiation=You don't have solar radiation! That's a good thing!
 gui.message.cooling=Cooling
 gui.message.active_pressure_shield.name=Atmospheric pressure shield is currently active.
 
