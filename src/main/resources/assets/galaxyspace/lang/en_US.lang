@@ -332,7 +332,7 @@ tile.T4Chest.name=Treasure Chest Tier 4
 tile.T5Chest.name=Treasure Chest Tier 5
 
 tile.tier4chest.description=Tier 4 treasure chests generate in Ceres dungeons. They can be opened after the final boss is defeated.
-tile.tier5chest.description=Treasure Chests 5th tier will be generated at Io. Available to open after kill the final boss.
+tile.tier5chest.description=Tier 5 treasure chests generate in Io dungeons. They can be opened after the final boss is defeated.
 
 |/////////////////////////////////////////|
 #|||||||||||||||||Items||||||||||||||||||||
