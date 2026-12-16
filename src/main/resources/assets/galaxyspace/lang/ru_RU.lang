@@ -692,6 +692,7 @@ gui.quantbow.desc1=Имеет х1.5 прочность. Урон х2.
 gui.quantbow.desc2=Зажигательные стрелы.
 
 gui.status.nowind.name=Нет ветра!
+gui.message.nowind.cant_place=Здесь нет ветра, поэтому генератор нельзя разместить.
 gui.gravity.radius.name=Радиус действия:
 gui.gravity.strength.name=Сила гравитации:
 

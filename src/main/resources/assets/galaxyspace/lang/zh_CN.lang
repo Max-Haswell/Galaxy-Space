@@ -407,6 +407,7 @@ gui.warning.atmosphericPressure=高压！
 gui.warning.solarRadiation=高辐射剂量!
 gui.status.nowind.name=没有风!
 gui.message.needfrequencyModule=嗨!我需要频率模块!
+gui.message.nowind.cant_place=这里没有风，无法放置这种发电机。
 gui.message.needoxygen=需要氧气来完成行动!
 gui.message.needoxygenthermal=需要氧气和温度控制来完成行动!
 gui.message.needoxygen.food=需要氧气来食用地球食物!

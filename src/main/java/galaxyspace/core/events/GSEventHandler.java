@@ -51,9 +51,11 @@ import galaxyspace.systems.SolarSystem.planets.overworld.items.tools.ItemAncient
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityGravitationModule;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityRadiationStabiliser;
 import galaxyspace.systems.TCetiSystem.planets.tcetiF.dimension.WorldProviderTCetiF;
+import ic2.api.item.IC2Items;
 import micdoodle8.mods.galacticraft.api.event.ZeroGravityEvent;
 import micdoodle8.mods.galacticraft.api.event.oxygen.GCCoreOxygenSuffocationEvent;
 import micdoodle8.mods.galacticraft.api.event.wgen.GCCoreEventPopulate;
+import micdoodle8.mods.galacticraft.api.galaxies.CelestialBody;
 import micdoodle8.mods.galacticraft.api.inventory.AccessInventoryGC;
 import micdoodle8.mods.galacticraft.api.inventory.IInventoryGC;
 import micdoodle8.mods.galacticraft.api.recipe.ISchematicPage;
@@ -251,6 +253,32 @@ public class GSEventHandler {
 		{
 			event.setCanceled(true);
 			return;
+		}
+
+		// IC2 wind generators cannot be placed in airless dimensions with no wind.
+		// Use the local IC2 API to identify the generator item, then check both
+		// metadata variants used by IC2 (ordinary and advanced wind generators).
+		if (!event.isCanceled() && !event.world.isRemote && event.action == Action.RIGHT_CLICK_BLOCK
+				&& i != null && (i.getItemDamage() == 11 || i.getItemDamage() == 21)
+				&& CompatibilityManager.isIc2Loaded()
+				&& event.world.provider instanceof IGalacticraftWorldProvider)
+		{
+			Block clickedBlock = event.world.getBlock(event.x, event.y, event.z);
+			int clickedMeta = event.world.getBlockMetadata(event.x, event.y, event.z);
+			IGalacticraftWorldProvider provider = (IGalacticraftWorldProvider) event.world.provider;
+			CelestialBody celestialBody = provider.getCelestialBody();
+			if (!clickedBlock.hasTileEntity(clickedMeta) && celestialBody != null
+					&& celestialBody.atmosphere.isEmpty() && provider.getWindLevel() <= 0.0F)
+			{
+				ItemStack windMill = IC2Items.getItem("windMill");
+				if (windMill != null && i.getItem() == windMill.getItem())
+				{
+					event.setCanceled(true);
+					event.entityPlayer.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.DARK_RED
+							+ StatCollector.translateToLocal("gui.message.nowind.cant_place")));
+					return;
+				}
+			}
 		}
 
 		if(i != null && (event.action == event.action.RIGHT_CLICK_BLOCK || event.action == event.action.RIGHT_CLICK_AIR) && !event.world.isRemote) 

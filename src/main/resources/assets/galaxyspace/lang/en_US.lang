@@ -575,6 +575,7 @@ gui.status.nowatergenerator.name=No Heavy Water
 gui.warning.atmosphericPressure=High atmospheric pressure!
 gui.warning.solarRadiation=High radiation level!
 gui.status.nowind.name=No Wind
+gui.message.nowind.cant_place=No wind is available here; this generator cannot be placed.
 gui.message.needfrequencyModule=Hey! I need have Frequency Module!
 
 gui.message.needoxygen=Oxygen is required to perform this action.

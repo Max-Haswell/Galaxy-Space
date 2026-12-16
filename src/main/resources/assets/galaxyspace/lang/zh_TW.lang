@@ -405,6 +405,7 @@ gui.message.water.name=水
 gui.status.nofuelgenerator.name=沒有燃料
 gui.warning.atmosphericPressure=高壓！
 gui.message.biofuel.name=有機燃料
+gui.message.nowind.cant_place=這裡沒有風，無法放置此發電機。
 
 gui.quantbow.desc1=1.5倍耐久和2倍的傷害！
 gui.quantbow.desc2=火矢

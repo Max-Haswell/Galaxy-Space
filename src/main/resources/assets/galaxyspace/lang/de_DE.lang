@@ -396,3 +396,4 @@ galaxyspace.modinfo.authors=Autoren: %s
 galaxyspace.modinfo.url=URL: %s
 galaxyspace.modinfo.no_children=Keine Untermods für diese Mod
 galaxyspace.modinfo.children=Untermods: %s
+gui.message.nowind.cant_place=Hier gibt es keinen Wind; dieser Generator kann nicht platziert werden.
