@@ -536,7 +536,7 @@ gui.trade=Alien Trader
 
 gui.thermal2.desc1=Keeps heat in conditions from -80C to +80C surface.
 gui.bonemeal.desc=It seems that this item works similarly to bone meal.
-gui.schematicbox.desc=Contains basic schemes for rockets.
+gui.schematicbox.desc=Contains basic rocket schematics. Right-click to open it.
 
 gui.spacesuit.desc=High-strength suit. It stabilizes atmospheric pressure and protects against solar radiation.
 gui.spacesuit_helmet.desc=The helmet allows you to stay underwater longer.
