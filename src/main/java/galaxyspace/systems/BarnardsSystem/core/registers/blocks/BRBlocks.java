@@ -77,6 +77,7 @@ public class BRBlocks {
         OreDictionary.registerOre("oreCobalt", new ItemStack(BarnardaCOres, 1, 11));
         OreDictionary.registerOre("oreNickel", new ItemStack(BarnardaCOres, 1, 12));
 
+        OreDictionary.registerOre("stone", new ItemStack(BarnardaC1Blocks, 1, Barnarda_C1_Blocks.STONE));
         OreDictionary.registerOre("oreOnyx", new ItemStack(BarnardaC1Blocks, 1, Barnarda_C1_Blocks.ONYX_ORE));
         OreDictionary.registerOre("oreIron", new ItemStack(BarnardaC1Blocks, 1, Barnarda_C1_Blocks.IRON_ORE));
         OreDictionary.registerOre("oreCopper", new ItemStack(BarnardaC1Blocks, 1, Barnarda_C1_Blocks.COPPER_ORE));
