@@ -28,7 +28,8 @@ public class MirandaBlocks extends Block implements ITerraformableBlock, IDetect
 		"MirandaStone",
 		"MirandaIronOre",
 		"MirandaDolomiteOre",
-		"MirandaCobaltOre"
+		"MirandaCobaltOre",
+		"MirandaNickelOre"
 	};
 
 	private static final String[] textureNames = new String[] {
@@ -37,7 +38,8 @@ public class MirandaBlocks extends Block implements ITerraformableBlock, IDetect
 		"mirandastone",
 		"mirandaironore",
 		"mirandadolomiteore",
-		"miranda_cobalt_ore"
+		"miranda_cobalt_ore",
+		"miranda_nickel_ore"
 	};
 	
 	protected IIcon[] textures = new IIcon[this.metadata.length];
@@ -128,7 +130,7 @@ public class MirandaBlocks extends Block implements ITerraformableBlock, IDetect
 
 	@Override
 	public boolean isValueable(int metadata) {
-		if(metadata == 3 || metadata == 4 || metadata == 5) return true;
+		if(metadata == 3 || metadata == 4 || metadata == 5 || metadata == 6) return true;
 		return false;
 	}
 }

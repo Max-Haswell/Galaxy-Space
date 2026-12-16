@@ -15,5 +15,6 @@ public class CraftingRecipesMiranda {
 	private static void addBlockSmelting() {
 		GameRegistry.addSmelting(new ItemStack(GSBlocks.MirandaBlocks, 1, 3), new ItemStack(Items.iron_ingot, 1, 0), 1.0F);
 		GameRegistry.addSmelting(new ItemStack(GSBlocks.MirandaBlocks, 1, 5), new ItemStack(GSItems.Ingots, 1, 0), 1.0F);
+		GameRegistry.addSmelting(new ItemStack(GSBlocks.MirandaBlocks, 1, 6), new ItemStack(GSItems.Ingots, 1, 2), 1.0F);
 	}
 }
