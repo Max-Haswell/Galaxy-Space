@@ -538,7 +538,7 @@ gui.thermal2.desc1=Keeps heat in conditions from -80C to +80C surface.
 gui.bonemeal.desc=It seems that this item works similarly to bone meal.
 gui.schematicbox.desc=Contains basic schemes for rockets.
 
-gui.spacesuit.desc=High strength suit. It stabilizes atmospheric pressure and add protect from solar radiation.
+gui.spacesuit.desc=High-strength suit. It stabilizes atmospheric pressure and protects against solar radiation.
 gui.spacesuit_helmet.desc=Helmet allows for longer under water.
 
 gui.module_expander.desc=Slot for the Expander Module. Increases the range of the magnetic field.
