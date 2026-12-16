@@ -693,7 +693,6 @@ gui.ancient_sword_3=In charge mode and blocking throws enemy a small distance an
 gui.quantbow.desc1=x1.5 Durability and x2 Damage!
 gui.quantbow.desc2=Fiery Arrows
 
-gui.status.nowind.name=No Wind
 gui.gravity.radius.name=Working area:
 gui.gravity.strength.name=Gravity strength:
 
