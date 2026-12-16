@@ -10,13 +10,19 @@ import galaxyspace.core.hooklib.asm.ReturnCondition;
 import galaxyspace.core.registers.fluids.GSFluids;
 import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.core.util.GSDungeonLoot;
+import micdoodle8.mods.galacticraft.api.entity.IDockable;
+import micdoodle8.mods.galacticraft.api.prefab.entity.EntityAutoRocket;
+import micdoodle8.mods.galacticraft.api.tile.IFuelDock;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
 import micdoodle8.mods.galacticraft.core.items.GCItems;
 import micdoodle8.mods.galacticraft.core.util.FluidUtil;
 import micdoodle8.mods.galacticraft.planets.asteroids.dimension.WorldProviderAsteroids;
 import micdoodle8.mods.galacticraft.planets.mars.entities.EntityCreeperBoss;
+import micdoodle8.mods.galacticraft.planets.mars.tile.TileEntityLaunchController;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fluids.FluidStack;
@@ -96,5 +102,29 @@ public class GSHooksManager {
     public static float getGravity(WorldProviderAsteroids provider)
     {
         return GSConfigCore.enableZeroGravityOnAsteroids ? 0.0058F : 0.072F;
+    }
+
+    // Treat any Galacticraft fuel dock as a valid launch-controller pad. This
+    // keeps vanilla landing pads working while allowing GalaxySpace's advanced pad.
+    @Hook(returnCondition = ReturnCondition.ALWAYS)
+    public static boolean canAttachToLandingPad(TileEntityLaunchController controller, IBlockAccess world,
+            int x, int y, int z)
+    {
+        TileEntity pad = world.getTileEntity(x, y, z);
+        return pad instanceof IFuelDock;
+    }
+
+    // The stock controller only updates rockets attached to TileEntityLandingPad.
+    // IFuelDock is the shared API contract and also covers the advanced pad.
+    @Hook(returnCondition = ReturnCondition.ALWAYS)
+    public static void updateRocketOnDockSettings(TileEntityLaunchController controller)
+    {
+        if (controller.attachedDock instanceof IFuelDock) {
+            IFuelDock pad = (IFuelDock)controller.attachedDock;
+            IDockable rocket = pad.getDockedEntity();
+            if (rocket instanceof EntityAutoRocket) {
+                ((EntityAutoRocket)rocket).updateControllerSettings(pad);
+            }
+        }
     }
 }
