@@ -635,7 +635,8 @@ public class GSEventHandler {
 	{
 		World world = event.world;
 		MovingObjectPosition pos = event.target;
-		if (pos == null || pos.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK)
+		if (world == null || event.current == null || pos == null
+				|| pos.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK)
 		{
 			return;
 		}
@@ -765,7 +766,8 @@ public class GSEventHandler {
 					&& (world.provider instanceof WorldProviderTitan || world.provider instanceof WorldProviderTitan_WE)
 					&& world.isRaining()
 					&& !this.getProtectArmor(player)
-					&& world.canBlockSeeTheSky((int) player.posX, (int) player.posY, (int) player.posZ))
+					&& world.canBlockSeeTheSky(MathHelper.floor_double(player.posX),
+							MathHelper.floor_double(player.posY), MathHelper.floor_double(player.posZ)))
 			{
 				player.attackEntityFrom(GSDamageSource.acid, 0.5F * GSConfigCore.toxicRainDamageRate);
 			}
