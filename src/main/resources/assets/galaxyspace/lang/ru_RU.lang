@@ -196,6 +196,12 @@ tile.MirandaStone2.name=Камень Миранды 2
 tile.MirandaStone3.name=Камень Миранды 3
 tile.MirandaIce.name=Лёд Миранды
 
+tile.PhobosRegolite.name=Реголит Фобоса
+tile.PhobosIronOre.name=Железная руда Фобоса
+tile.PhobosMeteoricIronOre.name=Метеоритное железо Фобоса
+tile.PhobosNickelOre.name=Никелевая руда Фобоса
+tile.PhobosDeshOre.name=Руда дэша Фобоса
+
 tile.TritonGrunt.name=Поверхностный Грунт Тритона
 tile.TritonGrunt_1.name=Поверхностный Грунт Тритона
 tile.TritonSubGrunt.name=Подповерхностный Грунт Тритона

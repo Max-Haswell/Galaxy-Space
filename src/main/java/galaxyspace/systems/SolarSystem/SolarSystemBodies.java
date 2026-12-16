@@ -27,6 +27,8 @@ import galaxyspace.systems.SolarSystem.moons.io.dimension.WorldProviderIo;
 import galaxyspace.systems.SolarSystem.moons.io.recipe.CraftingRecipesIo;
 import galaxyspace.systems.SolarSystem.moons.miranda.dimension.WorldProviderMiranda;
 import galaxyspace.systems.SolarSystem.moons.miranda.recipe.CraftingRecipesMiranda;
+import galaxyspace.systems.SolarSystem.moons.phobos.dimension.WorldProviderPhobos;
+import galaxyspace.systems.SolarSystem.moons.phobos.recipe.CraftingRecipesPhobos;
 import galaxyspace.systems.SolarSystem.moons.titan.dimension.WorldProviderTitan;
 import galaxyspace.systems.SolarSystem.moons.titan.dimension.WorldProviderTitan_WE;
 import galaxyspace.systems.SolarSystem.moons.triton.dimension.WorldProviderTriton;
@@ -193,7 +195,7 @@ public class SolarSystemBodies implements IBodiesHandler{
 		planetKuiperBelt = (Planet) BodiesHelper.registerPlanet(sol,"kuiperbelt", GalaxySpace.ASSET_PREFIX, WorldProviderKuiper.class, GSConfigDimensions.dimensionIDKuiperBelt, 8, 1.5F, 0.5F, 3.25F, 300.0F).setRingColorRGB(1.1F, 0.0F, 0.0F);;	
 		// --------------------------------------------
 		// Moons --------------------------------------
-		phobosMars = (Moon) BodiesHelper.registerMoon(GSConfigCore.enableGCMars ? MarsModule.planetMars : planetMars, "phobos", GalaxySpace.ASSET_PREFIX, null, GSConfigDimensions.dimensionIDPhobos, 2, 1.0F, 0.0017F, 8.0F, 100F);
+		phobosMars = (Moon) BodiesHelper.registerMoon(GSConfigCore.enableGCMars ? MarsModule.planetMars : planetMars, "phobos", GalaxySpace.ASSET_PREFIX, WorldProviderPhobos.class, GSConfigDimensions.dimensionIDPhobos, 2, 1.0F, 0.0017F, 8.0F, 100F);
 		deimosMars = (Moon) BodiesHelper.registerMoon(GSConfigCore.enableGCMars ? MarsModule.planetMars : planetMars, "deimos", GalaxySpace.ASSET_PREFIX, null, -1, -1, 1.0F, 0.0017F, 16.0F, 300F);
 	
 		ioJupiter = (Moon) BodiesHelper.registerMoon(planetJupiter, "io", GalaxySpace.ASSET_PREFIX, WorldProviderIo.class, GSConfigDimensions.dimensionIDIo, 3, 1.0F, 0.0017F, 10.0F, 50F);
@@ -525,7 +527,7 @@ public class SolarSystemBodies implements IBodiesHandler{
 		GalacticraftRegistry.registerTeleportType(WorldProviderMakemake.class, new TeleportTypeMakemake());*/
 		//GalacticraftRegistry.registerTeleportType(WorldProviderEris.class, new TeleportTypeEris());
 		
-		//GalacticraftRegistry.registerTeleportType(WorldProviderPhobos.class, new WorldProviderPhobos());
+		GalacticraftRegistry.registerTeleportType(WorldProviderPhobos.class, new WorldProviderPhobos());
 		//GalacticraftRegistry.registerTeleportType(WorldProviderDeimos.class, new WorldProviderDeimos());
 		
 		GalacticraftRegistry.registerTeleportType(WorldProviderIo.class, new WorldProviderIo());		
@@ -582,6 +584,7 @@ public class SolarSystemBodies implements IBodiesHandler{
     	CraftingRecipesGanymede.loadRecipes();
     	CraftingRecipesEnceladus.loadRecipes();
     	CraftingRecipesMiranda.loadRecipes();
+		CraftingRecipesPhobos.loadRecipes();
     	CraftingRecipesTriton.loadRecipes();
     	
 	}

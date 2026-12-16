@@ -1,32 +1,16 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  cpw.mods.fml.relauncher.Side
- *  cpw.mods.fml.relauncher.SideOnly
- *  micdoodle8.mods.galacticraft.api.block.IDetectableResource
- *  micdoodle8.mods.galacticraft.api.block.ITerraformableBlock
- *  micdoodle8.mods.galacticraft.planets.mars.items.MarsItems
- *  net.minecraft.block.Block
- *  net.minecraft.block.material.Material
- *  net.minecraft.client.renderer.texture.IIconRegister
- *  net.minecraft.creativetab.CreativeTabs
- *  net.minecraft.entity.EntityLivingBase
- *  net.minecraft.item.Item
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.IIcon
- *  net.minecraft.world.World
- */
 package galaxyspace.systems.SolarSystem.moons.phobos.blocks;
+
+import java.util.List;
+import java.util.Random;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import galaxyspace.GalaxySpace;
 import galaxyspace.core.util.GSCreativeTabs;
-import java.util.List;
-import java.util.Random;
 import micdoodle8.mods.galacticraft.api.block.IDetectableResource;
 import micdoodle8.mods.galacticraft.api.block.ITerraformableBlock;
+import micdoodle8.mods.galacticraft.core.items.GCItems;
+import micdoodle8.mods.galacticraft.planets.asteroids.items.AsteroidsItems;
 import micdoodle8.mods.galacticraft.planets.mars.items.MarsItems;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -38,76 +22,150 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
-public class PhobosBlocks
-extends Block
-implements ITerraformableBlock,
-IDetectableResource {
-    public static String[] metadata = new String[]{"PhobosGrunt", "PhobosSubGrunt", "PhobosStone"};
+public class PhobosBlocks extends Block implements ITerraformableBlock, IDetectableResource
+{
+    public static final String[] metadata = new String[] {
+            "PhobosRegolite",
+            "PhobosStone",
+            "PhobosIronOre",
+            "PhobosMeteoricIronOre",
+            "PhobosNickelOre",
+            "PhobosDeshOre"
+    };
+
+    private static final String[] textureNames = new String[] {
+            "phobos_regolite",
+            "phobos_stone",
+            "phobos_iron_ore",
+            "phobos_meteoriciron_ore",
+            "phobos_nickel_ore",
+            "phobos_desh_ore"
+    };
+
     protected IIcon[] textures = new IIcon[metadata.length];
 
-    public PhobosBlocks() {
+    public PhobosBlocks()
+    {
         super(Material.rock);
-        this.setBlockName("PhobosRock");
-        this.setHardness(2.0f);
-        this.setHarvestLevel("pickaxe", 2);
+        this.setBlockName("PhobosBlocks");
+        this.setHardness(1.0F);
+        this.setStepSound(soundTypeStone);
+        this.setHarvestLevel("shovel", 1, 0);
+        this.setHarvestLevel("pickaxe", 2, 1);
+        this.setHarvestLevel("pickaxe", 2, 2);
+        this.setHarvestLevel("pickaxe", 3, 3);
+        this.setHarvestLevel("pickaxe", 2, 4);
+        this.setHarvestLevel("pickaxe", 3, 5);
         this.setBlockTextureName("dirt");
     }
 
-    @SideOnly(value=Side.CLIENT)
-    public CreativeTabs getCreativeTabToDisplayOn() {
+    @Override
+    @SideOnly(Side.CLIENT)
+    public CreativeTabs getCreativeTabToDisplayOn()
+    {
         return GSCreativeTabs.GSBlocksTab;
     }
 
-    public boolean isTerraformable(World world, int x, int y, int z) {
-        return true;
+    @Override
+    public boolean isTerraformable(World world, int x, int y, int z)
+    {
+        return false;
     }
 
-    public int getDamageValue(World world, int x, int y, int z) {
+    @Override
+    public int getDamageValue(World world, int x, int y, int z)
+    {
         return world.getBlockMetadata(x, y, z);
     }
 
-    public int damageDropped(int metadata) {
-        if (metadata == 3) {
-            return 0;
+    @Override
+    public int damageDropped(int metadata)
+    {
+        switch (metadata)
+        {
+            case 2:
+                return 3;
+            case 3:
+            case 5:
+                return 0;
+            default:
+                return metadata;
         }
-        return metadata;
     }
 
-    public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase entity, ItemStack is) {
-        world.setBlockMetadataWithNotify(x, y, z, is.getItemDamage(), 3);
+    @Override
+    public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase entity, ItemStack stack)
+    {
+        world.setBlockMetadataWithNotify(x, y, z, stack.getItemDamage(), 3);
     }
 
-    public void registerBlockIcons(IIconRegister iconRegister) {
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void registerBlockIcons(IIconRegister iconRegister)
+    {
         super.registerBlockIcons(iconRegister);
-        this.textures[0] = iconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":solarsystem/phobos/phobosgrunt");
-        this.textures[1] = iconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":solarsystem/phobos/phobossubgrunt");
-        this.textures[2] = iconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":solarsystem/phobos/phobosstone");
+        for (int meta = 0; meta < this.textureNames.length; meta++)
+        {
+            this.textures[meta] = iconRegister.registerIcon(
+                    GalaxySpace.ASSET_PREFIX + ":solarsystem/phobos/" + this.textureNames[meta]);
+        }
     }
 
-    @SideOnly(value=Side.CLIENT)
-    public IIcon getIcon(int side, int meta) {
-        if (meta < 0 || meta >= this.textures.length) {
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIcon(int side, int meta)
+    {
+        if (meta < 0 || meta >= this.textures.length)
+        {
             return this.textures[0];
         }
         return this.textures[meta];
     }
 
-    public void getSubBlocks(Item block, CreativeTabs creativeTabs, List list) {
-        for (int i = 0; i < this.textures.length; ++i) {
-            list.add(new ItemStack(block, 1, i));
+    @Override
+    @SuppressWarnings({ "rawtypes", "unchecked" })
+    public void getSubBlocks(Item block, CreativeTabs creativeTabs, List list)
+    {
+        for (int meta = 0; meta < this.textures.length; meta++)
+        {
+            list.add(new ItemStack(block, 1, meta));
         }
     }
 
-    public Item getItemDropped(int meta, Random random, int par3) {
-        return meta == 3 ? MarsItems.marsItemBasic : Item.getItemFromBlock((Block)this);
+    @Override
+    public Item getItemDropped(int meta, Random random, int fortune)
+    {
+        switch (meta)
+        {
+            case 2:
+                return AsteroidsItems.basicItem;
+            case 3:
+                return GCItems.meteoricIronRaw;
+            case 5:
+                return MarsItems.marsItemBasic;
+            default:
+                return Item.getItemFromBlock(this);
+        }
     }
 
-    public int quantityDropped(int meta, int fortune, Random random) {
-        return meta == 3 ? 1 + random.nextInt(2) : 1;
+    @Override
+    public int quantityDropped(int meta, int fortune, Random random)
+    {
+        if (fortune > 0 && Item.getItemFromBlock(this) != this.getItemDropped(meta, random, fortune))
+        {
+            int bonus = random.nextInt(fortune + 2) - 1;
+            if (bonus < 0)
+            {
+                bonus = 0;
+            }
+            return this.quantityDropped(random) * (bonus + 1);
+        }
+        return this.quantityDropped(random);
     }
 
-    public boolean isValueable(int metadata) {
-        return metadata == 3 || metadata == 4;
+    @Override
+    public boolean isValueable(int metadata)
+    {
+        return false;
     }
 }
-

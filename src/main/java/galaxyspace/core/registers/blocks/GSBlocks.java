@@ -24,6 +24,7 @@ import galaxyspace.systems.SolarSystem.moons.io.items.ItemBlocksIo;
 import galaxyspace.systems.SolarSystem.moons.miranda.blocks.MirandaBlocks;
 import galaxyspace.systems.SolarSystem.moons.miranda.items.ItemBlocksMiranda;
 import galaxyspace.systems.SolarSystem.moons.phobos.blocks.PhobosBlocks;
+import galaxyspace.systems.SolarSystem.moons.phobos.items.ItemBlocksPhobos;
 import galaxyspace.systems.SolarSystem.moons.titan.blocks.TitanBlocks;
 import galaxyspace.systems.SolarSystem.moons.titan.items.ItemBlocksTitan;
 import galaxyspace.systems.SolarSystem.moons.triton.blocks.TritonBlocks;
@@ -277,7 +278,7 @@ public class GSBlocks {
 			GameRegistry.registerBlock(MakemakeBlocks, ItemBlocksMakemake.class, "makemakegrunt");
 			//GameRegistry.registerBlock(ErisBlocks, ItemBlocksEris.class, "erisgrunt");
 			*/
-			//GameRegistry.registerBlock(PhobosBlocks, ItemBlocksPhobos.class, "phobosblocks");
+			GameRegistry.registerBlock(PhobosBlocks, ItemBlocksPhobos.class, "phobosblocks");
 			/*
 			GameRegistry.registerBlock(DeimosBlocks, ItemBlocksDeimos.class, "deimosblocks");
 			*/
@@ -339,6 +340,11 @@ public class GSBlocks {
 		   OreDictionary.registerOre("oreSilicon", new ItemStack(MarsOresBlocks, 1, 4));
 		   OreDictionary.registerOre("oreAluminum", new ItemStack(MarsOresBlocks, 1, 5));
 		   
+		   OreDictionary.registerOre("oreIron", new ItemStack(PhobosBlocks, 1, 2));
+		   OreDictionary.registerOre("oreMeteoricIron", new ItemStack(PhobosBlocks, 1, 3));
+		   OreDictionary.registerOre("oreNickel", new ItemStack(PhobosBlocks, 1, 4));
+		   OreDictionary.registerOre("oreDesh", new ItemStack(PhobosBlocks, 1, 5));
+
 		   OreDictionary.registerOre("oreDolomite", new ItemStack(CeresBlocks, 1, 2));
 		   
 		   OreDictionary.registerOre("oreCopper", new ItemStack(IoBlocks, 1, 3));

@@ -196,6 +196,12 @@ tile.MirandaStone2.name=Miranda Stone 2
 tile.MirandaStone3.name=Miranda Stone 3
 tile.MirandaIce.name=Miranda Ice
 
+tile.PhobosRegolite.name=Phobos Regolith
+tile.PhobosIronOre.name=Phobos Iron Ore
+tile.PhobosMeteoricIronOre.name=Phobos Meteoritic Iron Ore
+tile.PhobosNickelOre.name=Phobos Nickel Ore
+tile.PhobosDeshOre.name=Phobos Desh Ore
+
 tile.TritonGrunt.name=Triton Surface Grunt
 tile.TritonGrunt_1.name=Triton Surface Grunt
 tile.TritonSubGrunt.name=Triton Subsurface Grunt

@@ -5,6 +5,8 @@ import java.util.Random;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import galaxyspace.core.configs.GSConfigCore;
+import galaxyspace.core.registers.blocks.GSBlocks;
+import galaxyspace.systems.SolarSystem.moons.phobos.dimension.WorldProviderPhobos;
 import micdoodle8.mods.galacticraft.api.event.wgen.GCCoreEventPopulate;
 import micdoodle8.mods.galacticraft.api.vector.BlockTuple;
 import micdoodle8.mods.galacticraft.api.world.IGalacticraftWorldProvider;
@@ -215,9 +217,9 @@ public class GSOreGenOtherMods
     	}
     	if (GalacticraftCore.isPlanetsLoaded && prov instanceof WorldProviderPhobos)
     	{
-    		stoneBlock = GSBlocks.PhobosBlocks;
-    		stoneMeta = 2;
-    		dimDetected = 3;
+		stoneBlock = GSBlocks.PhobosBlocks;
+		stoneMeta = 1;
+		dimDetected = 3;
     	}
     	else if (GalacticraftCore.isPlanetsLoaded && prov instanceof WorldProviderDeimos)
     	{
@@ -262,6 +264,13 @@ public class GSOreGenOtherMods
     		dimDetected = 10;
     	}
 */
+        if (prov instanceof WorldProviderPhobos)
+        {
+            stoneBlock = GSBlocks.PhobosBlocks;
+            stoneMeta = 1;
+            dimDetected = 3;
+        }
+
     	if (stoneBlock == null) return;
 
     	for (OreGenData ore : GSOreGenOtherMods.data)
