@@ -25,6 +25,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import galaxyspace.GalaxySpace;
 import galaxyspace.core.util.GSCreativeTabs;
+import galaxyspace.systems.BarnardsSystem.core.registers.blocks.BRBlocks;
 import galaxyspace.systems.BarnardsSystem.core.registers.blocks.BRItems;
 
 public class Barnarda_C_Dandelions extends BlockBush implements ITerraformableBlock, IShearable
