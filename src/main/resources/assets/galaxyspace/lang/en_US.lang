@@ -542,7 +542,7 @@ gui.spacesuit.desc=High-strength suit. It stabilizes atmospheric pressure and pr
 gui.spacesuit_helmet.desc=The helmet allows you to stay underwater longer.
 
 gui.module_expander.desc=Slot for the Expander Module. Increases the range of the magnetic field.
-gui.module_pressure.desc=Slot for the module "Stabilization". Creates a protective layer that stabilizes atmospheric pressure.
+gui.module_pressure.desc=Slot for the Stabilizer Module. It creates a protective layer that stabilizes atmospheric pressure.
 
 gui.message.need_advanced_lp.desc=Can only be placed on Advanced Landing Pad.
 gui.message.fuel_type.desc=Fuel Type:
