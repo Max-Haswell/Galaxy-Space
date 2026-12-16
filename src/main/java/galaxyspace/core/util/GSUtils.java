@@ -1,5 +1,6 @@
 package galaxyspace.core.util;
 
+import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -22,10 +23,16 @@ import galaxyspace.systems.SolarSystem.planets.overworld.items.modules.Stepassis
 import galaxyspace.systems.SolarSystem.planets.overworld.items.modules.Thaumicvision;
 import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityRadiationStabiliser;
 import micdoodle8.mods.galacticraft.api.prefab.entity.EntityTieredRocket;
+import micdoodle8.mods.galacticraft.api.vector.BlockVec3;
 import micdoodle8.mods.galacticraft.api.vector.BlockVec3Dim;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+import micdoodle8.mods.galacticraft.core.oxygen.OxygenPressureProtocol;
 import micdoodle8.mods.galacticraft.core.util.OxygenUtil;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockGlass;
+import net.minecraft.block.BlockLiquid;
+import net.minecraft.block.BlockStainedGlass;
+import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.texture.TextureMap;
@@ -44,6 +51,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeHooks;
+import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
@@ -306,14 +314,74 @@ public class GSUtils {
 	    return color - 16777216;
 	}
 	
+	private static final int MAX_THERMAL_CONTROL_SEARCH_DEPTH = 5;
+	private static final ForgeDirection[] THERMAL_CONTROL_DIRECTIONS = new ForgeDirection[] {
+			ForgeDirection.DOWN, ForgeDirection.UP, ForgeDirection.NORTH,
+			ForgeDirection.SOUTH, ForgeDirection.WEST, ForgeDirection.EAST
+	};
+
 	public static boolean hasThermalControlNear(World world, int x, int y, int z)
 	{
-		return hasThermalControlAt(world, x + 1, y, z)
-				|| hasThermalControlAt(world, x - 1, y, z)
-				|| hasThermalControlAt(world, x, y + 1, z)
-				|| hasThermalControlAt(world, x, y - 1, z)
-				|| hasThermalControlAt(world, x, y, z + 1)
-				|| hasThermalControlAt(world, x, y, z - 1);
+		if (world == null)
+		{
+			return false;
+		}
+
+		// The source is a water block, which is not a valid oxygen-search path in
+		// Galacticraft. Start at its neighbors, then follow only air-permeable blocks.
+		ArrayDeque<ThermalControlSearchNode> pending = new ArrayDeque<ThermalControlSearchNode>();
+		Set<BlockVec3> checked = new HashSet<BlockVec3>();
+		for (ForgeDirection direction : THERMAL_CONTROL_DIRECTIONS)
+		{
+			BlockVec3 neighbor = new BlockVec3(x + direction.offsetX, y + direction.offsetY,
+					z + direction.offsetZ);
+			if (checked.add(neighbor))
+			{
+				pending.addLast(new ThermalControlSearchNode(neighbor, 1));
+			}
+		}
+
+		while (!pending.isEmpty())
+		{
+			ThermalControlSearchNode node = pending.removeFirst();
+			BlockVec3 position = node.position;
+			if (!world.blockExists(position.x, position.y, position.z))
+			{
+				continue;
+			}
+
+			if (hasThermalControlAt(world, position.x, position.y, position.z))
+			{
+				return true;
+			}
+
+			if (node.depth >= MAX_THERMAL_CONTROL_SEARCH_DEPTH)
+			{
+				continue;
+			}
+
+			Block block = world.getBlock(position.x, position.y, position.z);
+			if (block.getMaterial() == Material.air || block instanceof BlockLiquid
+					|| block instanceof BlockGlass || block instanceof BlockStainedGlass)
+			{
+				continue;
+			}
+
+			for (ForgeDirection direction : THERMAL_CONTROL_DIRECTIONS)
+			{
+				if (OxygenPressureProtocol.canBlockPassAir(world, block, position, direction.ordinal()))
+				{
+					BlockVec3 next = new BlockVec3(position.x + direction.offsetX,
+							position.y + direction.offsetY, position.z + direction.offsetZ);
+					if (checked.add(next))
+					{
+						pending.addLast(new ThermalControlSearchNode(next, node.depth + 1));
+					}
+				}
+			}
+		}
+
+		return false;
 	}
 
 	private static boolean hasThermalControlAt(World world, int x, int y, int z)
@@ -324,6 +392,18 @@ public class GSUtils {
 				x + 0.001D, y + 0.001D, z + 0.001D,
 				x + 0.999D, y + 0.999D, z + 0.999D);
 		return OxygenUtil.isAABBInBreathableAirBlock(world, cell, true);
+	}
+
+	private static final class ThermalControlSearchNode
+	{
+		private final BlockVec3 position;
+		private final int depth;
+
+		private ThermalControlSearchNode(BlockVec3 position, int depth)
+		{
+			this.position = position;
+			this.depth = depth;
+		}
 	}
 
 	public static boolean inPressureBubble(World worldObj, double avgX, double avgY, double avgZ)
