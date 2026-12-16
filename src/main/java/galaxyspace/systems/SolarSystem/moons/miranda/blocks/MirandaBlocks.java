@@ -27,7 +27,17 @@ public class MirandaBlocks extends Block implements ITerraformableBlock, IDetect
 		"MirandaSubGrunt",
 		"MirandaStone",
 		"MirandaIronOre",
-		"MirandaDolomiteOre"
+		"MirandaDolomiteOre",
+		"MirandaCobaltOre"
+	};
+
+	private static final String[] textureNames = new String[] {
+		"mirandagrunt",
+		"mirandasubgrunt",
+		"mirandastone",
+		"mirandaironore",
+		"mirandadolomiteore",
+		"miranda_cobalt_ore"
 	};
 	
 	protected IIcon[] textures = new IIcon[this.metadata.length];
@@ -74,10 +84,12 @@ public class MirandaBlocks extends Block implements ITerraformableBlock, IDetect
     @Override
 	public void registerBlockIcons(IIconRegister iconRegister)
 	{
-	   	super.registerBlockIcons(iconRegister);
-	   	
-	   	for(int i = 0; i < this.metadata.length; i++)
-	   		this.textures[i] = iconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":" + "solarsystem/miranda/" + this.metadata[i].toLowerCase());
+		super.registerBlockIcons(iconRegister);
+
+		for (int i = 0; i < this.metadata.length; i++)
+		{
+			this.textures[i] = iconRegister.registerIcon(GalaxySpace.ASSET_PREFIX + ":solarsystem/miranda/" + textureNames[i]);
+		}
 
 	}
 	
@@ -116,7 +128,7 @@ public class MirandaBlocks extends Block implements ITerraformableBlock, IDetect
 
 	@Override
 	public boolean isValueable(int metadata) {
-		if(metadata == 3 || metadata == 4) return true;
+		if(metadata == 3 || metadata == 4 || metadata == 5) return true;
 		return false;
 	}
 }

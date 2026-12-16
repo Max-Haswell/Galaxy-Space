@@ -355,6 +355,7 @@ public class GSBlocks {
 		   
 		   OreDictionary.registerOre("oreIron", new ItemStack(MirandaBlocks, 1, 3));
 		   OreDictionary.registerOre("oreDolomite", new ItemStack(MirandaBlocks, 1, 4));
+		   OreDictionary.registerOre("oreCobalt", new ItemStack(MirandaBlocks, 1, 5));
 		   
 		   OreDictionary.registerOre("oreUranium", new ItemStack(TritonBlocks, 1, 5));
 

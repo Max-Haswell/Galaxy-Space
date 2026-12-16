@@ -12,11 +12,13 @@ public class BiomeDecoratorMiranda extends BiomeDecoratorSpace
 	private World world;
 	private WorldGenerator OreGenIron;
 	private WorldGenerator OreGenDolomite;
+	private WorldGenerator OreGenCobalt;
 
 	public BiomeDecoratorMiranda()
 	{
 		this.OreGenIron = new WorldGenMinableMeta(GSBlocks.MirandaBlocks, 5, 3, true, GSBlocks.MirandaBlocks, 2);
 		this.OreGenDolomite = new WorldGenMinableMeta(GSBlocks.MirandaBlocks, 3, 4, true, GSBlocks.MirandaBlocks, 2);
+		this.OreGenCobalt = new WorldGenMinableMeta(GSBlocks.MirandaBlocks, 10, 5, true, GSBlocks.MirandaBlocks, 2);
 	}	
 
 	@Override
@@ -24,6 +26,7 @@ public class BiomeDecoratorMiranda extends BiomeDecoratorSpace
 	{
 		if(GSConfigCore.enableOresGeneration) this.generateOre(30, this.OreGenIron, 10, 60);
 		if(GSConfigCore.enableOresGeneration) this.generateOre(30, this.OreGenDolomite, 10, 80);
+		if(GSConfigCore.enableOresGeneration) this.generateOre(10, this.OreGenCobalt, 10, 50);
 	}
 
 	@Override
