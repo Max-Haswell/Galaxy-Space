@@ -2,7 +2,9 @@ package galaxyspace.systems.BarnardsSystem.moons.barnarda_c1.dimension;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import galaxyspace.api.dimension.IPlanetFog;
 import galaxyspace.api.dimension.IProviderFreeze;
+import galaxyspace.core.util.GSUtils;
 import galaxyspace.core.world.worldengine.WE_Biome;
 import galaxyspace.core.world.worldengine.WE_ChunkProvider;
 import galaxyspace.core.world.worldengine.WE_WorldProvider;
@@ -32,7 +34,7 @@ import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraftforge.client.IRenderHandler;
 
 /** Enables the legacy hard-mode freeze rules for Barnarda C1's cold environment. */
-public class WorldProviderBarnardaC1_WE extends WE_WorldProvider implements IProviderFreeze {
+public class WorldProviderBarnardaC1_WE extends WE_WorldProvider implements IProviderFreeze, IPlanetFog {
 
     private final WorldGenBarnardaC1Dungeon dungeonGenerator = new WorldGenBarnardaC1Dungeon();
 
@@ -269,5 +271,18 @@ public class WorldProviderBarnardaC1_WE extends WE_WorldProvider implements IPro
                 icyLayer, new WorldGenBarnardaC1BiomeDecoration(20, 60, 4)));
         WE_Biome.addBiomeToGeneration(cp, new WE_BaseBiome(0.9D, 1.8D, 3.8D, 4, 150, 15,
                 icyLayer, new WorldGenBarnardaC1BiomeDecoration(20, 0, 0)));
+    }
+
+    @Override
+    public float getFogDensity(int x, int y, int z) {
+        return 0.93F;
+    }
+
+    @Override
+    public int getFogColor(int x, int y, int z) {
+        Vector3 fogColor = this.getFogColor();
+        return GSUtils.getColor((int) (fogColor.x * 255.0F),
+                (int) (fogColor.y * 255.0F),
+                (int) (fogColor.z * 255.0F));
     }
 }
