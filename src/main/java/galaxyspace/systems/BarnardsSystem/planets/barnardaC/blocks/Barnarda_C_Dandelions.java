@@ -224,6 +224,18 @@ public class Barnarda_C_Dandelions extends BlockBush implements ITerraformableBl
 
 
 	@Override
+	public boolean canPlaceBlockAt(World world, int x, int y, int z) {
+		// Variant-specific support is validated in onBlockPlacedBy; allow custom Barnarda C dirt through the base BlockBush check.
+		return true;
+	}
+
+	@Override
+	public boolean canBlockStay(World world, int x, int y, int z) {
+		// Support is checked per variant in onBlockPlacedBy and onNeighborBlockChange.
+		return true;
+	}
+
+	@Override
 	public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
 		if (world.isRemote || world.getBlock(x, y, z) != this) {
 			return;
@@ -293,7 +305,7 @@ public class Barnarda_C_Dandelions extends BlockBush implements ITerraformableBl
 		switch (metadata) {
 			case 4:
 				if(world.isAirBlock(x, y+1, z)) {
-					if(block instanceof Barnarda_C_FallingBlocks) {
+					if(block instanceof Barnarda_C_FallingBlocks || isValidSurface(world, x, y - 1, z)) {
 						world.setBlock(x, y, z, this, 4, 3);
 						world.setBlock(x, y + 1, z, this, 5, 3);
 						//Copy of onItemUse() in net.minecraft.item.ItemHoe
@@ -308,10 +320,17 @@ public class Barnarda_C_Dandelions extends BlockBush implements ITerraformableBl
 			case 7:
 				return block instanceof Barnarda_C_Grass || (block == this && world.getBlockMetadata(x, y-1, z) >= 6);
 			default:
-				return block instanceof Barnarda_C_Grass;
+				return isValidSurface(world, x, y - 1, z);
 
 		}
     }
+
+	private boolean isValidSurface(World world, int x, int y, int z)
+	{
+		Block block = world.getBlock(x, y, z);
+		return block instanceof Barnarda_C_Grass
+				|| (block == BRBlocks.BarnardaCBlocks && world.getBlockMetadata(x, y, z) == 0);
+	}
 
 	/**
 	 * THIS METHOD SHOULD NOT BE CALLED UNLESS YOU KNOW WHAT YOU ARE DOING, USE isValidPosition() IN MOST COMMON CASES.

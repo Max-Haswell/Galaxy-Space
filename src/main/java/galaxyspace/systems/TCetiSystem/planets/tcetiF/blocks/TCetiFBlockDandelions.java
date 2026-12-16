@@ -74,7 +74,7 @@ public class TCetiFBlockDandelions extends Block implements IShearable
     protected final boolean check(World world, int x, int y, int z)
     {
         // Keep the survival rule in sync with canPlaceBlockAt(): plants must stay
-        // on Tau Ceti F's designated support block, not merely on any non-air block.
+        // on Tau Ceti F's surface or dirt block, not merely on any non-air block.
         if (!this.canPlaceBlockAt(world, x, y, z))
         {
             this.dropBlockAsItem(world, x, y, z, world.getBlockMetadata(x, y, z), 0);
@@ -175,8 +175,13 @@ public class TCetiFBlockDandelions extends Block implements IShearable
     @Override
     public boolean canPlaceBlockAt(World world, int x, int y, int z)
     {
-        if(world.getBlock(x, y - 1, z) == TCBlocks.TCetiEBlocks && world.getBlockMetadata(x, y - 1, z) == 1) return true;
-        
+        if (world.getBlock(x, y - 1, z) == TCBlocks.TCetiEBlocks)
+        {
+            int supportMetadata = world.getBlockMetadata(x, y - 1, z);
+            // Tau Ceti F terrain metadata 0 and 1 are its generated surface (grass) and dirt blocks.
+            return supportMetadata == 0 || supportMetadata == 1;
+        }
+
         return false;
     }
 
