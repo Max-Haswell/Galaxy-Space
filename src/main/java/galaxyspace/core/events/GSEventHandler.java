@@ -613,6 +613,23 @@ public class GSEventHandler {
 		Block block = world.getBlock(pos.blockX, pos.blockY, pos.blockZ);
 		int meta = world.getBlockMetadata(pos.blockX, pos.blockY, pos.blockZ);
 
+		// In extreme Galacticraft climates, prevent collecting source water unless the
+		// source is inside a thermal-control breathable-air zone. Water itself is a
+		// liquid and stops OxygenUtil's legacy adjacency search, so inspect its six
+		// neighboring cells for the thermal breathable-air metadata.
+		if (event.current != null && event.current.getItem() == Items.bucket
+				&& block == Blocks.water && meta == 0
+				&& world.provider instanceof IGalacticraftWorldProvider)
+		{
+			float thermal = ((IGalacticraftWorldProvider) world.provider).getThermalLevelModifier();
+			if ((thermal > 2.0F || thermal < -2.0F)
+					&& !hasThermalControlNear(world, pos.blockX, pos.blockY, pos.blockZ))
+			{
+				event.setCanceled(true);
+				return;
+			}
+		}
+
 		if (event.current.getItem() == Items.bucket)
 		{
 			if (block == GSFluids.BlockHeliumHydrogen && meta == 0)
@@ -644,6 +661,27 @@ public class GSEventHandler {
 			}
 		}
 	}
+
+	private static boolean hasThermalControlNear(World world, int x, int y, int z)
+	{
+		return hasThermalControlAt(world, x + 1, y, z)
+				|| hasThermalControlAt(world, x - 1, y, z)
+				|| hasThermalControlAt(world, x, y + 1, z)
+				|| hasThermalControlAt(world, x, y - 1, z)
+				|| hasThermalControlAt(world, x, y, z + 1)
+				|| hasThermalControlAt(world, x, y, z - 1);
+	}
+
+	private static boolean hasThermalControlAt(World world, int x, int y, int z)
+	{
+		// Keep the box strictly within one legacy block cell; the Galacticraft helper
+		// tests each block overlapped by the box and recognizes metadata 1 as thermal air.
+		AxisAlignedBB cell = AxisAlignedBB.getBoundingBox(
+				x + 0.001D, y + 0.001D, z + 0.001D,
+				x + 0.999D, y + 0.999D, z + 0.999D);
+		return OxygenUtil.isAABBInBreathableAirBlock(world, cell, true);
+	}
+
 	@SubscribeEvent
 	@SideOnly(Side.CLIENT)
 	public void pre(RenderPlayerEvent.Pre event) {
