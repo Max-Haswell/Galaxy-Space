@@ -42,6 +42,7 @@ import galaxyspace.core.registers.items.GSItems;
 import galaxyspace.core.registers.potions.GSPotions;
 import galaxyspace.core.util.GSAttributePlayer;
 import galaxyspace.core.util.GSDamageSource;
+import galaxyspace.core.util.GSUtils;
 import galaxyspace.systems.SolarSystem.moons.titan.dimension.WorldProviderTitan;
 import galaxyspace.systems.SolarSystem.moons.titan.dimension.WorldProviderTitan_WE;
 import galaxyspace.systems.SolarSystem.planets.kuiperbelt.dimension.WorldProviderKuiper;
@@ -651,7 +652,7 @@ public class GSEventHandler {
 		{
 			float thermal = ((IGalacticraftWorldProvider) world.provider).getThermalLevelModifier();
 			if ((thermal > 2.0F || thermal < -2.0F)
-					&& !hasThermalControlNear(world, pos.blockX, pos.blockY, pos.blockZ))
+					&& !GSUtils.hasThermalControlNear(world, pos.blockX, pos.blockY, pos.blockZ))
 			{
 				event.setCanceled(true);
 				return;
@@ -690,25 +691,6 @@ public class GSEventHandler {
 		}
 	}
 
-	private static boolean hasThermalControlNear(World world, int x, int y, int z)
-	{
-		return hasThermalControlAt(world, x + 1, y, z)
-				|| hasThermalControlAt(world, x - 1, y, z)
-				|| hasThermalControlAt(world, x, y + 1, z)
-				|| hasThermalControlAt(world, x, y - 1, z)
-				|| hasThermalControlAt(world, x, y, z + 1)
-				|| hasThermalControlAt(world, x, y, z - 1);
-	}
-
-	private static boolean hasThermalControlAt(World world, int x, int y, int z)
-	{
-		// Keep the box strictly within one legacy block cell; the Galacticraft helper
-		// tests each block overlapped by the box and recognizes metadata 1 as thermal air.
-		AxisAlignedBB cell = AxisAlignedBB.getBoundingBox(
-				x + 0.001D, y + 0.001D, z + 0.001D,
-				x + 0.999D, y + 0.999D, z + 0.999D);
-		return OxygenUtil.isAABBInBreathableAirBlock(world, cell, true);
-	}
 
 	@SubscribeEvent
 	@SideOnly(Side.CLIENT)

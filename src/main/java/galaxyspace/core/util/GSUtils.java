@@ -24,6 +24,7 @@ import galaxyspace.systems.SolarSystem.planets.overworld.tile.TileEntityRadiatio
 import micdoodle8.mods.galacticraft.api.prefab.entity.EntityTieredRocket;
 import micdoodle8.mods.galacticraft.api.vector.BlockVec3Dim;
 import micdoodle8.mods.galacticraft.core.GalacticraftCore;
+import micdoodle8.mods.galacticraft.core.util.OxygenUtil;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Tessellator;
@@ -36,6 +37,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.network.play.client.C07PacketPlayerDigging;
 import net.minecraft.network.play.server.S23PacketBlockChange;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
@@ -304,6 +306,26 @@ public class GSUtils {
 	    return color - 16777216;
 	}
 	
+	public static boolean hasThermalControlNear(World world, int x, int y, int z)
+	{
+		return hasThermalControlAt(world, x + 1, y, z)
+				|| hasThermalControlAt(world, x - 1, y, z)
+				|| hasThermalControlAt(world, x, y + 1, z)
+				|| hasThermalControlAt(world, x, y - 1, z)
+				|| hasThermalControlAt(world, x, y, z + 1)
+				|| hasThermalControlAt(world, x, y, z - 1);
+	}
+
+	private static boolean hasThermalControlAt(World world, int x, int y, int z)
+	{
+		// Keep the box strictly within one legacy block cell; OxygenUtil checks each
+		// block overlapped by the box and recognizes thermal-air metadata 1.
+		AxisAlignedBB cell = AxisAlignedBB.getBoundingBox(
+				x + 0.001D, y + 0.001D, z + 0.001D,
+				x + 0.999D, y + 0.999D, z + 0.999D);
+		return OxygenUtil.isAABBInBreathableAirBlock(world, cell, true);
+	}
+
 	public static boolean inPressureBubble(World worldObj, double avgX, double avgY, double avgZ)
 	{
         for (final BlockVec3Dim blockVec : TileEntityRadiationStabiliser.loadedTiles)
