@@ -204,7 +204,7 @@ tile.Proxima_B_Coal_Ore.name=Coal Ore
 tile.Proxima_B_Silicon_Ore.name=Silicon Ore
 tile.Proxima_B_Emerald_Ore.name=Emerald Ore
 
-tile.FrozenLog.name=Frozen Wood
+tile.FrozenLog.name=Proxima B Frozen Wood
 tile.BurntLog.name=Burnt Wood
 
 tile.BarnardaCGrass.name=Barnard C Grass
