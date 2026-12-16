@@ -126,7 +126,7 @@ tile.CeresSubGrunt.name=Ceres Subsurface Rock
 tile.CeresDolomiteOre.name=Dolomite Ore
 tile.CeresMeteoricIronOre.name=Meteoric Iron Ore
 tile.CeresWeb.name=Ceres Web
-tile.CeresTop.name=Ceres Dungeon Top
+tile.CeresTop.name=Ceres Dungeon Ceiling
 tile.CeresFloor.name=Ceres Dungeon Floor
 
 tile.PlutoGrunt.name=Pluto Surface Grunt
