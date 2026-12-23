@@ -177,6 +177,8 @@ jobs:
             done
             for class in \
               galaxyspace/core/hooks/GalacticraftRocketFuelTransformer.class \
+              galaxyspace/core/hooks/GalacticraftWorldProviderSpaceTransformer.class \
+              galaxyspace/core/hooks/GalacticraftWorldProviderSpaceCompat.class \
               galaxyspace/core/hooks/GuiModListTransformer.class \
               galaxyspace/core/hooks/GuiModListLocalization.class \
               galaxyspace/core/integration/GalacticraftRocketFuelCompat.class \
